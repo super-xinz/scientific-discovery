@@ -20,7 +20,13 @@ def smoke(out):
     a,b = var("A"),var("B")
     goal = pi("A",prop,pi("B",prop,pi("a",a,pi("f",pi("",a,b),b))))
     proof = search(goal)
-    dump(out/"modus-ponens.json",dict(goal=goal,proof=proof,receipt=p.submit(goal,proof)))
+    checked=p.submit(goal,proof)
+    dump(out/"modus-ponens.json",dict(goal=goal,proof=proof,receipt=checked))
+    reuse=dict(p.propose(goal,["use",0]),premises=[checked["claim_iri"]])
+    dump(out/"verified-premise.json",dict(goal=goal,proof=reuse,receipt=p.submit(goal,reuse)))
+    fake="urn:research:unchecked:"+p.uuid.uuid4().hex
+    p.g.commit({"@id":fake, p.ISA:["urn:eigenius:justification:Declaration"],p.PROP:goal,
+                "urn:eigenius:prov:was_attributed_to":"urn:eigenius:prov:agent:eigenius_core_team"})
     # Bind an ordinary platform class, then a premise about that particular variable.
     typ = p.const("urn:eigenius:core:string")
     eq = p.term("Id",ty=typ,lhs=var("s"),rhs=var("s"))
@@ -47,12 +53,21 @@ def smoke(out):
         float_goal=relation(op,a,b)
         document=p.propose(float_goal,["ordered_field"])
         dump(out/("float-"+op+".json"),dict(goal=float_goal,proof=document,receipt=p.submit(float_goal,document)))
-    for name,g,pr in [("other-individual",second,healthy),("wrong-target",goal2,proof),("unbound-premise",goal,p.propose(goal,["use",99])),
+    lit=p.term("LitString",value="x")
+    annotated=p.term("Ann",expr=lit,typ=typ)
+    unsupported=p.term("Id",ty=typ,lhs=annotated,rhs=annotated)
+    for name,g,pr in [("unsupported",unsupported,p.propose(unsupported,["refl"])),
+                      ("exhausted",goal,p.propose(goal,["x"*65536])),
+                      ("forged-premise",goal,dict(p.propose(goal,["use",0]),premises=[fake])),("other-individual",second,healthy),("wrong-target",goal2,proof),("unbound-premise",goal,p.propose(goal,["use",99])),
                       ("missing-evidence",goal,dict(proof,premises=["urn:research:absent"]))]:
         try:
             p.submit(g,pr)
         except ValueError as exc:
-            dump(out/(name+".json"),exc.args[0])
+            rejection=exc.args[0]
+            expected={"unsupported":"unsupported_proposition","exhausted":"budget_exhausted",
+                      "forged-premise":"missing_premise","missing-evidence":"missing_premise"}.get(name,"invalid_proof")
+            assert rejection.get("status")==expected and rejection["trace_lookup"]["found"] is False, rejection
+            dump(out/(name+".json"),rejection)
         else:
             raise AssertionError(name)
 

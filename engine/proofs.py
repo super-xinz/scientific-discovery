@@ -87,6 +87,11 @@ def replay(goal, proof, receipt):
             or json.loads(payload["resource"][NS+"payload_bytes"])!=proof
             or historic.get("resource")!=receipt["trace"]):
         raise ValueError("historical proof mismatch")
+    for iri in proof.get("premises", []):
+        old = g.call("inspect",iri=iri,atLayer=layer)
+        current = g.call("inspect",iri=iri)
+        if not old.get("found") or old.get("resource") != current.get("resource"):
+            raise ValueError("premise changed: "+iri)
     fresh = submit(goal,proof)
     key = "urn:eigenius:prov:checker_identity"
     # The new check records a different input layer. Rules, binary version
