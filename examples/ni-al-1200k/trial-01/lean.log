@@ -1,0 +1,2 @@
+'lever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'candidate' depends on axioms: [propext, Classical.choice, Quot.sound]

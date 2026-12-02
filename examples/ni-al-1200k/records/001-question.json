@@ -1,0 +1,43 @@
+{
+  "stage": "question",
+  "depends_on": [],
+  "content": {
+    "question": "研究 1200 K、101325 Pa 下 Ni–Al 二元合金的平衡。使用 alni_dupin 数据库探索整体 Al 原子摩尔分数与 γ′ 摩尔分数的关系。寻找仅有 γ 和 γ′ 共存、γ′ 占 40% 至 60% 且尽量接近 50% 的候选。保留假设、失败、修正依据和可核验的证据。\n",
+    "policy": {
+      "system": [
+        "AL",
+        "NI"
+      ],
+      "temperature_k": 1200.0,
+      "pressure_pa": 101325,
+      "database": "alni_dupin",
+      "database_sha256": "ce3e7d23986ae08d2a526743facdbbdeb93c0ccdaa6a57fad3abe27e8a9b7595",
+      "phases": [
+        "AL3NI1",
+        "AL3NI2",
+        "AL3NI5",
+        "BCC_A2",
+        "BCC_B2",
+        "FCC_A1",
+        "FCC_L12",
+        "LIQUID"
+      ],
+      "allowed": [
+        "gamma",
+        "gamma_prime"
+      ],
+      "target": [
+        0.4,
+        0.6
+      ],
+      "preferred": 0.5,
+      "order_threshold": 0.0001,
+      "balance_tol": 1e-07,
+      "cross_x_tol": 2e-05,
+      "cross_f_tol": 0.0002,
+      "eps_RT": 1e-05,
+      "max_trials": 6,
+      "max_seconds": 2400
+    }
+  }
+}

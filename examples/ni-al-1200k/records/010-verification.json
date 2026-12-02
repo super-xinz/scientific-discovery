@@ -1,0 +1,11 @@
+{
+  "stage": "verification",
+  "depends_on": [
+    "urn:research:v01:ni-al-1200k:009-result",
+    "urn:research:v01:ni-al-1200k:001-question"
+  ],
+  "content": {
+    "errors": [],
+    "accepted": true
+  }
+}

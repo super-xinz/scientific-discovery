@@ -1,0 +1,10 @@
+{
+  "stage": "revision",
+  "depends_on": [
+    "urn:research:v01:ni-al-1200k:004-error"
+  ],
+  "content": {
+    "change": "既往 x_al = 0.22 已得到 γ 和 γ′ 共存，但 γ′ 分数为 0.8779067，高于 0.60 的上限。本轮只调整整体 Al 含量，依据既往两相组成将候选移至杠杆定则预测的等分点。Eigenius inspect 返回的四条来源记录与输入一致。上游算例和 pycalphad 仓库可直接访问，评估论文 DOI 和指定提交的证书源码未能直接打开。",
+    "new_input": 0.1885835435
+  }
+}

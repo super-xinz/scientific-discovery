@@ -1,0 +1,37 @@
+[
+  {
+    "test": "wrong_scientific_conclusion",
+    "input_claim": {
+      "x_al": 0.1885835435,
+      "gamma_prime_fraction": 0.45,
+      "phases": [
+        "gamma",
+        "gamma_prime"
+      ],
+      "proof": {
+        "source_sha256": "9ab1c20c0c28d9bafbc9916a6a79276c6b403a86c2a3b5032e0b10c369a5112e",
+        "log_sha256": "b16fd9ebae33ba90c7a2fddad59b3d8bbdf3ce2326c5b2f129d29d1308bcb0cb",
+        "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+      },
+      "result_sha256": "35480c8e9bf44ef42a622155ce723af3400b52295ea0a853ad406e12d2ccb2c2",
+      "policy_sha256": "125c624eda0b3f36b968017645b9b016d954e959905e36a74f39b5b09b8f5dee"
+    },
+    "errors": [
+      "conclusion_contradicts_experiment"
+    ]
+  },
+  {
+    "test": "missing_scientific_evidence",
+    "removed": "trial-01/result.json",
+    "errors": [
+      "missing_or_changed_experiment"
+    ]
+  },
+  {
+    "test": "inverted_lever_rule",
+    "exit_code": 1,
+    "errors": [
+      "see inverse-lean.log"
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "stage": "knowledge",
+  "depends_on": [
+    "urn:research:v01:ni-al-1200k:001-question"
+  ],
+  "content": [
+    {
+      "id": "assessment",
+      "source": "https://doi.org/10.1016/S0364-5916(01)00049-9",
+      "title": "Dupin, Ansara & Sundman (2001), Thermodynamic re-assessment of the ternary system Al–Cr–Ni",
+      "scope": "本次采用该评估的公开 Ni–Al TDB 切片。实验条件及本项目成分目标来自研究任务。"
+    },
+    {
+      "id": "benchmark",
+      "source": "https://kitchingroup.cheme.cmu.edu/discopt-calphad/notebooks/03_order_disorder/",
+      "title": "Order–disorder in Al–Ni",
+      "scope": "上游在 1200 K 使用 x(Al)=0.22 研究 γ 和 γ′ 共存。FCC_L12 可承载有序和无序两个组成集，区别在亚点阵占位。"
+    },
+    {
+      "id": "certificate",
+      "source": "https://github.com/jkitchin/discopt-calphad/blob/676b808d4fa5fa6206503d22198b13d6baed9270/src/discopt/calphad/equilibrium/certificate.py",
+      "title": "Certificate theorem",
+      "scope": "逐相切平面距离下界和原始残差约束模型内的能量误差。所有亚点阵都允许空位的相另有最低占位率。"
+    },
+    {
+      "id": "reference",
+      "source": "https://github.com/pycalphad/pycalphad",
+      "title": "pycalphad",
+      "scope": "独立实现的平衡求解器，使用同一 TDB。NP 以原子摩尔数归一化。"
+    }
+  ]
+}

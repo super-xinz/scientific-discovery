@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "meta": {
+    "title": "Scientific Discovery · Ni–Al · ni-al-1200k"
+  },
+  "cells": [
+    {
+      "id": "a9fa2458-95b1-4851-a558-7b3d4310ccb9",
+      "type": "markdown",
+      "source": "## 研究命题\n研究 1200 K、101325 Pa 下 Ni–Al 二元合金的平衡。使用 alni_dupin 数据库探索整体 Al 原子摩尔分数与 γ′ 摩尔分数的关系。寻找仅有 γ 和 γ′ 共存、γ′ 占 40% 至 60% 且尽量接近 50% 的候选。保留假设、失败、修正依据和可核验的证据。\n"
+    },
+    {
+      "id": "e7aaa802-bb0d-4bf5-ab51-327102cb2291",
+      "type": "markdown",
+      "source": "## 知识来源\n[Dupin 等人的热力学评估](https://doi.org/10.1016/S0364-5916(01)00049-9)提供模型参数。[上游算例](https://kitchingroup.cheme.cmu.edu/discopt-calphad/notebooks/03_order_disorder/)提供同温同压下的基准。"
+    },
+    {
+      "id": "52513f17-837f-4709-8591-5886ca979183",
+      "type": "markdown",
+      "source": "## 假设与修正\n既往 x_al = 0.22 已得到 γ 和 γ′ 共存，但 γ′ 分数为 0.8779067，高于 0.60 的上限。本轮只调整整体 Al 含量，依据既往两相组成将候选移至杠杆定则预测的等分点。Eigenius inspect 返回的四条来源记录与输入一致。上游算例和 pycalphad 仓库可直接访问，评估论文 DOI 和指定提交的证书源码未能直接打开。\n\n在 1200 K、101325 Pa 下，整体 Al 原子摩尔分数 x_al = 0.1885835435 时，alni_dupin 预测的平衡仅有 γ 和 γ′ 共存，且 γ′ 的原子摩尔分数接近 50%。这是待验证的预测。"
+    },
+    {
+      "id": "661b4b82-93a6-4613-a6fc-9c1ddb616b80",
+      "type": "markdown",
+      "source": "## 推导\n既往主求解器给出的两相 Al 原子摩尔分数为 γ = 0.1470171194、γ′ = 0.2301499675。若在固定温压下仍处于同一两相区，杠杆定则给出 f(γ′) = [x_al − x(γ)] / [x(γ′) − x(γ)]，因此选两相组成的中点。独立 pycalphad 的既往端点给出中点 0.1885839792，与本轮取值相差约 4.36×10⁻⁷。上游算例说明 FCC_L12 可同时表示有序和无序组成集，应按亚点阵占位计算的有序度识别 γ 和 γ′。[上游算例](https://kitchingroup.cheme.cmu.edu/discopt-calphad/notebooks/03_order_disorder/)"
+    },
+    {
+      "id": "da150942-5481-4be5-8cbc-39f361290b86",
+      "type": "markdown",
+      "source": "## 独立验证\nLean 已检查杠杆定律与本次有理数目标约束。CERTIFIED_TO_TOLERANCE，一摩尔输入的能量差上界 0.198887 J。BCC_A2、BCC_B2 最低占位率 0.5。"
+    },
+    {
+      "id": "f43d250d-d143-4121-86fe-cdab35dff38a",
+      "type": "markdown",
+      "source": "## 候选成分\nNi–18.858354 at.% Al。γ′ 分数为 0.500000103，pycalphad 得到 0.499994754。"
+    },
+    {
+      "id": "61e460dd-a914-4c9a-87aa-166075a8cadf",
+      "type": "chart",
+      "query": "MATCH \"urn:research:plot:Point\"(?r) { \"urn:research:plot:run\": ?run, \"urn:research:plot:al\": ?x, \"urn:research:plot:fraction\": ?y, \"urn:research:plot:series\": ?s }\nWHERE ?run = \"ni-al-1200k\"\nRETURN [] { al: ?x, fraction: ?y, solver: ?s }\nORDER BY ?x",
+      "chart_kind": "line",
+      "x_column": "al",
+      "y_column": "fraction",
+      "series_column": "solver",
+      "title": "整体 Al 原子摩尔分数与 γ′ 相分数"
+    },
+    {
+      "id": "0a0d07a9-0f9b-4f9f-aae9-6b361e7d267c",
+      "type": "eigenql",
+      "source": "MATCH \"urn:research:v01:Record\"(?r) { \"urn:research:v01:stage\": ?stage, \"urn:research:v01:sha256\": ?hash }\nWHERE ?r = \"urn:research:v01:ni-al-1200k:012-conclusion\"\nRETURN [] { stage: ?stage, sha256: ?hash, record: ?r }"
+    }
+  ]
+}

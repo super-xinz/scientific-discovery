@@ -1,0 +1,16 @@
+namespace core = "urn:eigenius:core";
+namespace alloy = "urn:research:alloy";
+property alloy:temperature_k : core:float { description = "Thermodynamic temperature in kelvin."; }
+property alloy:x_al : core:float { description = "Al atomic mole fraction."; }
+property alloy:source_digest : core:string { description = "SHA-256 of external raw calculation."; }
+class alloy:Calculation {
+    description = "Externally computed equilibrium at the stated composition.";
+    requires alloy:temperature_k;
+    requires alloy:x_al;
+    requires alloy:source_digest;
+}
+class alloy:ExperimentInput {
+    description = "Conditions proposed for equilibrium calculation.";
+    requires alloy:temperature_k;
+    requires alloy:x_al;
+}

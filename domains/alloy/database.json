@@ -1,0 +1,21 @@
+{
+  "name": "alni_dupin",
+  "title": "Al\u2013Ni",
+  "file": "alni_dupin_2001.tdb",
+  "url": "https://raw.githubusercontent.com/pycalphad/pycalphad/2d4c744ddb890e179542894d070150797e13b325/pycalphad/tests/databases/alni_dupin_2001.tdb",
+  "sha256": "ce3e7d23986ae08d2a526743facdbbdeb93c0ccdaa6a57fad3abe27e8a9b7595",
+  "size": 12041,
+  "reference": "N. Dupin, I. Ansara, B. Sundman, CALPHAD 25 (2001) 279\u2013298",
+  "source": "pycalphad test suite (MIT), https://github.com/pycalphad/pycalphad",
+  "mirrors": [
+    "pycalphad:tests/databases/alni_dupin_2001.tdb"
+  ],
+  "notes": "",
+  "elements": [
+    "AL",
+    "NI"
+  ],
+  "binaries": {
+    "AL-NI": []
+  }
+}
