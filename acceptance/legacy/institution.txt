@@ -1,0 +1,3 @@
+Loaded 9 resource(s) into branch main. Layer: 0e69d036f748ce3bee6b2b4b7802c15b8e525628506184a67e42ce0e4aed16cc
+Load failed:
+  InstitutionValidation: AutoOnLoad QueryClass `urn:eigenius:lean:qc_proof_check` returned Fails (Verdict `urn:eigenius:demo:lean:proof_term_near_miss:verdict`)

@@ -78,7 +78,7 @@
       "urn:eigenius:institution:ExportFormat"
     ],
     "urn:eigenius:core:short_name": "extract_payload",
-    "urn:eigenius:core:description": "ef lean proof payload",
+    "urn:eigenius:core:description": "Extract the serialized proof payload.",
     "urn:eigenius:institution:from_class": "urn:eigenius:prolog:ProofTerm",
     "urn:eigenius:institution:payload_type": "urn:eigenius:core:string",
     "urn:eigenius:institution:institution_ref": "urn:eigenius:prolog:institution",

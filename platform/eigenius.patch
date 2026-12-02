@@ -263,16 +263,43 @@ index b023c73..698cb0c 100644
  
          let errs = errors_for_judgement(judgement);
 diff --git a/ontologies/core/core-ontology.json b/ontologies/core/core-ontology.json
-index a0f852d..fe50070 100644
+index a0f852d..24c5a5a 100644
 --- a/ontologies/core/core-ontology.json
 +++ b/ontologies/core/core-ontology.json
+@@ -841,7 +841,7 @@
+       "urn:eigenius:core:InductiveType"
+     ],
+     "urn:eigenius:core:short_name": "Level",
+-    "urn:eigenius:core:description": "A universe level. Carried by core:result_sort (an inductive type's own sort) and by eigentt:Term's `Sort` ctor. Five constructors: `Zero` (Prop), `Succ`, `Max`, `IMax` and `Param`. `IMax` is the impredicative-Pi rule held open: `imax l r` is `Zero` when `r` is `Zero` and `max l r` otherwise, which cannot be decided while `r` is a `Param`. Mirrors urn:eigenius:lean:LeanLevel's five constructors, deliberately: the Lean mirror already carried this algebra, and an isomorphic shape makes the sort translation a fold rather than a special case that only covers the monomorphic fragment. ONE divergence: `Param` takes a core:string where LeanLevel takes a lean:LeanName. Lean's Name is hierarchical (anonymous / string / numeric components) because it identifies declarations; a level parameter here needs only an identifier, and EigenTT has no Name type to borrow. The translation to LeanLevel therefore wraps the string in a single-component Name rather than being the identity on that argument. Declared in CORE rather than beside eigentt:Term because core:result_sort needs it and core:Asserts uses that property — a lower layer cannot reference a higher one. One algebra serves both. See docs/notes/p2-n3-universe-polymorphism.md.",
++    "urn:eigenius:core:description": "Universe levels with zero, successor, maximum, impredicative maximum and named parameters.",
+     "urn:eigenius:core:ctors": [
+       {
+         "urn:eigenius:core:is_a": [
 @@ -995,7 +995,7 @@
        "urn:eigenius:core:InductiveType"
      ],
      "urn:eigenius:core:short_name": "Term",
 -    "urn:eigenius:core:description": "Chain-mirrored EigenTT type fragment. Encodes closed EigenTT type expressions (axiom statements, theorem statements, propositional institutional artifacts) as queryable chain values. Covers the type-level subset of EigenTT's Exp — universes, dependent binders, propositional equality, references to chain-declared type formers, and the size sort. One ctor is not type-level: `Checked(payload_iri)` (D87 §4.2), a reference to a proof an external checker verified, which appears only as `eigentt:Judgement.holds`'s `term` argument. It is its own ctor rather than a `ConstRef` because `ConstRef` resolves by the target's class and yields EigonClass / EigonAxiom / Const, none of which a `lean:LeanProofPayload` instance is — and because putting 'asserted without proof' and 'checked by nanoda' in one form is the conflation D87 §4.1 withdrew. The kernel's `check` REFUSES it: it has no proof of the proposition and will not manufacture one, so a hand-authored `holds(logic_lean4, Checked(_), _)` is rejected at commit, while an institution-emitted one — minted after the checker returned — never reaches validation, because `structural_validate` runs before `autoonload_dispatch` and the followup pipeline slice has no validation phase. Four more are proof-level (D99 §10): `Refl`, `IdJ` (the identity eliminator) and `PropAccess` (a resource's field), with which congruence over a field is a chain term; and `Apart(ty, lhs, rhs)`, a proof of `Id(ty, lhs, rhs) -> logic:False` that the kernel admits only when lhs and rhs evaluate to distinct canonical literals (string, integer, boolean, rational, unit). Together they prove two resources distinct when a field of theirs holds distinct literals, without assuming unique names. Declared in CORE rather than beside eigentt:Axiom because core:param_kind and core:type_name carry eigentt:Term values and a lower layer cannot reference a higher one; the IRI keeps its eigentt: prefix because a namespace is a naming convention, not a layer assertion (N4). The value shape follows D32 §3.7's `{\"ctor\": <name>, \"args\": [...]}` form; the validator checks each value tree against the ctor schema declared here. See D47.",
-+    "urn:eigenius:core:description": "Chain-mirrored EigenTT type fragment. Encodes closed EigenTT type expressions (axiom statements, theorem statements, propositional institutional artifacts) as queryable chain values. Covers the type-level subset of EigenTT's Exp — universes, dependent binders, propositional equality, references to chain-declared type formers, and the size sort. One ctor is not type-level: `Checked(payload_iri)` (D87 §4.2), a reference to a proof an external checker verified, which appears only as `eigentt:Judgement.holds`'s `term` argument. It is its own ctor rather than a `ConstRef` because `ConstRef` resolves by the target's class and yields EigonClass / EigonAxiom / Const, none of which a `lean:LeanProofPayload` instance is — and because putting 'asserted without proof' and 'checked by nanoda' in one form is the conflation D87 §4.1 withdrew. The kernel's `check` REFUSES it: it has no proof of the proposition and will not manufacture one, so a hand-authored `holds(logic_prolog, Checked(_), _)` is rejected at commit, while an institution-emitted one — minted after the checker returned — never reaches validation, because `structural_validate` runs before `autoonload_dispatch` and the followup pipeline slice has no validation phase. Four more are proof-level (D99 §10): `Refl`, `IdJ` (the identity eliminator) and `PropAccess` (a resource's field), with which congruence over a field is a chain term; and `Apart(ty, lhs, rhs)`, a proof of `Id(ty, lhs, rhs) -> logic:False` that the kernel admits only when lhs and rhs evaluate to distinct canonical literals (string, integer, boolean, rational, unit). Together they prove two resources distinct when a field of theirs holds distinct literals, without assuming unique names. Declared in CORE rather than beside eigentt:Axiom because core:param_kind and core:type_name carry eigentt:Term values and a lower layer cannot reference a higher one; the IRI keeps its eigentt: prefix because a namespace is a naming convention, not a layer assertion (N4). The value shape follows D32 §3.7's `{\"ctor\": <name>, \"args\": [...]}` form; the validator checks each value tree against the ctor schema declared here. See D47.",
++    "urn:eigenius:core:description": "Closed EigenTT expressions represented as typed graph values. Checked references may appear in institution-issued judgements.",
      "urn:eigenius:core:ctors": [
+       {
+         "urn:eigenius:core:is_a": [
+@@ -1927,7 +1927,7 @@
+     "urn:eigenius:core:is_a": [
+       "urn:eigenius:core:Property"
+     ],
+-    "urn:eigenius:core:description": "Ordered list of UNIVERSE parameters an InductiveType binds — the level variables its `result_sort`, parameter kinds and constructor types may mention. nanoda's `uparams`. ORDER IS SIGNIFICANT and duplicates are rejected, because a reference instantiates by position: a `ConstRef` carrying level arguments substitutes the i-th argument for the i-th parameter. Absent or empty on every monomorphic declaration, which is all ten shipped ones, so substitution over it is the identity on the common path. Distinct from core:type_params, which lists VALUE-level parameters: a type parameter is a binder in the term, a universe parameter is a binder in the sort.",
++    "urn:eigenius:core:description": "Ordered universe parameters bound by this inductive type.",
+     "urn:eigenius:core:short_name": "universe_params",
+     "urn:eigenius:core:data_type": "urn:eigenius:core:value_array",
+     "urn:eigenius:core:element_type": "urn:eigenius:core:string",
+@@ -2034,7 +2034,7 @@
+       "urn:eigenius:core:InductiveType"
+     ],
+     "urn:eigenius:core:short_name": "Asserts",
+-    "urn:eigenius:core:description": "Atomic propositional assertion: `Asserts(iri) : Prop` carries no inhabitants of its own — the type has zero constructors — so different IRIs produce distinct propositions whose only inhabitation paths are institutional dispatch (typically Lean producing a proof term the in-kernel checker validates) or introduction as an `eigentt:Axiom`. The uniform-parameter shape — `iri` as a parameter, not an index — keeps the declaration trivial; with D48 indexed families now landed an alternative `Asserts : core:iri -> Prop` indexed encoding is expressible but not used here, since the parameter shape is the cleaner default. The witness emitter for `DeclarationTrace` / `ObservationTrace` / `ProgramTrace` resources uses `Asserts(target_iri)` as the default canonical proposition when the target carries no explicit `eigentt:proposition`. The witness-emitter integration of that default is staged with D39's `justification:Grounds` consumer-site work so both sides agree on the iri-argument encoding.",
++    "urn:eigenius:core:description": "Atomic proposition identifying an assertion by its IRI.",
+     "urn:eigenius:core:type_params": [
        {
          "urn:eigenius:core:is_a": [
 @@ -2882,7 +2882,7 @@
@@ -280,7 +307,7 @@ index a0f852d..fe50070 100644
      ],
      "urn:eigenius:core:short_name": "IsVerifiedAs",
 -    "urn:eigenius:core:description": "A proof of `P` about the resource at `iri` was checked by a proof checker. The strongest grade, and the only one no author can assert into existence: it is reached exclusively through a checked judgement. Admitted by a `prov:VerificationTrace`, keyed off the `prov:judgement` that trace carries — `holds(logic, t, P)`, the checker's own result — rather than off whatever the target resource says about itself. The Lean institution emits one on every `Holds` (`2026-09-03`). What makes this the grade no author can assert is not the type's zero arity but the `Checked` term inside that judgement: the kernel's own checker REFUSES it, having no proof of `P` and no way to manufacture one, so a hand-authored `holds(logic_lean4, ...)` is rejected at commit while the institution's emission never reaches validation (D87 §4.3). Declared in CORE rather than beside `justification:Grounds` because the kernel CONSTRUCTS inhabitants of this type — `layer::synthesize_chain_witness` returns a `Val::ChainWitness` when the layer admits a matching key — and a type the kernel inhabits cannot be owned by a layer above it: an ontology edit could otherwise change the arity the kernel's synthesis hook assumes, or remove the declaration the hook resolves by IRI. Unlike the other two, this family is PROVABLE rather than postulated — `judgements-and-warrants.tex`: *the Verified state is provable, whereas Declared and Observed states are postulated*. D87 §5 is what makes the proof re-runnable in practice: the trace carries the checker's judgement plus the permitted axiom set, the checked declaration and the checker's identity, so any party can re-run the check and reach the same verdict. The lookup is a decision procedure over the layer's Trace resources, recomputed every time and persisted nowhere. The type stays declared because the premise is what makes `justification:Grounds.verified` conditional — without it the constructor is unconditional and the grade becomes assertable by anyone writing a certificate. The `witness:` prefix is kept because a namespace is a naming convention, not a layer assertion (N4), the same rule that puts `eigentt:Term` here. Signature is `core:iri -> Prop -> Prop`: the IRI of the underlying resource and the proposition it carries. The first index was `core:string` until D88 §3 declared the leaf, which is what makes the slot state that it holds a reference rather than leaving every consumer to guess with a `urn:` prefix test. ZERO ctors, deliberately — no user-constructible inhabitant exists, so the only route to a value of this type is the kernel's synthesis against a committed trace.",
-+    "urn:eigenius:core:description": "A proof of `P` about the resource at `iri` was checked by a proof checker. The strongest grade, and the only one no author can assert into existence: it is reached exclusively through a checked judgement. Admitted by a `prov:VerificationTrace`, keyed off the `prov:judgement` that trace carries — `holds(logic, t, P)`, the checker's own result — rather than off whatever the target resource says about itself. The Lean institution emits one on every `Holds` (`2026-09-03`). What makes this the grade no author can assert is not the type's zero arity but the `Checked` term inside that judgement: the kernel's own checker REFUSES it, having no proof of `P` and no way to manufacture one, so a hand-authored `holds(logic_prolog, ...)` is rejected at commit while the institution's emission never reaches validation (D87 §4.3). Declared in CORE rather than beside `justification:Grounds` because the kernel CONSTRUCTS inhabitants of this type — `layer::synthesize_chain_witness` returns a `Val::ChainWitness` when the layer admits a matching key — and a type the kernel inhabits cannot be owned by a layer above it: an ontology edit could otherwise change the arity the kernel's synthesis hook assumes, or remove the declaration the hook resolves by IRI. Unlike the other two, this family is PROVABLE rather than postulated — `judgements-and-warrants.tex`: *the Verified state is provable, whereas Declared and Observed states are postulated*. D87 §5 is what makes the proof re-runnable in practice: the trace carries the checker's judgement plus the permitted axiom set, the checked declaration and the checker's identity, so any party can re-run the check and reach the same verdict. The lookup is a decision procedure over the layer's Trace resources, recomputed every time and persisted nowhere. The type stays declared because the premise is what makes `justification:Grounds.verified` conditional — without it the constructor is unconditional and the grade becomes assertable by anyone writing a certificate. The `witness:` prefix is kept because a namespace is a naming convention, not a layer assertion (N4), the same rule that puts `eigentt:Term` here. Signature is `core:iri -> Prop -> Prop`: the IRI of the underlying resource and the proposition it carries. The first index was `core:string` until D88 §3 declared the leaf, which is what makes the slot state that it holds a reference rather than leaving every consumer to guess with a `urn:` prefix test. ZERO ctors, deliberately — no user-constructible inhabitant exists, so the only route to a value of this type is the kernel's synthesis against a committed trace.",
++    "urn:eigenius:core:description": "A verified witness for a resource and its particular checked proposition.",
      "urn:eigenius:core:type_params": [],
      "urn:eigenius:core:indices": [
        {
@@ -300,6 +327,124 @@ index a0f852d..fe50070 100644
    },
    {
      "@id": "urn:eigenius:eigentt:Judgement",
+diff --git a/ontologies/institution/institution-ontology.json b/ontologies/institution/institution-ontology.json
+index bdf3c78..2e39442 100644
+--- a/ontologies/institution/institution-ontology.json
++++ b/ontologies/institution/institution-ontology.json
+@@ -164,7 +164,7 @@
+     "@id": "urn:eigenius:institution:runtimes:external",
+     "urn:eigenius:core:is_a": ["urn:eigenius:institution:RuntimeKind"],
+     "urn:eigenius:core:short_name": "external",
+-    "urn:eigenius:core:description": "External service reached via gRPC, LSP, or another network protocol (e.g. a Lean 4 server)."
++    "urn:eigenius:core:description": "External service reached through a network protocol."
+   },
+   {
+     "@id": "urn:eigenius:institution:runtimes:in_process",
+diff --git a/ontologies/justification/justification.esl b/ontologies/justification/justification.esl
+index 8a61639..4880a1c 100644
+--- a/ontologies/justification/justification.esl
++++ b/ontologies/justification/justification.esl
+@@ -281,15 +281,4 @@ property justification:proof_judgement : core:inductive {
+ 
+ // ── Comorphisms ──────────────────────────────────────────────────────
+ //
+-// The Lean-4 verification institution is the checker that turns a committed Lean proof term into
+-// a `Verified` ground: re-checking a proof yields a judgement, and that judgement discharges the
+-// `witness:IsVerifiedAs` witness `Grounds.verified` consumes. That direction is live, and its
+-// comorphism is a TCB element — the risk it carries is not that the Lean kernel accepts
+-// falsehoods but that the translated proposition `P'` fails to denote the chain proposition `P`
+-// (paper §7.2).
+-//
+-// The opposite direction — translating an EigenTT term into Lean — has no declaration here. It
+-// requires a chain-resident `program:Component` implementing an EigenTT → Lean term/type
+-// translation, which D30 does not specify: D30 covers the Eigon class → Lean structure mirror, a
+-// different translation. Validation rule 15 (`check_comorphism_well_formedness`) rejects a stub
+-// authoring, so the absence is the correct state until that Component exists.
++// Checked judgements ground witness:IsVerifiedAs at the verification layer.
+diff --git a/ontologies/prov/prov.esl b/ontologies/prov/prov.esl
+index d84ba69..1c4746e 100644
+--- a/ontologies/prov/prov.esl
++++ b/ontologies/prov/prov.esl
+@@ -251,7 +251,7 @@ class prov:ProgramTrace : prov:ProductionTrace {
+ }
+ 
+ class prov:VerificationTrace : prov:Trace {
+-    description = "Records that a proof of a resource's proposition was CHECKED by a proof system. Two verifiers produce one, distinguished by prov:proof_system rather than by class: an external prover (lean4, coq, agda) whose exported blob is checked, and the kernel itself, whose type-checked justification:Grounds is the proof term. Kernel-checking is verification; treating the two as different kinds would make the ground depend on which checker ran. REQUIRES the permitted axiom set and the checker's identity (D87 §5): a verdict is a deterministic function of five inputs, and these two were the ones nothing recorded, so two proofs — one leaning on Classical.choice and one not — produced byte-identical traces. Requiring them rather than recommending them is what makes `Verified` re-decidable instead of attested; a trace that omitted them would record a check nobody could re-run, and the alternative to requiring them is a downstream guard asking whether a trace is re-checkable.";
++    description = "Records the checked judgement and the proof system, proof artifact, checker identity and axiom policy that established it.";
+     requires prov:resource, prov:proof_system, prov:proof_term, prov:checked_declaration,
+              prov:timestamp, prov:judgement,
+              prov:permitted_axioms, prov:checker_identity_kind, prov:checker_identity;
+@@ -277,7 +277,7 @@ property prov:verification : core:resource {
+ }
+ 
+ property prov:proof_system : core:string {
+-    description = "Which checker established the proof — `lean4`, `coq`, `agda`, or `kernel` when the type-checked certificate is itself the proof term. Distinguishes the two verifiers a VerificationTrace can come from, without making them different classes.";
++    description = "Identifier of the proof checker that established this judgement.";
+     domain prov:VerificationTrace;
+ }
+ 
+@@ -289,7 +289,7 @@ property prov:proof_term : core:string {
+ 
+ // ── The two inputs that make a verdict re-decidable (D87 §5) ─────────
+ //
+-// nanoda_lib emits no cryptographic receipt and should not be made to: a
++// The checking institution emits no cryptographic receipt and should not be made to: a
+ // signature produced by a key the checking process itself holds is not evidence
+ // TO that process. The property to hold instead is that the verdict is
+ // RECOMPUTABLE — a deterministic function of five inputs. Three were already on
+@@ -299,7 +299,7 @@ property prov:proof_term : core:string {
+ // receipt says "I checked", this says "check it yourself".
+ 
+ property prov:checked_declaration : core:string {
+-    description = "Which declaration INSIDE the artifact prov:proof_term names was checked. Required, and the reason is that prov:proof_term under-determines the verdict on its own: an external prover's export is a whole environment holding hundreds of declarations, so `these bytes` plus `this proposition` does not say what was compared against what, and a party re-running the check would have to try every declaration to find the one that matches. It is the fifth of the five inputs a verdict is a deterministic function of (D87 §5) and the last one that was reachable only by string surgery on the trace's own IRI. For lean4 it is the `lean:target_name` the dispatch used.";
++    description = "Name of the checked declaration or target within the proof artifact.";
+     domain prov:VerificationTrace;
+ }
+ 
+@@ -311,7 +311,7 @@ property prov:judgement : core:inductive {
+ 
+ property prov:permitted_axioms : core:value_array {
+     element_type = core:string;
+-    description = "The axiom names the checker was permitted to admit, verbatim, as the check actually ran. Was hard-coded (`DEFAULT_LEAN_AXIOMS` in the Lean institution) and recorded nowhere, so a proof leaning on `Classical.choice` and a constructive one produced byte-identical traces — the allowlist is the TCB of every verdict and it was invisible. Recorded here as the set USED rather than a reference to a policy resource, because the policy can be edited afterwards and the trace has to stay a record of what happened. Empty array means no axiom was permitted, which is different from absent.";
++    description = "Names of the non-logical axioms permitted for this check.";
+     domain prov:VerificationTrace;
+ }
+ 
+diff --git a/ontologies/runtime/runtime-substrate-ontology.json b/ontologies/runtime/runtime-substrate-ontology.json
+index 3ab03ba..eba6bb7 100644
+--- a/ontologies/runtime/runtime-substrate-ontology.json
++++ b/ontologies/runtime/runtime-substrate-ontology.json
+@@ -184,7 +184,7 @@
+   {
+     "@id": "urn:eigenius:runtime:language",
+     "urn:eigenius:core:is_a": ["urn:eigenius:core:Property"],
+-    "urn:eigenius:core:description": "Language identifier (e.g., 'julia', 'python', 'lean'). Used to namespace IRIs and to dispatch to the per-language LanguageRuntime implementation registered with the substrate.",
++    "urn:eigenius:core:description": "Language identifier used to select a registered runtime.",
+     "urn:eigenius:core:short_name": "language",
+     "urn:eigenius:core:data_type": "urn:eigenius:core:string",
+     "urn:eigenius:core:domain": [
+@@ -658,7 +658,7 @@
+   {
+     "@id": "urn:eigenius:runtime:BuildRecipe",
+     "urn:eigenius:core:is_a": ["urn:eigenius:core:Class"],
+-    "urn:eigenius:core:description": "Kernel-tracked recipe that produced a RuntimeEnvironment image (D60). Records the deterministic build's inputs — the digest-pinned base image, the composed Dockerfile, the content hashes of each baked-in artifact (worker binary, packages), the exact build command, and the builder + version — so 'how the image was built' is a chain-resident, content-verified fact rather than an ad-hoc shell script. `eigenius env build` emits it and commits it with the RuntimeEnvironment (referenced via runtime:build_recipe); `eigenius env build --verify` reproduces the image digest from this recipe and fails closed on drift. Generalizes across runtimes (oci, r, julia, lean).",
++    "urn:eigenius:core:description": "Build inputs and recipe for a runtime environment image.",
+     "urn:eigenius:core:short_name": "BuildRecipe",
+     "urn:eigenius:core:requires": [
+       "urn:eigenius:core:is_a",
+diff --git a/ontologies/statistics/statistics.esl b/ontologies/statistics/statistics.esl
+index d8c579a..7ff1794 100644
+--- a/ontologies/statistics/statistics.esl
++++ b/ontologies/statistics/statistics.esl
+@@ -329,7 +329,7 @@ axiom stats:le : core:float -> core:float -> Prop
+ axiom stats:gt : core:float -> core:float -> Prop
+ axiom stats:ge : core:float -> core:float -> Prop
+ axiom stats:float_ieee_eq : core:float -> core:float -> Prop
+-  desc: "IEEE 754 equality on binary64, the relation `instBEqFloat` decides — NOT propositional equality. Lean's `Eq` on `Float` is structural, so it separates `0.0` from `-0.0` while this relation holds between them; a chain equality that meant `Eq` would quietly be making claims about signed zero. Non-reflexive on NaN, deliberately: `NaN == NaN` is false, which is IEEE's answer and the one the statistics tooling this chain records already gives."
++  desc: "IEEE 754 binary64 equality. Positive and negative zero compare equal."
+ 
+ // ── ANOVA effect predicates ──────────────────────────────────────────
+ //
 diff --git a/orchestration/runtime-substrate-native/Cargo.lock b/orchestration/runtime-substrate-native/Cargo.lock
 index bef6ab9..2287af3 100644
 --- a/orchestration/runtime-substrate-native/Cargo.lock
