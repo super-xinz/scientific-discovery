@@ -79,6 +79,7 @@ def present(run):
     plt.close(fig)
     p = json.loads((folder / "proposal.json").read_text())
     c = r["certificate"]
+    dump(folder / "certificate.json", c)
     ref = next(s for s in r["cross_validation"]["sets"] if s["phase"] == "gamma_prime")
     a0, b0 = sets["gamma"]["x_al"], sets["gamma_prime"]["x_al"]
     bounds = [a0 + t * (b0 - a0) for t in POLICY["target"]]
@@ -91,9 +92,11 @@ def present(run):
 | 相内 Al 原子摩尔分数 | {a0:.9f} | {b0:.9f} |
 | 相摩尔分数 | {sets["gamma"]["fraction"]:.9f} | {y:.9f} |
 
+两套计算均使用 `alni_dupin`，TDB 的 SHA-256 为 `{r["database_sha256"]}`。本轮使用 discopt-calphad {r["versions"]["discopt-calphad"]}、discopt {r["versions"]["discopt"]} 和 pycalphad {r["versions"]["pycalphad"]}。
+
 ## 从基准点到候选点
 
-{p["revision"]}
+{p["revision"]} [基准实验原始输出](baseline/result.json)
 
 两相共存时，物质守恒给出整体成分与相分数的线性关系。将实际系线端点代入，目标区间对应的整体 Al 含量约为 {bounds[0] * 100:.4f} 至 {bounds[1] * 100:.4f} at.%。区间端点是系线推算值。图中 11 个扫描点分别由两套求解器计算，局部稳定性扫描与单独进行全局定价的候选点分别标注。
 
@@ -103,7 +106,7 @@ def present(run):
 
 - Eigenius 保存科研问题、知识来源、修正假设、原始结果摘要和证据依赖。可凭每条记录的 IRI 和 layer 查看当时的内容。[图谱回执](ledger.jsonl)
 - ISO Prolog 对任意满足两相端点顺序的有理数证明杠杆定律给出的分数在 0 到 1 之间，且满足物质守恒。数值定理另行检查求解器输出的小数、目标区间和相分数误差容限。[证明文件]({folder.name}/proof.json) · [检查器回执]({folder.name}/receipts.json)
-- 全局证书为 **{c["level"]}**。逐相容限 ε = {c["eps"]:.1g} RT；在本次一摩尔原子输入下，平衡 Gibbs 能与模型内全局最优值的差不超过 {c["gap_bound"]:.9g} RT，即 {c["gap_bound_J"]:.6g} J。这个上界约束能量，未给出相分数的误差界。[逐相上下界、残差与计算结果]({folder.name}/result.json)
+- 全局证书为 **{c["level"]}**。逐相容限 ε = {c["eps"]:.1g} RT；在本次一摩尔原子输入下，平衡 Gibbs 能与模型内全局最优值的差不超过 {c["gap_bound"]:.9g} RT，即 {c["gap_bound_J"]:.6g} J。这个上界约束能量，未给出相分数的误差界。[逐相证书]({folder.name}/certificate.json) · [两套求解器原始输出]({folder.name}/result.json)
 - {", ".join(r["considered"])} 全部参与竞争。BCC_A2 与 BCC_B2 的证书仅覆盖公式单元占位率至少为 0.5 的区域。γ 与 γ′ 通过 FCC 母相和置换亚点阵的有序度识别。
 - 两套求解器使用相同的 alni_dupin 参数。结论适用于此二元热力学模型；现实合金的组织、力学性能和加工工艺仍需实验评价。[热力学评估](https://doi.org/10.1016/S0364-5916(01)00049-9) · [官方对照算例](https://kitchingroup.cheme.cmu.edu/discopt-calphad/notebooks/03_order_disorder/)
 """

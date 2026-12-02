@@ -51,7 +51,21 @@ def submit(goal, proof):
         lookup = g.call("inspect", iri=trace_id)
         if lookup.get("found"):
             raise AssertionError("rejected proof emitted a verification trace")
-        raise ValueError({"kernel":exc.args[0],"trace_lookup":lookup,"request":request}) from exc
+        raw = exc.args[0]
+        detail = None
+        if isinstance(raw, dict):
+            for layer in raw.get("committedLayers", []):
+                if layer.get("name") == "verdict_provenance":
+                    detail = g.call("inspect",iri=proof_id+":verdict",atLayer=layer["layerId"])
+        diagnostic = (detail or {}).get("resource", {}).get("urn:eigenius:institution:diagnostic")
+        if diagnostic:
+            status = json.loads(diagnostic)["status"]
+        else:
+            message = str(raw)
+            status = next((k for k in ("missing_premise","budget_exhausted","unsupported_proposition",
+                                       "invalid_proof") if k in message), "institution_error")
+        raise ValueError({"status":status,"kernel":raw,"verdict":detail,
+                          "trace_lookup":lookup,"request":request}) from exc
     trace_layer = next(layer["layerId"] for layer in result["committedLayers"]
                        if layer["role"] == "LAYER_ROLE_AUDIT_PROVENANCE")
     trace = g.call("inspect", iri=trace_id, atLayer=trace_layer)
