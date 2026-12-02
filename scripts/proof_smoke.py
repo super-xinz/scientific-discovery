@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 from engine import proofs as p
+from engine.propose import search
 from engine.research_loop import dump
 
 def var(name):
@@ -18,7 +19,7 @@ def smoke(out):
     prop = p.term("Sort",level={p.ISA:["urn:eigenius:core:Level-Zero"]})
     a,b = var("A"),var("B")
     goal = pi("A",prop,pi("B",prop,pi("a",a,pi("f",pi("",a,b),b))))
-    proof = p.propose(goal,["intro",["intro",["intro",["intro",["mp",["use",0],["use",1]]]]]])
+    proof = search(goal)
     dump(out/"modus-ponens.json",dict(goal=goal,proof=proof,receipt=p.submit(goal,proof)))
     # Bind an ordinary platform class, then a premise about that particular variable.
     typ = p.const("urn:eigenius:core:string")

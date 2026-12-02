@@ -170,7 +170,10 @@ def prove(result, out):
     from engine import proofs
     from engine.research_loop import dump
     goals = [law(), candidate(result)]
-    documents = [dict(goal=g, proof=proofs.propose(g, ["ordered_field"])) for g in goals]
+    from engine.propose import search
+    documents = [dict(goal=g, proof=search(g)) for g in goals]
+    if any(doc["proof"] is None for doc in documents):
+        raise ValueError("no_proof_found")
     receipts = [proofs.submit(**doc) for doc in documents]
     dump(out / "proof.json", documents)
     dump(out / "receipts.json", receipts)
