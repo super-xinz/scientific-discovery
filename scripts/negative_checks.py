@@ -1,7 +1,7 @@
 """Exercise the released verification entry point on disposable copies."""
 
 from pathlib import Path
-import argparse, json, os, shutil, subprocess, tempfile
+import argparse, json, shutil, subprocess, sys, tempfile
 from engine.verify_run import verify
 from engine.research_loop import dump
 from discopt.calphad import databases, equilibrium
@@ -69,7 +69,20 @@ def main(run):
             path=copy/pub["trial"]/filename
             path.write_text(path.read_text().replace("ordered_field","replacement").replace("sha256:","different:",1))
             facts.append(dict(test=name,errors=verify(copy)))
-    facts.append(dict(test="different_policy",errors=verify(run,override=dict(claim,policy_sha256="other"))))
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(__file__).resolve().parents[1]
+        for module in ("engine","domains"):
+            shutil.copytree(root/module,Path(tmp)/module,ignore=shutil.ignore_patterns("__pycache__"))
+        policy_path=Path(tmp)/"domains/alloy/policy.json"
+        policy=json.loads(policy_path.read_text())
+        policy["target"]=[0.39,0.61]
+        dump(policy_path,policy)
+        result=subprocess.run([sys.executable,"-m","engine.verify_run",str(run.resolve())],
+                              cwd=tmp,capture_output=True,text=True)
+        receipt=json.loads(result.stdout)
+        if result.returncode!=1 or receipt["errors"]!=["policy_changed"]:
+            raise AssertionError(receipt)
+        facts.append(dict(test="different_policy",policy=policy,errors=receipt["errors"],stdout=result.stdout))
     raw=json.loads((trial/"result.json").read_text())
     raw["certificate"]["lower_bounds"].pop(next(iter(raw["certificate"]["lower_bounds"])))
     facts.append(dict(test="incomplete_phase_certificate",errors=gates.check(raw,claim["x_al"])))
