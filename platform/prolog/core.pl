@@ -8,6 +8,10 @@ derive([use,I], H, G) :- lookup(I,H,T), T == G.
 derive([mp,F,A], H, G) :-
     infer(F,H,[pi,Domain,Body]), derive(A,H,Domain),
     witness(A,H,V), open_body(Body,0,V,Result), Result == G.
+derive([unit], _, ['One']).
+derive([first,I], H, G) :- lookup(I,H,[sig,T,_]), T == G.
+derive([pair,A,B], H, [sig,D,Body]) :-
+    derive(A,H,D), witness(A,H,V), open_body(Body,0,V,T), derive(B,H,T).
 derive([project,I], H, G) :-
     lookup(I,H,[sig,_,Body]), witness([use,I],H,V),
     open_body(Body,0,[fst,V],T), T == G.
@@ -19,7 +23,11 @@ infer([mp,F,A],H,T) :-
     infer(F,H,[pi,D,B]), derive(A,H,D), witness(A,H,V), open_body(B,0,V,T).
 witness([use,I],H,[rigid,N]) :- length(H,L), N is L-I-1.
 witness([mp,F,A],H,[app,X,Y]) :- witness(F,H,X), witness(A,H,Y).
-witness([refl],_,[refl]).
+witness([first,I],H,[fst,V]) :- witness([use,I],H,V).
+witness([project,I],H,[snd,V]) :- witness([use,I],H,V).
+witness([pair,A,B],H,[pair,X,Y]) :- witness(A,H,X), witness(B,H,Y).
+witness([unit],_,['UnitVal']).
+
 lookup(I,_,_) :- integer(I), I < 0, !, fail.
 lookup(0,[T|_],T).
 lookup(I,[_|Hs],T) :- integer(I), I > 0, J is I-1, lookup(J,Hs,T).

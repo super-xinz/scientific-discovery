@@ -2,7 +2,6 @@
 source "$(dirname "$0")/common.sh"
 bash scripts/fetch-upstream.sh
 src="$CACHE/upstream/eigenius"
-dest="$CACHE/platform"
 tmp=$(mktemp -d "$CACHE/platform.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 # Archive the pinned Git tree. Untracked binaries, dependency caches and local
@@ -17,7 +16,8 @@ mkdir -p "$tmp/ontologies/prolog"
 cp platform/kernel/institution.json "$tmp/ontologies/prolog/"
 cp platform/kernel/prolog.rs "$tmp/cli/src/"
 cp platform/kernel/Cargo.lock "$tmp/Cargo.lock"
-cp -R platform/prolog "$tmp/proof-runtime"
+mkdir -p "$tmp/proof-runtime"
+cp platform/prolog/{core.pl,driver.pl,adapter.py,definitions.json} "$tmp/proof-runtime/"
 # Build from this immutable source directory; concurrent prepares can coexist.
 dest="$CACHE/platform-$(git hash-object platform/eigenius.patch)-$(date +%s)-$$"
 mv "$tmp" "$dest"

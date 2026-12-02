@@ -52,13 +52,15 @@ def submit(goal, proof):
         if lookup.get("found"):
             raise AssertionError("rejected proof emitted a verification trace")
         raise ValueError({"kernel":exc.args[0],"trace_lookup":lookup,"request":request}) from exc
-    trace = g.call("inspect", iri=trace_id)
+    trace_layer = next(layer["layerId"] for layer in result["committedLayers"]
+                       if layer["role"] == "LAYER_ROLE_AUDIT_PROVENANCE")
+    trace = g.call("inspect", iri=trace_id, atLayer=trace_layer)
     if not trace.get("found"):
         raise ValueError({"missing_trace":trace_id,"load":result})
     data = trace["resource"]
     if data.get("urn:eigenius:prov:proof_system") != "iso-prolog":
         raise ValueError({"unexpected_trace":data})
-    return dict(target_layer=context["layerId"],load=result,trace_iri=trace_id,trace=data,
+    return dict(target_layer=context["layerId"],load=result,trace_layer=trace_layer,trace_iri=trace_id,trace=data,
                 claim_iri=claim_id, payload_iri=payload_id)
 
 
@@ -66,7 +68,7 @@ def replay(goal, proof, receipt):
     layer = receipt["target_layer"]
     claim = g.call("inspect",iri=receipt["claim_iri"],atLayer=layer)
     payload = g.call("inspect",iri=receipt["payload_iri"],atLayer=layer)
-    historic = g.call("inspect",iri=receipt["trace_iri"])
+    historic = g.call("inspect",iri=receipt["trace_iri"],atLayer=receipt["trace_layer"])
     if (claim.get("resource",{}).get(PROP)!=goal
             or json.loads(payload["resource"][NS+"payload_bytes"])!=proof
             or historic.get("resource")!=receipt["trace"]):

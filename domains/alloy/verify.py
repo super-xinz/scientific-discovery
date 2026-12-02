@@ -5,8 +5,6 @@ import json
 import math
 from fractions import Fraction
 from pathlib import Path
-import subprocess
-import os
 
 ROOT = Path(__file__).resolve().parent
 P = json.loads((ROOT / "policy.json").read_text())
@@ -61,6 +59,14 @@ def check(result, x):
         "incomplete_verification",
     )
     bounds = cert["lower_bounds"]
+    def finite(v):
+        return type(v) in (float,int) and math.isfinite(v)
+    full_bounds = set(bounds) == set(P["phases"]) and all(finite(v) for v in bounds.values())
+    consistent_gap = (full_bounds and all(finite(cert.get(k)) for k in
+                      ("gap_bound","worst_lb","residual","n_total_max","primal_infeasibility"))
+                      and cert["worst_lb"] == min(bounds.values())
+                      and cert["n_total_max"] > 0 and cert["residual"] >= 0
+                      and cert["gap_bound"] == cert["residual"] + cert["n_total_max"] * max(0,-cert["worst_lb"]))
     gate(
         cert["level"] in ("CERTIFIED_TO_TOLERANCE", "GLOBALLY_CERTIFIED")
         and type(cert["gap_bound"]) in (int, float)
@@ -69,6 +75,7 @@ def check(result, x):
         and inp.get("certify") is True
         and cert["gap_bound"] >= 0
         and 0 < cert["eps"] <= P["eps_RT"]
+        and consistent_gap
         and set(bounds) == set(P["phases"])
         and all(type(v) in (int, float) and math.isfinite(v) and v >= -cert["eps"] for v in bounds.values())
         and cert["primal_infeasibility"] <= P["balance_tol"],
