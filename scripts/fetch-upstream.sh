@@ -3,7 +3,7 @@ source "$(dirname "$0")/common.sh"
 mkdir -p "$CACHE/upstream"
 fetch_source() {
   local slug="$1" commit="$2" expected_tree="$3" dest="$CACHE/upstream/${1##*/}"
-  if [[ "$(cat "$dest/.source-commit" 2>/dev/null || true)" = "$commit" ]]; then return; fi
+  if [[ -d "$dest/.git" && "$(git -C "$dest" rev-parse HEAD)" = "$commit" && "$(git -C "$dest" rev-parse 'HEAD^{tree}')" = "$expected_tree" ]]; then return; fi
   if [[ -e "$dest" ]]; then echo "Unrecognized source directory: $dest" >&2; exit 1; fi
   local tmp
   tmp="$(mktemp -d "$CACHE/upstream/source.XXXXXX")"

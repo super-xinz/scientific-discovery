@@ -1,0 +1,569 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 81fccb4..6c75ed5 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -18,9 +18,6 @@ members = [
+     "crates/eigenius-oci",
+     "crates/runtime-substrate",
+     "crates/eigenius-julia",
+-    "crates/eigenius-lean",
+-    "crates/eigenius-lean-runtime",
+-    "crates/eigenius-lean-worker",
+     "crates/eigenius-r-worker",
+     "crates/eigenius-r",
+     "crates/eigenius-statistics",
+@@ -31,17 +28,6 @@ members = [
+ exclude = [
+     "spikes/napi-rs-async",
+ ]
+-# `eigenius-lean-worker`'s build.rs (`crates/eigenius-lean-worker/build.rs`)
+-# compiles a C bridge against Lean's `lean.h`, which ships with the Lean
+-# toolchain via elan. Devs and CI runners that build the workspace must
+-# have `lean` on PATH (or `EIGENIUS_LEAN_INCLUDE_DIR` / `LEAN_SYSROOT`
+-# pointing at an installed toolchain). The CI workflow at
+-# `.github/workflows/ci.yml` installs elan + the pinned toolchain via
+-# the `lean-toolchain` file at `lean/runtime-worker/lean-toolchain`
+-# before running cargo. Local devs typically have elan installed
+-# already to author Lake projects; the version in `lean-toolchain`
+-# is what `elan` will install on first use.
+-
+ [workspace.package]
+ version = "0.1.0"
+ edition = "2021"
+diff --git a/cli/Cargo.toml b/cli/Cargo.toml
+index b1f5f4e..7dc96fd 100644
+--- a/cli/Cargo.toml
++++ b/cli/Cargo.toml
+@@ -28,11 +28,7 @@ eigenius-r = { path = "../crates/eigenius-r" }
+ # D60: the generic OCI tool runtime — `eigenius env build --language oci` bakes a
+ # pinned Eigenius worker binary into an image + emits the kernel-tracked BuildRecipe.
+ eigenius-oci = { path = "../crates/eigenius-oci" }
+-# 20a.4: the kernel binary links the Lean verification institution
+-# directly. `LeanInstitution::query` runs in-process — no IPC, no
+-# orchestrator round-trip — so the verification TCB stays bounded by
+-# nanoda's acceptance (D28 §2.3 / §10.2).
+-eigenius-lean = { path = "../crates/eigenius-lean" }
++sha2 = "0.10"
+ # D39 Phase 8: the Reasoning institution's validator is the kernel's
+ # own NbE checker — no external runtime — so the verification TCB is
+ # bounded by the kernel's type-theory implementation. Linked in
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+index e907ece..bd6ead8 100644
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -27,6 +27,7 @@ mod common;
+ mod data;
+ mod env;
+ mod institutions;
++mod prolog;
+ mod mirror;
+ mod scripts;
+ use eigenius_kernel::bootstrap;
+@@ -2848,7 +2849,7 @@ async fn cmd_serve(
+     let in_process_institutions: Vec<
+         std::sync::Arc<dyn eigenius_kernel::institution::runtime::Institution>,
+     > = vec![
+-        eigenius_lean::LeanInstitution::arc(),
++        std::sync::Arc::new(prolog::Checker::new()),
+         eigenius_statistics::StatisticsInstitution::arc(),
+     ];
+ 
+diff --git a/deploy/Dockerfile.kernel b/deploy/Dockerfile.kernel
+index 0592d87..b52597f 100644
+--- a/deploy/Dockerfile.kernel
++++ b/deploy/Dockerfile.kernel
+@@ -6,13 +6,14 @@
+ # --- Build stage ---
+ FROM rust:1.97-bookworm AS builder
+ 
+-RUN apt-get update && apt-get install -y protobuf-compiler libclang-dev && rm -rf /var/lib/apt/lists/*
++RUN sed -i "s|http://deb.debian.org|https://mirrors.ustc.edu.cn|g" /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y protobuf-compiler libclang-dev && rm -rf /var/lib/apt/lists/*
+ 
+ # `release` for production builds (full LTO, opt-level 3); `ci` for CI builds
+ # (opt-level 1, no LTO, parallel codegen — ~3-5x faster compile, functionally
+ # identical binary for e2e). Pass `--build-arg CARGO_PROFILE=ci` from the
+ # workflow when building for the notebook E2E job.
+ ARG CARGO_PROFILE=release
++ARG SCI_BUILD_ID=discovery-prolog
+ # D71 — the untrusted proposers (sense ranker, reading ranker, anaphora,
+ # discourse kind, abbreviation, POS) only exist under `use-llm`. Without them a
+ # formalization run against a doc branch that carries no recorded draws fails
+@@ -37,14 +38,6 @@ COPY ontologies/ ontologies/
+ # eigenius-julia (transitive dep of the CLI's `env build` command) does
+ # `include_str!`s of julia/common/EigeniusJuliaCommon/ at compile time.
+ COPY julia/ julia/
+-# `eigenius-lean-runtime`'s build script reads the workspace's pinned Lean toolchain and bakes it
+-# into a const, so the Dockerfile composer and every Rust caller see one version with no drift.
+-# That crate entered the CLI's build graph when `eigenius-lean` promoted it from a dev-dependency
+-# (D74 §3.3 — the IRI -> Lean name mangling must have ONE implementation, called by both D30's
+-# emitter and the externalizer). Just the pin, not `lean/`: it is the single source of truth elan
+-# reads natively, and the rest of that tree — research projects, the vendored lean4export — has
+-# no business in this image.
+-COPY lean/runtime-worker/lean-toolchain lean/runtime-worker/lean-toolchain
+ COPY patches/ patches/
+ 
+ # Build the CLI binary (includes serve command). Cargo cache mounts persist
+@@ -53,14 +46,15 @@ COPY patches/ patches/
+ # CI runs. The final binary is staged under /out/ so the cache-mounted target/
+ # directory doesn't shadow it on the way out.
+ RUN --mount=type=cache,target=/usr/local/cargo/registry \
+-    --mount=type=cache,target=/build/target \
+-    cargo build --profile ${CARGO_PROFILE} -p eigenius-cli \
++    --mount=type=cache,id=${SCI_BUILD_ID},target=/build/target \
++    cargo tree --locked -p eigenius-cli > /tmp/dependency-tree && cargo build --locked --profile ${CARGO_PROFILE} -p eigenius-cli \
+         ${CARGO_FEATURES:+--features ${CARGO_FEATURES}} \
+     && mkdir -p /out \
+-    && cp /build/target/${CARGO_PROFILE}/eigenius /out/eigenius
++    && cp /tmp/dependency-tree /out/dependency-tree && cp /build/target/${CARGO_PROFILE}/eigenius /out/eigenius
+ 
+ # --- Runtime stage ---
+ FROM debian:bookworm-slim
++COPY --from=rust:1.97-bookworm /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+ 
+ # OCI image labels for registry consumers (GHCR auto-links the image
+ # to the source repository via image.source; Docker Hub / other
+@@ -72,8 +66,10 @@ LABEL org.opencontainers.image.licenses="Apache-2.0"
+ LABEL org.opencontainers.image.vendor="Eigenius"
+ LABEL org.opencontainers.image.documentation="https://github.com/eigenius/eigenius/tree/main/docs"
+ 
+-RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
++RUN sed -i "s|http://deb.debian.org|https://mirrors.ustc.edu.cn|g" /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y ca-certificates swi-prolog-nox=9.0.4+dfsg-2 python3 && rm -rf /var/lib/apt/lists/*
+ 
++COPY --from=builder /out/dependency-tree /opt/dependency-tree
++COPY proof-runtime/ /opt/proof/
+ COPY --from=builder /out/eigenius /usr/local/bin/eigenius
+ 
+ # WordNet's Morphy dictionary is MOUNTED, not baked in — see the compose file.
+diff --git a/deploy/Dockerfile.orchestration b/deploy/Dockerfile.orchestration
+index c519072..6fd4812 100644
+--- a/deploy/Dockerfile.orchestration
++++ b/deploy/Dockerfile.orchestration
+@@ -44,176 +44,11 @@ RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+ RUN npm run build
+ # Output: /build/notebooks/dist/
+ 
+-# --- Stage 2: build the runtime substrate napi addon --------------------------
+-FROM rust:1.97-bookworm AS substrate-builder
+-
+-# Node 22 from NodeSource — Debian bookworm ships Node 18 which is too
+-# old for napi-rs CLI v3 (uses `node:util.styleText`, added in Node 20).
+-RUN apt-get update && apt-get install -y \
+-        protobuf-compiler \
+-        libclang-dev \
+-        curl \
+-        ca-certificates \
+-        gnupg \
+-    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+-    && apt-get install -y nodejs \
+-    && rm -rf /var/lib/apt/lists/*
+-
+-WORKDIR /build
+-
+-# Copy the workspace bits the napi crate transitively pulls in. Order
+-# matches Cargo's lookup — workspace manifest at the root, then each
+-# member crate the addon depends on (runtime-substrate + eigenius-julia
+-# + their workspace siblings reachable through path deps).
+-COPY Cargo.toml Cargo.lock ./
+-# The root workspace `[patch.crates-io]` points `tonic-web` at
+-# `patches/tonic-web`; the `eigenius-r-worker` cdylib build below uses the
+-# root workspace, so the patched source must be in the build context.
+-COPY patches/ patches/
+-COPY kernel/ kernel/
+-COPY crates/ crates/
+-COPY storage/ storage/
+-COPY cli/ cli/
+-COPY proto/ proto/
+-COPY ontologies/ ontologies/
+-COPY orchestration/runtime-substrate-native/ orchestration/runtime-substrate-native/
+-# eigenius-julia `include_str!`s files from julia/common/EigeniusJuliaCommon/
+-# at compile time, so the directory must exist in the build context even
+-# though the addon itself only uses Rust crates.
+-COPY julia/ julia/
+-# eigenius-lean-runtime's build.rs reads `lean/runtime-worker/lean-toolchain`
+-# (the workspace's single source of truth for the Lean toolchain version,
+-# propagated to the Rust side via the `EIGENIUS_LEAN_TOOLCHAIN_VERSION`
+-# cfg-env). Mirror of the julia/ requirement above — this addon links
+-# the authoring-side Lean runtime so the orchestrator can drive Lean
+-# image builds (Phase 20a.5 wiring).
+-COPY lean/ lean/
+-
+-WORKDIR /build/orchestration/runtime-substrate-native
+-RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+-    --mount=type=cache,target=/build/orchestration/runtime-substrate-native/target \
+-    ./node_modules/.bin/napi build --platform --release \
+-    && cp *.node /tmp/ \
+-    && cp index.js index.d.ts package.json /tmp/
+-# `napi build` puts the generated index.js / index.d.ts / *.node files
+-# next to package.json. We stage them under /tmp/ so the cache-mounted
+-# target/ directory doesn't shadow the artifacts on the way out.
+-
+-# Build the R worker cdylib the substrate's RLanguageRuntime loads into
+-# the spawned R container (D55 / D56). It's a root-workspace member
+-# (`crates/eigenius-r-worker`); libR symbols resolve at `dyn.load` in the
+-# worker image, so building the `.so` here needs no R toolchain. Staged
+-# under /tmp/ alongside the driver for the runtime stage to copy in.
+-WORKDIR /build
+-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+-    --mount=type=cache,target=/build/target \
+-    cargo build -p eigenius-r-worker --release \
+-    && cp target/release/libeigenius_r_worker.so /tmp/
+-
+-# D60: the schema.org worker for the generic `oci` tool runtime — a plain Rust
+-# binary (no FFI). The OciToolRuntime bakes it into a pinned image at env-build
+-# time; staged under /tmp/ for the runtime stage to copy in.
+-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+-    --mount=type=cache,target=/build/target \
+-    cargo build -p eigenius-schemaorg-worker --release \
+-    && cp target/release/eigenius-schemaorg-worker /tmp/
+-
+-# --- Stage 3: orchestrator runtime --------------------------------------------
+-FROM denoland/deno:latest
+-
+-# OCI image labels for registry consumers.
+-LABEL org.opencontainers.image.title="eigenius-orchestrator"
+-LABEL org.opencontainers.image.description="Eigenius orchestrator — Deno service hosting the notebook SPA, runtime-substrate workers, and the kernel-facing gRPC client."
+-LABEL org.opencontainers.image.source="https://github.com/eigenius/eigenius"
+-LABEL org.opencontainers.image.licenses="Apache-2.0"
+-LABEL org.opencontainers.image.vendor="Eigenius"
+-LABEL org.opencontainers.image.documentation="https://github.com/eigenius/eigenius/tree/main/docs"
+-
++FROM denoland/deno:2.9.1
+ WORKDIR /app
+-
+-# Install the prebuilt `oxen` CLI (D53 §2 / §9). The substrate shells out to
+-# it to fetch `oxen://` PinnedExternalFile inputs into the depot cache — we use
+-# the prebuilt binary rather than the `liboxen` crate (its ~160 transitive deps
+-# are wrong for our build + TCB). Oxen's release workflow publishes per-arch
+-# Debian packages `oxen-linux-x86_64.deb` / `oxen-linux-arm64.deb` (see the
+-# Oxen RELEASING runbook). Pin the version per release; confirm the latest at
+-# https://github.com/Oxen-AI/Oxen/releases.
+-ARG OXEN_VERSION=0.50.4
+-RUN apt-get update \
+-    && apt-get install -y --no-install-recommends curl ca-certificates \
+-    && arch="$(dpkg --print-architecture)" \
+-    && case "$arch" in \
+-         amd64) oxen_arch=x86_64 ;; \
+-         arm64) oxen_arch=arm64 ;; \
+-         *) echo "unsupported arch for oxen CLI: $arch" >&2; exit 1 ;; \
+-       esac \
+-    && curl -fsSL -o /tmp/oxen.deb \
+-         "https://github.com/Oxen-AI/Oxen/releases/download/v${OXEN_VERSION}/oxen-linux-${oxen_arch}.deb" \
+-    && apt-get install -y --no-install-recommends /tmp/oxen.deb \
+-    && rm -f /tmp/oxen.deb \
+-    && rm -rf /var/lib/apt/lists/* \
+-    && oxen --version
+-
+-# Cache Deno deps from the source layout.
+-COPY orchestration/deno.json ./
++COPY orchestration/deno.json orchestration/deno.lock ./
+ COPY orchestration/src/ src/
+-RUN deno cache src/main.ts
+-
+-# Bundle the notebook SPA into the image. The static-file route (D22 §6.10)
+-# reads EIGENIUS_NOTEBOOK_STATIC at runtime and serves /notebooks/* from it.
++RUN deno cache --frozen src/main.ts
+ COPY --from=notebook-builder /build/notebooks/dist/ /app/notebooks/
+-
+-# Drop the substrate addon next to the orchestrator source. The TS
+-# loader (`src/runtime/loadAddon.ts`) resolves the addon via
+-# `../../runtime-substrate-native/index.js` from `src/runtime/`, so
+-# the addon directory must live at `/app/runtime-substrate-native/`.
+-COPY --from=substrate-builder /tmp/index.js \
+-                              /tmp/index.d.ts \
+-                              /tmp/package.json \
+-                              /app/runtime-substrate-native/
+-COPY --from=substrate-builder /tmp/*.node /app/runtime-substrate-native/
+-
+-# Bake the Julia worker source (Project.toml / Manifest.toml /
+-# src/JuliaWorker.jl) into the image. The substrate's
+-# `JuliaLanguageRuntime` reads these to compute the manifest hash that
+-# anchors the cross-check provenance trace and to compose the worker's
+-# Dockerfile when an env image is built lazily.
+-COPY julia/runtime-worker/ /opt/eigenius/julia-runtime-worker/
+-
+-# Bake the R worker assets (D55 / D56): the driver the spawned R
+-# container runs + the cdylib it `dyn.load`s. `RLanguageRuntime` reads
+-# these host paths to compute the cross-check manifest hash; they must
+-# match the recipe that built the R worker image.
+-COPY crates/eigenius-r-worker/r/EigeniusRWorker.R /opt/eigenius/r-runtime-worker/EigeniusRWorker.R
+-COPY --from=substrate-builder /tmp/libeigenius_r_worker.so /opt/eigenius/r-runtime-worker/libeigenius_r_worker.so
+-
+-# D60: the schema.org worker binary for the `oci` tool runtime. OciToolRuntime
+-# bakes it into a pinned image + computes the cross-check manifest hash from it.
+-COPY --from=substrate-builder /tmp/eigenius-schemaorg-worker /opt/eigenius/oci-runtime-worker/eigenius-schemaorg-worker
+-
+-ENV EIGENIUS_KERNEL_ENDPOINT=http://eigenius-kernel:50051
+ ENV EIGENIUS_NOTEBOOK_STATIC=/app/notebooks
+-ENV EIGENIUS_JULIA_WORKER_PROJECT_DIR=/opt/eigenius/julia-runtime-worker
+-ENV EIGENIUS_JULIA_BASE_IMAGE_REF=docker.io/library/julia:1.12-bookworm
+-ENV EIGENIUS_JULIA_DEPOT_PATH=/var/lib/eigenius/substrate-depot
+-ENV EIGENIUS_R_DRIVER_PATH=/opt/eigenius/r-runtime-worker/EigeniusRWorker.R
+-ENV EIGENIUS_R_CDYLIB_PATH=/opt/eigenius/r-runtime-worker/libeigenius_r_worker.so
+-ENV EIGENIUS_R_BASE_IMAGE_REF=docker.io/bioconductor/bioconductor_docker:RELEASE_3_18
+-ENV EIGENIUS_R_DEPOT_PATH=/var/lib/eigenius/substrate-depot
+-# D60: register the generic `oci` tool runtime (the schema.org generator lift).
+-ENV EIGENIUS_OCI_WORKER_BINARY_PATH=/opt/eigenius/oci-runtime-worker/eigenius-schemaorg-worker
+-ENV EIGENIUS_OCI_BASE_IMAGE_REF=docker.io/library/debian:bookworm-slim
+-ENV EIGENIUS_OCI_DEPOT_PATH=/var/lib/eigenius/substrate-depot
+-# Oxen auth (D53 §10): the `oxen` CLI reads `auth_config.toml` from
+-# $OXEN_CONFIG_DIR. The deployment mounts the per-host bearer token here from
+-# its secret store (the credential is substrate-side only; it never enters a
+-# worker image). Self-hosted http servers also set EIGENIUS_OXEN_SCHEME=http.
+-ENV OXEN_CONFIG_DIR=/var/lib/eigenius/oxen-config
+-
+-EXPOSE 8080
+-
+-# Run via `deno task start` so Deno permission flags + unstable
+-# features stay in `deno.json` rather than scattered across deploy
+-# manifests.
+-CMD ["deno", "task", "start"]
++CMD ["deno","task","start"]
+diff --git a/kernel/src/bootstrap/mod.rs b/kernel/src/bootstrap/mod.rs
+index a3fde1b..e8e1d0d 100644
+--- a/kernel/src/bootstrap/mod.rs
++++ b/kernel/src/bootstrap/mod.rs
+@@ -319,24 +319,9 @@ const BOOTSTRAP_CHAIN: &[BootstrapOntology] = &[
+         source: include_str!("../../../ontologies/formulas/formulas-ontology.json"),
+         format: OntologyFormat::Json,
+     },
+-    // `lean-expressions` was here — the chain-mirrored Lean expression form (D40's
+-    // `LeanName` / `LeanLevel` / `LeanLevelList` / `LeanExpr` inductives) that
+-    // `LeanProofTerm.proposition` referred to. D74 §6.3.1 deleted that slot: the Lean goal is
+-    // manufactured FROM the claim and compared with `def_eq`, so nothing recovers a proposition
+-    // out of Lean any more and the four inductives named nothing.
+-    // lean-runtime-classes (Phase 20a.5a / D28 §10.3) — the Lean language
+-    // runtime's authoring-side resource classes (LeanProject / LeanPackage /
+-    // LeanPackagePin / LeanEnvironment).
+     BootstrapOntology {
+-        name: "lean-runtime-classes",
+-        source: include_str!("../../../ontologies/lean/lean-runtime-classes.eigon.json"),
+-        format: OntologyFormat::Json,
+-    },
+-    // lean-institution (Phase 20a.4 / D28) — the Lean 4 verification institution
+-    // and its v1 surface (LeanProofTerm / qc_proof_check QueryClass / ExportFormat).
+-    BootstrapOntology {
+-        name: "lean-institution",
+-        source: include_str!("../../../ontologies/lean/lean-institution.eigon.json"),
++        name: "prolog-institution",
++        source: include_str!("../../../ontologies/prolog/institution.json"),
+         format: OntologyFormat::Json,
+     },
+     // reasoning (D39 Phase 8) — the Justification Logic institution's chain
+diff --git a/ontologies/core/core-ontology.json b/ontologies/core/core-ontology.json
+index a0f852d..fe50070 100644
+--- a/ontologies/core/core-ontology.json
++++ b/ontologies/core/core-ontology.json
+@@ -995,7 +995,7 @@
+       "urn:eigenius:core:InductiveType"
+     ],
+     "urn:eigenius:core:short_name": "Term",
+-    "urn:eigenius:core:description": "Chain-mirrored EigenTT type fragment. Encodes closed EigenTT type expressions (axiom statements, theorem statements, propositional institutional artifacts) as queryable chain values. Covers the type-level subset of EigenTT's Exp — universes, dependent binders, propositional equality, references to chain-declared type formers, and the size sort. One ctor is not type-level: `Checked(payload_iri)` (D87 §4.2), a reference to a proof an external checker verified, which appears only as `eigentt:Judgement.holds`'s `term` argument. It is its own ctor rather than a `ConstRef` because `ConstRef` resolves by the target's class and yields EigonClass / EigonAxiom / Const, none of which a `lean:LeanProofPayload` instance is — and because putting 'asserted without proof' and 'checked by nanoda' in one form is the conflation D87 §4.1 withdrew. The kernel's `check` REFUSES it: it has no proof of the proposition and will not manufacture one, so a hand-authored `holds(logic_lean4, Checked(_), _)` is rejected at commit, while an institution-emitted one — minted after the checker returned — never reaches validation, because `structural_validate` runs before `autoonload_dispatch` and the followup pipeline slice has no validation phase. Four more are proof-level (D99 §10): `Refl`, `IdJ` (the identity eliminator) and `PropAccess` (a resource's field), with which congruence over a field is a chain term; and `Apart(ty, lhs, rhs)`, a proof of `Id(ty, lhs, rhs) -> logic:False` that the kernel admits only when lhs and rhs evaluate to distinct canonical literals (string, integer, boolean, rational, unit). Together they prove two resources distinct when a field of theirs holds distinct literals, without assuming unique names. Declared in CORE rather than beside eigentt:Axiom because core:param_kind and core:type_name carry eigentt:Term values and a lower layer cannot reference a higher one; the IRI keeps its eigentt: prefix because a namespace is a naming convention, not a layer assertion (N4). The value shape follows D32 §3.7's `{\"ctor\": <name>, \"args\": [...]}` form; the validator checks each value tree against the ctor schema declared here. See D47.",
++    "urn:eigenius:core:description": "Chain-mirrored EigenTT type fragment. Encodes closed EigenTT type expressions (axiom statements, theorem statements, propositional institutional artifacts) as queryable chain values. Covers the type-level subset of EigenTT's Exp — universes, dependent binders, propositional equality, references to chain-declared type formers, and the size sort. One ctor is not type-level: `Checked(payload_iri)` (D87 §4.2), a reference to a proof an external checker verified, which appears only as `eigentt:Judgement.holds`'s `term` argument. It is its own ctor rather than a `ConstRef` because `ConstRef` resolves by the target's class and yields EigonClass / EigonAxiom / Const, none of which a `lean:LeanProofPayload` instance is — and because putting 'asserted without proof' and 'checked by nanoda' in one form is the conflation D87 §4.1 withdrew. The kernel's `check` REFUSES it: it has no proof of the proposition and will not manufacture one, so a hand-authored `holds(logic_prolog, Checked(_), _)` is rejected at commit, while an institution-emitted one — minted after the checker returned — never reaches validation, because `structural_validate` runs before `autoonload_dispatch` and the followup pipeline slice has no validation phase. Four more are proof-level (D99 §10): `Refl`, `IdJ` (the identity eliminator) and `PropAccess` (a resource's field), with which congruence over a field is a chain term; and `Apart(ty, lhs, rhs)`, a proof of `Id(ty, lhs, rhs) -> logic:False` that the kernel admits only when lhs and rhs evaluate to distinct canonical literals (string, integer, boolean, rational, unit). Together they prove two resources distinct when a field of theirs holds distinct literals, without assuming unique names. Declared in CORE rather than beside eigentt:Axiom because core:param_kind and core:type_name carry eigentt:Term values and a lower layer cannot reference a higher one; the IRI keeps its eigentt: prefix because a namespace is a naming convention, not a layer assertion (N4). The value shape follows D32 §3.7's `{\"ctor\": <name>, \"args\": [...]}` form; the validator checks each value tree against the ctor schema declared here. See D47.",
+     "urn:eigenius:core:ctors": [
+       {
+         "urn:eigenius:core:is_a": [
+@@ -2882,7 +2882,7 @@
+       "urn:eigenius:core:InductiveType"
+     ],
+     "urn:eigenius:core:short_name": "IsVerifiedAs",
+-    "urn:eigenius:core:description": "A proof of `P` about the resource at `iri` was checked by a proof checker. The strongest grade, and the only one no author can assert into existence: it is reached exclusively through a checked judgement. Admitted by a `prov:VerificationTrace`, keyed off the `prov:judgement` that trace carries — `holds(logic, t, P)`, the checker's own result — rather than off whatever the target resource says about itself. The Lean institution emits one on every `Holds` (`2026-09-03`). What makes this the grade no author can assert is not the type's zero arity but the `Checked` term inside that judgement: the kernel's own checker REFUSES it, having no proof of `P` and no way to manufacture one, so a hand-authored `holds(logic_lean4, ...)` is rejected at commit while the institution's emission never reaches validation (D87 §4.3). Declared in CORE rather than beside `justification:Grounds` because the kernel CONSTRUCTS inhabitants of this type — `layer::synthesize_chain_witness` returns a `Val::ChainWitness` when the layer admits a matching key — and a type the kernel inhabits cannot be owned by a layer above it: an ontology edit could otherwise change the arity the kernel's synthesis hook assumes, or remove the declaration the hook resolves by IRI. Unlike the other two, this family is PROVABLE rather than postulated — `judgements-and-warrants.tex`: *the Verified state is provable, whereas Declared and Observed states are postulated*. D87 §5 is what makes the proof re-runnable in practice: the trace carries the checker's judgement plus the permitted axiom set, the checked declaration and the checker's identity, so any party can re-run the check and reach the same verdict. The lookup is a decision procedure over the layer's Trace resources, recomputed every time and persisted nowhere. The type stays declared because the premise is what makes `justification:Grounds.verified` conditional — without it the constructor is unconditional and the grade becomes assertable by anyone writing a certificate. The `witness:` prefix is kept because a namespace is a naming convention, not a layer assertion (N4), the same rule that puts `eigentt:Term` here. Signature is `core:iri -> Prop -> Prop`: the IRI of the underlying resource and the proposition it carries. The first index was `core:string` until D88 §3 declared the leaf, which is what makes the slot state that it holds a reference rather than leaving every consumer to guess with a `urn:` prefix test. ZERO ctors, deliberately — no user-constructible inhabitant exists, so the only route to a value of this type is the kernel's synthesis against a committed trace.",
++    "urn:eigenius:core:description": "A proof of `P` about the resource at `iri` was checked by a proof checker. The strongest grade, and the only one no author can assert into existence: it is reached exclusively through a checked judgement. Admitted by a `prov:VerificationTrace`, keyed off the `prov:judgement` that trace carries — `holds(logic, t, P)`, the checker's own result — rather than off whatever the target resource says about itself. The Lean institution emits one on every `Holds` (`2026-09-03`). What makes this the grade no author can assert is not the type's zero arity but the `Checked` term inside that judgement: the kernel's own checker REFUSES it, having no proof of `P` and no way to manufacture one, so a hand-authored `holds(logic_prolog, ...)` is rejected at commit while the institution's emission never reaches validation (D87 §4.3). Declared in CORE rather than beside `justification:Grounds` because the kernel CONSTRUCTS inhabitants of this type — `layer::synthesize_chain_witness` returns a `Val::ChainWitness` when the layer admits a matching key — and a type the kernel inhabits cannot be owned by a layer above it: an ontology edit could otherwise change the arity the kernel's synthesis hook assumes, or remove the declaration the hook resolves by IRI. Unlike the other two, this family is PROVABLE rather than postulated — `judgements-and-warrants.tex`: *the Verified state is provable, whereas Declared and Observed states are postulated*. D87 §5 is what makes the proof re-runnable in practice: the trace carries the checker's judgement plus the permitted axiom set, the checked declaration and the checker's identity, so any party can re-run the check and reach the same verdict. The lookup is a decision procedure over the layer's Trace resources, recomputed every time and persisted nowhere. The type stays declared because the premise is what makes `justification:Grounds.verified` conditional — without it the constructor is unconditional and the grade becomes assertable by anyone writing a certificate. The `witness:` prefix is kept because a namespace is a naming convention, not a layer assertion (N4), the same rule that puts `eigentt:Term` here. Signature is `core:iri -> Prop -> Prop`: the IRI of the underlying resource and the proposition it carries. The first index was `core:string` until D88 §3 declared the leaf, which is what makes the slot state that it holds a reference rather than leaving every consumer to guess with a `urn:` prefix test. ZERO ctors, deliberately — no user-constructible inhabitant exists, so the only route to a value of this type is the kernel's synthesis against a committed trace.",
+     "urn:eigenius:core:type_params": [],
+     "urn:eigenius:core:indices": [
+       {
+@@ -3055,12 +3055,12 @@
+     "urn:eigenius:core:description": "The kernel's own type checker. The degenerate and privileged case: the type IS the proposition, so no comorphism is needed and the satisfaction-preservation obligation is vacuous. Under inhabitation semantics the assertion that the checker accepts `t : P` and the assertion that `P` holds are the same statement, so soundness is discharged by construction rather than argued."
+   },
+   {
+-    "@id": "urn:eigenius:eigentt:logic_lean4",
++    "@id": "urn:eigenius:eigentt:logic_prolog",
+     "urn:eigenius:core:is_a": [
+       "urn:eigenius:eigentt:Logic"
+     ],
+-    "urn:eigenius:core:short_name": "logic_lean4",
+-    "urn:eigenius:core:description": "Lean 4, re-checked in process by the `nanoda_lib` kernel reimplementation. Because that checker is statically linked into the host kernel, admitting this logic puts the whole of `nanoda_lib` inside the trusted computing base. Needs a comorphism relating the native Lean proposition to the graph proposition, and the primary risk it carries is not that the Lean kernel accepts falsehoods but that the translated proposition fails to denote the target one."
++    "urn:eigenius:core:short_name": "logic_prolog",
++    "urn:eigenius:core:description": "ISO Prolog certificate checker for graph propositions."
+   },
+   {
+     "@id": "urn:eigenius:eigentt:Judgement",
+diff --git a/orchestration/runtime-substrate-native/Cargo.toml b/orchestration/runtime-substrate-native/Cargo.toml
+index 45ff5f2..647fe3f 100644
+--- a/orchestration/runtime-substrate-native/Cargo.toml
++++ b/orchestration/runtime-substrate-native/Cargo.toml
+@@ -18,7 +18,6 @@ napi-derive = "3"
+ tokio = { version = "1", features = ["rt", "rt-multi-thread", "time", "macros", "sync"] }
+ eigenius-runtime-substrate = { path = "../../crates/runtime-substrate", features = ["test-runtime"] }
+ eigenius-julia = { path = "../../crates/eigenius-julia" }
+-eigenius-lean-runtime = { path = "../../crates/eigenius-lean-runtime" }
+ eigenius-r = { path = "../../crates/eigenius-r" }
+ eigenius-oci = { path = "../../crates/eigenius-oci" }
+ eigenius-config = { path = "../../crates/eigenius-config" }
+diff --git a/orchestration/runtime-substrate-native/src/lib.rs b/orchestration/runtime-substrate-native/src/lib.rs
+index deaf2d7..73a1823 100644
+--- a/orchestration/runtime-substrate-native/src/lib.rs
++++ b/orchestration/runtime-substrate-native/src/lib.rs
+@@ -51,7 +51,6 @@
+ 
+ use eigenius_config::Loader as ConfigLoader;
+ use eigenius_julia::JuliaLanguageRuntime;
+-use eigenius_lean_runtime::LeanLanguageRuntime;
+ use eigenius_oci::OciToolRuntime;
+ use eigenius_r::RLanguageRuntime;
+ use eigenius_runtime_substrate::facade::{DispatchOutcome, SubstrateDispatcher};
+@@ -164,57 +163,6 @@ pub fn register_julia_language_runtime(
+         .map_err(into_napi_err)
+ }
+ 
+-/// Register the [`LeanLanguageRuntime`] under language_id="lean".
+-/// Idempotent within a process — calling twice surfaces an explicit
+-/// `RegistryError::AlreadyRegistered`.
+-///
+-/// `worker_project_dir` points at `lean/runtime-worker/` (the directory
+-/// containing `lakefile.lean`, the worker Lake project, and the
+-/// vendored `lean4export/` tree) — copied into the orchestrator image
+-/// at build time. `cdylib_path` is the host path to
+-/// `libeigenius_lean_worker.so` the worker binary dynamically links
+-/// against. `lean_common_dir` points at `lean/common/EigeniusLeanCommon/`
+-/// — the hand-authored Lake package that generated mirrors depend on;
+-/// staged into the image so the in-image lake-build of the mirror can
+-/// resolve `require EigeniusLeanCommon` offline (Phase 20a.6.x).
+-/// `base_image_ref` is the digest-pinned Debian-slim (or equivalent)
+-/// base image the Lean toolchain is installed onto. `depot_path` is
+-/// the shared host/container path used for substrate artifacts and
+-/// worker UDS sockets — must match the orchestrator's bind-mount in
+-/// `docker-compose.yml` so DooD-spawned worker containers see the same
+-/// path the orchestrator wrote (D26 §9.5).
+-#[napi]
+-pub fn register_lean_language_runtime(
+-    worker_project_dir: String,
+-    cdylib_path: String,
+-    lean_common_dir: String,
+-    base_image_ref: String,
+-    depot_path: String,
+-) -> Result<()> {
+-    let config = ConfigLoader::new()
+-        .load()
+-        .map_err(|e| into_napi_err(format!("eigenius-config load: {e}")))?;
+-
+-    let depot = PathBuf::from(&depot_path);
+-    let spawner_config =
+-        DockerSpawnerConfig::from_substrate_config(depot.clone(), &config.substrate);
+-    let spawner = DockerServiceSpawner::new(spawner_config)
+-        .map_err(|e| into_napi_err(format!("DockerServiceSpawner::new: {e}")))?;
+-    let runtime = LeanLanguageRuntime::new(
+-        PathBuf::from(worker_project_dir),
+-        PathBuf::from(cdylib_path),
+-        PathBuf::from(lean_common_dir),
+-        base_image_ref,
+-        Arc::new(spawner),
+-        depot,
+-    );
+-    let mut d = dispatcher().lock().map_err(lock_err)?;
+-    // D53 §7 / Phase 1.5: see `register_julia_language_runtime`.
+-    d.set_extfile_cache_root(PathBuf::from(&depot_path).join("extfile-cache"));
+-    d.register_language_runtime(Box::new(runtime))
+-        .map_err(into_napi_err)
+-}
+-
+ /// Register the [`OciToolRuntime`] under language_id="oci" (D60). Idempotent
+ /// within a process — calling twice surfaces an explicit
+ /// `RegistryError::AlreadyRegistered`.
+diff --git a/orchestration/src/main.ts b/orchestration/src/main.ts
+index 98caa8c..410e88d 100644
+--- a/orchestration/src/main.ts
++++ b/orchestration/src/main.ts
+@@ -65,20 +65,6 @@ const JULIA_WORKER_PROJECT_DIR = Deno.env.get(
+ const JULIA_BASE_IMAGE_REF = Deno.env.get("EIGENIUS_JULIA_BASE_IMAGE_REF");
+ const JULIA_DEPOT_PATH = Deno.env.get("EIGENIUS_JULIA_DEPOT_PATH");
+ 
+-/** Configuration for the Lean language runtime. All five must be set
+- * for Lean to register; if any is missing the runtime stays
+- * unregistered and Lean dispatches surface a typed `UnknownLanguage`
+- * error. The substrate path is wider than Julia's because Lean stages
+- * three host-side artifacts: the Lake worker project, the cdylib the
+- * worker links against, and the EigeniusLeanCommon Lake package the
+- * generated mirrors depend on. Phase 20a.5 wiring. */
+-const LEAN_WORKER_PROJECT_DIR = Deno.env.get(
+-  "EIGENIUS_LEAN_WORKER_PROJECT_DIR",
+-);
+-const LEAN_CDYLIB_PATH = Deno.env.get("EIGENIUS_LEAN_CDYLIB_PATH");
+-const LEAN_COMMON_DIR = Deno.env.get("EIGENIUS_LEAN_COMMON_DIR");
+-const LEAN_BASE_IMAGE_REF = Deno.env.get("EIGENIUS_LEAN_BASE_IMAGE_REF");
+-const LEAN_DEPOT_PATH = Deno.env.get("EIGENIUS_LEAN_DEPOT_PATH");
+ 
+ /** Configuration for the R language runtime (D55 / D56). All four must
+  * be set for R to register; if any is missing the runtime stays
+@@ -165,40 +151,6 @@ function main() {
+         );
+       }
+     }
+-    if (
+-      LEAN_WORKER_PROJECT_DIR && LEAN_CDYLIB_PATH && LEAN_COMMON_DIR &&
+-      LEAN_BASE_IMAGE_REF && LEAN_DEPOT_PATH
+-    ) {
+-      try {
+-        substrateAddon.registerLeanLanguageRuntime(
+-          LEAN_WORKER_PROJECT_DIR,
+-          LEAN_CDYLIB_PATH,
+-          LEAN_COMMON_DIR,
+-          LEAN_BASE_IMAGE_REF,
+-          LEAN_DEPOT_PATH,
+-        );
+-        log.info(
+-          operation.COMPONENT_REGISTER,
+-          "registered LeanLanguageRuntime",
+-          {
+-            worker_project_dir: LEAN_WORKER_PROJECT_DIR,
+-            cdylib_path: LEAN_CDYLIB_PATH,
+-            lean_common_dir: LEAN_COMMON_DIR,
+-            base_image_ref: LEAN_BASE_IMAGE_REF,
+-            depot_path: LEAN_DEPOT_PATH,
+-          },
+-        );
+-      } catch (e) {
+-        log.warn(
+-          operation.COMPONENT_REGISTER,
+-          "failed to register LeanLanguageRuntime",
+-          {
+-            error_kind: "lean_runtime_register_failed",
+-            error_message: e instanceof Error ? e.message : String(e),
+-          },
+-        );
+-      }
+-    }
+     if (
+       R_DRIVER_PATH && R_CDYLIB_PATH && R_BASE_IMAGE_REF && R_DEPOT_PATH
+     ) {
+diff --git a/orchestration/src/runtime/loadAddon.ts b/orchestration/src/runtime/loadAddon.ts
+index a64090d..60ed932 100644
+--- a/orchestration/src/runtime/loadAddon.ts
++++ b/orchestration/src/runtime/loadAddon.ts
+@@ -61,26 +61,6 @@ export interface RuntimeSubstrateAddon {
+     depotPath: string,
+   ): void;
+ 
+-  /** Register the Lean language runtime under language_id="lean".
+-   * `workerProjectDir` points at `lean/runtime-worker/` (the directory
+-   * containing `lakefile.lean`, the worker Lake project, and the
+-   * vendored `lean4export/` tree). `cdylibPath` is the host path to
+-   * `libeigenius_lean_worker.so` the worker binary dynamically links
+-   * against. `leanCommonDir` points at `lean/common/EigeniusLeanCommon/`
+-   * — the hand-authored Lake package that generated mirrors depend on;
+-   * staged into the image so the in-image lake-build of the mirror
+-   * can resolve `require EigeniusLeanCommon` offline (Phase 20a.6.x).
+-   * `baseImageRef` is the digest-pinned base image. `depotPath` is
+-   * the shared host/container path (same constraint as the Julia
+-   * variant). Phase 20a.5 wiring. */
+-  registerLeanLanguageRuntime(
+-    workerProjectDir: string,
+-    cdylibPath: string,
+-    leanCommonDir: string,
+-    baseImageRef: string,
+-    depotPath: string,
+-  ): void;
+-
+   /** Register the R language runtime under language_id="r" (D55 / D56).
+    * `driverPath` points at `EigeniusRWorker.R` and `cdylibPath` at
+    * `libeigenius_r_worker.so` — both baked into the R worker image; they

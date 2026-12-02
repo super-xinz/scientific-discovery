@@ -40,11 +40,16 @@ def verify(run, domain="alloy", override=None):
     if errors:
         return errors
     data = json.loads((folder / "result.json").read_text())
-    with tempfile.TemporaryDirectory() as tmp:
-        # Rebuild the statement from measured values and policy; run the trusted proof template again.
-        fresh = plug.reprove(data, Path(tmp))
-        if fresh["source_sha256"] != claim["proof"]["source_sha256"]:
-            return ["proof statement mismatch"]
+    from . import proofs
+    docs = json.loads((folder / "proof.json").read_text())
+    receipts = json.loads((folder / "receipts.json").read_text())
+    if [doc["goal"] for doc in docs] != plug.expected_goals(data) or len(receipts) != len(docs):
+        return ["proof statement mismatch"]
+    try:
+        for doc, receipt in zip(docs, receipts):
+            proofs.replay(**doc, receipt=receipt)
+    except (KeyError, RuntimeError, ValueError) as exc:
+        return [str(exc)]
     return []
 
 

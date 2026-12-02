@@ -37,24 +37,42 @@ def main(run):
                 errors=verify(copy),
             )
         )
-    f = out / "Inverse.lean"
-    template = (trial / "Candidate.lean").read_text()
-    f.write_text(
-        template.replace("let f := (x - a) / (b - a)", "let f := (b - a) / (x - a)", 1)
-    )
-    r = subprocess.run(
-        [os.environ["LEAN"], str(f)], capture_output=True, text=True, timeout=75
-    )
-    (out / "inverse-lean.log").write_text(r.stdout + r.stderr)
-    if not r.returncode:
-        raise ValueError("false lever passed")
-    facts.append(
-        dict(
-            test="inverted_lever_rule",
-            exit_code=r.returncode,
-            errors=["see inverse-lean.log"],
-        )
-    )
+    from engine import proofs
+    from domains.alloy import verify as gates
+    goal = gates.law()
+    literal = goal[proofs.T+"App-arg"]
+    names, relations = json.loads(literal[proofs.T+"LitString-value"])
+    def invert(term):
+        if isinstance(term,list):
+            if term and term[0]=="div":
+                term[1],term[2]=term[2],term[1]
+            else:
+                for child in term:
+                    invert(child)
+    invert(relations)
+    wrong_goal=proofs.field_goal(names,relations)
+    try:
+        proofs.submit(wrong_goal,proofs.propose(wrong_goal,["ordered_field"]))
+    except ValueError as exc:
+        facts.append(dict(test="inverted_lever_rule",errors=[exc.args[0]]))
+    else:
+        raise AssertionError("inverted law accepted")
+    with tempfile.TemporaryDirectory() as tmp:
+        copy=Path(tmp)/"case"
+        shutil.copytree(run,copy)
+        (copy/"baseline/result.json").unlink()
+        facts.append(dict(test="missing_benchmark",errors=verify(copy)))
+    for name, filename in [("changed_steps","proof.json"),("changed_receipt","receipts.json")]:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy=Path(tmp)/"case"
+            shutil.copytree(run,copy)
+            path=copy/pub["trial"]/filename
+            path.write_text(path.read_text().replace("ordered_field","replacement").replace("sha256:","different:",1))
+            facts.append(dict(test=name,errors=verify(copy)))
+    facts.append(dict(test="different_policy",errors=verify(run,override=dict(claim,policy_sha256="other"))))
+    raw=json.loads((trial/"result.json").read_text())
+    raw["certificate"]["lower_bounds"].pop(next(iter(raw["certificate"]["lower_bounds"])))
+    facts.append(dict(test="incomplete_phase_certificate",errors=gates.check(raw,claim["x_al"])))
     db = databases.load("alni_dupin")
     result = equilibrium(
         list(db.phase_models(("AL", "NI")).values()), x=0.30, T=1200.0, certify="none"
@@ -69,6 +87,9 @@ def main(run):
             certificate=raw,
         ),
     )
+    raw_result=json.loads((trial/"result.json").read_text())
+    raw_result["certificate"]=raw
+    facts.append(dict(test="unfinished_search",errors=gates.check(raw_result,claim["x_al"])))
     for item in facts:
         if not item["errors"]:
             raise ValueError(item)

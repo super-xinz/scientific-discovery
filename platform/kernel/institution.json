@@ -1,0 +1,134 @@
+[
+  {
+    "@id": "urn:eigenius:prolog:institution",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:institution:Institution"
+    ],
+    "urn:eigenius:institution:institution_iri": "urn:eigenius:prolog:institution",
+    "urn:eigenius:institution:institution_name": "ISO Prolog",
+    "urn:eigenius:institution:runtime": "urn:eigenius:institution:runtimes:in_process",
+    "urn:eigenius:core:description": "Proof checking at the current graph layer."
+  },
+  {
+    "@id": "urn:eigenius:prolog:ProofPayload",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Class"
+    ],
+    "urn:eigenius:core:short_name": "ProofPayload",
+    "urn:eigenius:core:description": "A serialized, non-executable proof tree.",
+    "urn:eigenius:core:requires": [
+      "urn:eigenius:prolog:payload_bytes"
+    ]
+  },
+  {
+    "@id": "urn:eigenius:prolog:payload_bytes",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Property"
+    ],
+    "urn:eigenius:core:short_name": "payload_bytes",
+    "urn:eigenius:core:description": "payload bytes",
+    "urn:eigenius:core:data_type": "urn:eigenius:core:string",
+    "urn:eigenius:core:domain": [
+      "urn:eigenius:prolog:ProofPayload"
+    ]
+  },
+  {
+    "@id": "urn:eigenius:prolog:ProofTerm",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Class"
+    ],
+    "urn:eigenius:core:short_name": "ProofTerm",
+    "urn:eigenius:core:description": "Binds a named proof payload to a graph claim.",
+    "urn:eigenius:core:requires": [
+      "urn:eigenius:prolog:proof_payload",
+      "urn:eigenius:prolog:claim_iri"
+    ]
+  },
+  {
+    "@id": "urn:eigenius:prolog:proof_payload",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Property"
+    ],
+    "urn:eigenius:core:short_name": "proof_payload",
+    "urn:eigenius:core:description": "proof payload",
+    "urn:eigenius:core:data_type": "urn:eigenius:core:resource",
+    "urn:eigenius:core:class_types": [
+      "urn:eigenius:prolog:ProofPayload"
+    ],
+    "urn:eigenius:core:domain": [
+      "urn:eigenius:prolog:ProofTerm"
+    ]
+  },
+  {
+    "@id": "urn:eigenius:prolog:claim_iri",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Property"
+    ],
+    "urn:eigenius:core:short_name": "claim_iri",
+    "urn:eigenius:core:description": "claim iri",
+    "urn:eigenius:core:data_type": "urn:eigenius:core:string",
+    "urn:eigenius:core:format": "urn:eigenius:core:formats:iri",
+    "urn:eigenius:core:domain": [
+      "urn:eigenius:prolog:ProofTerm"
+    ]
+  },
+  {
+    "@id": "urn:eigenius:prolog:extract_payload",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:institution:ExportFormat"
+    ],
+    "urn:eigenius:core:short_name": "extract_payload",
+    "urn:eigenius:core:description": "ef lean proof payload",
+    "urn:eigenius:institution:from_class": "urn:eigenius:prolog:ProofTerm",
+    "urn:eigenius:institution:payload_type": "urn:eigenius:core:string",
+    "urn:eigenius:institution:institution_ref": "urn:eigenius:prolog:institution",
+    "urn:eigenius:institution:procedure": "urn:eigenius:prolog:extract"
+  },
+  {
+    "@id": "urn:eigenius:prolog:qc_proof_check",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:institution:QueryClass"
+    ],
+    "urn:eigenius:core:short_name": "qc_proof_check",
+    "urn:eigenius:core:description": "qc proof check",
+    "urn:eigenius:institution:query_class": "urn:eigenius:prolog:ProofTerm",
+    "urn:eigenius:institution:result_class": "urn:eigenius:institution:Verdict",
+    "urn:eigenius:institution:dispatch_role": [
+      "urn:eigenius:institution:dispatch_roles:auto_on_load",
+      "urn:eigenius:institution:dispatch_roles:on_demand"
+    ],
+    "urn:eigenius:institution:query_handler": "urn:eigenius:prolog:check",
+    "urn:eigenius:institution:institution_ref": "urn:eigenius:prolog:institution"
+  },
+  {
+    "@id": "urn:eigenius:prolog:ordered_rational_statement",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:eigentt:Axiom"
+    ],
+    "urn:eigenius:core:short_name": "OrderedRationalStatement",
+    "urn:eigenius:core:description": "The encoded rational relations hold for all strictly ordered assignments.",
+    "urn:eigenius:eigentt:axiom_statement": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-Pi"
+      ],
+      "urn:eigenius:eigentt:Term-Pi-name": "",
+      "urn:eigenius:eigentt:Term-Pi-dom": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:core:string",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-Pi-body": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-Sort"
+        ],
+        "urn:eigenius:eigentt:Term-Sort-level": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:core:Level-Zero"
+          ]
+        }
+      }
+    }
+  }
+]

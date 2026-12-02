@@ -1,25 +1,17 @@
-name: scientific-discovery
+name: scientific-discovery-prolog
 services:
-  seed:
-    image: research-kernel:7e308c3
-    entrypoint: ["/bin/sh","-ec"]
-    command: ['if [ -z "$$(ls -A /db)" ]; then tar xzf /seed.tar.gz -C /db; fi']
-    volumes: ["research_db:/db", "./examples/evidence-db.tar.gz:/seed.tar.gz:ro"]
   kernel:
-    depends_on:
-      seed:
-        condition: service_completed_successfully
-    image: research-kernel:7e308c3
+    image: discovery-kernel:prolog
     command: ["serve","--port","50051","--orchestrator","http://orchestrator:8080","--db","/var/lib/eigenius/db"]
     environment:
       EIGENIUS_ORCHESTRATOR_ENDPOINT: http://orchestrator:8080
-    ports: ["127.0.0.1:${SCI_KERNEL_PORT:-51059}:50051"]
+    ports: ["127.0.0.1:${SCI_KERNEL_PORT:-51159}:50051"]
     volumes: ["research_db:/var/lib/eigenius/db"]
   orchestrator:
-    image: research-orchestrator:7e308c3
+    image: discovery-orchestrator:prolog
     environment:
       EIGENIUS_KERNEL_ENDPOINT: http://kernel:50051
       EIGENIUS_ORCHESTRATOR_PORT: "8080"
-    ports: ["127.0.0.1:${SCI_NOTEBOOK_PORT:-18089}:8080"]
+    ports: ["127.0.0.1:${SCI_NOTEBOOK_PORT:-18189}:8080"]
 volumes:
   research_db:

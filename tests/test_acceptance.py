@@ -56,16 +56,3 @@ def test_native_global_certificate_does_not_imply_target():
 )
 def test_wrong_input_type_or_range(value):
     assert not valid_input(value)
-
-
-def test_inverted_lever_is_rejected(tmp_path):
-    good = (TRIAL / "Candidate.lean").read_text()
-    # Mutate only the definition in the general theorem, retaining its hypotheses and conclusions.
-    bad = good.replace("let f := (x - a) / (b - a)", "let f := (b - a) / (x - a)", 1)
-    assert good != bad
-    p = tmp_path / "Inverted.lean"
-    p.write_text(bad)
-    r = subprocess.run(
-        [os.environ["LEAN"], str(p)], capture_output=True, text=True, timeout=60
-    )
-    assert r.returncode and "error:" in r.stdout

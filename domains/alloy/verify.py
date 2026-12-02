@@ -66,6 +66,7 @@ def check(result, x):
         and type(cert["gap_bound"]) in (int, float)
         and math.isfinite(cert["gap_bound"])
         and cert["T"] == P["temperature_k"]
+        and inp.get("certify") is True
         and cert["gap_bound"] >= 0
         and 0 < cert["eps"] <= P["eps_RT"]
         and set(bounds) == set(P["phases"])
@@ -131,44 +132,42 @@ def check(result, x):
     return errors
 
 
-def prove(result, out):
+def rat(value):
+    q = Fraction(str(value))
+    return ["rat", q.numerator, q.denominator]
+
+
+def fraction(a, x, b):
+    return ["div", ["sub", x, a], ["sub", b, a]]
+
+
+def law():
+    from engine.proofs import field_goal
+    a, x, b = (["var", k] for k in ("a", "x", "b"))
+    f = fraction(a, x, b)
+    balance = ["add", ["mul", ["sub", rat(1), f], a], ["mul", f, b]]
+    return field_goal(["a", "x", "b"], [["lt",rat(0),f],["lt",f,rat(1)],["eq",x,balance]])
+
+
+def candidate(result):
+    from engine.proofs import field_goal
     gamma, gp = sorted(result["sets"], key=lambda s: s["phase"])
+    a, x, b, f = map(rat, (gamma["x_al"], result["input"]["x_al"], gp["x_al"], gp["fraction"]))
+    delta = ["sub", fraction(a,x,b), f]
+    return field_goal([], [["lt",a,x],["lt",x,b],["le",rat(P["target"][0]),f],
+                           ["le",f,rat(P["target"][1])],["le",rat(-P["balance_tol"]),delta],
+                           ["le",delta,rat(P["balance_tol"])]])
 
-    def rat(v):
-        q = Fraction(str(v))
-        return f"(({q.numerator} : Rat) / {q.denominator})"
 
-    a, x, b, f = map(
-        rat, [gamma["x_al"], result["input"]["x_al"], gp["x_al"], gp["fraction"]]
-    )
-    low, high = map(rat, P["target"])
-    tol = rat(P["balance_tol"])
-    text = (
-        (ROOT / "proofs/Lever.lean").read_text()
-        + f"""
--- Exact rationals obtained from the saved solver decimals.
-theorem candidate :
-    {a} < {x} ∧ {x} < {b} ∧ {low} ≤ {f} ∧ {f} ≤ {high} ∧
-    -{tol} ≤ ({x}-{a})/({b}-{a})-{f} ∧ ({x}-{a})/({b}-{a})-{f} ≤ {tol} := by decide +kernel
-#print axioms candidate
-"""
-    )
-    proof = out / "Candidate.lean"
-    proof.write_text(text)
-    lean = os.environ.get("LEAN", "lean")
-    r = subprocess.run(
-        [lean, "-DwarningAsError=true", str(proof)],
-        capture_output=True,
-        text=True,
-        timeout=75,
-    )
-    (out / "lean.log").write_text(r.stdout + r.stderr)
-    r.check_returncode()
-    return {
-        "source_sha256": digest(proof),
-        "log_sha256": digest(out / "lean.log"),
-        "version": subprocess.check_output([lean, "--version"], text=True).strip(),
-    }
+def prove(result, out):
+    from engine import proofs
+    from engine.research_loop import dump
+    goals = [law(), candidate(result)]
+    documents = [dict(goal=g, proof=proofs.propose(g, ["ordered_field"])) for g in goals]
+    receipts = [proofs.submit(**doc) for doc in documents]
+    dump(out / "proof.json", documents)
+    dump(out / "receipts.json", receipts)
+    return {"source_sha256":digest(out/"proof.json"), "log_sha256":digest(out/"receipts.json")}
 
 
 def verify_claim(claim, folder):
@@ -188,7 +187,7 @@ def verify_claim(claim, folder):
         return ["conclusion_contradicts_experiment"]
     if digest(ROOT / "policy.json") != claim["policy_sha256"]:
         return ["policy_changed"]
-    for key, name in [("source_sha256", "Candidate.lean"), ("log_sha256", "lean.log")]:
+    for key, name in [("source_sha256", "proof.json"), ("log_sha256", "receipts.json")]:
         if (
             not (folder / name).is_file()
             or digest(folder / name) != claim["proof"][key]

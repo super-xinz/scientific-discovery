@@ -141,7 +141,7 @@ def plan(context, folder, timeout):
         return json.loads((t / "answer.json").read_text())
 
 
-def run_research(domain, question, run, seed=None):
+def run_research(domain, question, run):
     plugin = importlib.import_module("domains." + domain + ".plugin")
     policy = plugin.policy
     run.mkdir(parents=True, exist_ok=False)
@@ -164,12 +164,14 @@ def run_research(domain, question, run, seed=None):
         history=[],
     )
     parent = k
-    if seed:
-        prior = json.loads(Path(seed).read_text())
-        value = plugin.input_value(prior)
+    if hasattr(plugin, "benchmark"):
+        value = plugin.benchmark()
+        computed = subprocess.run(plugin.command(value), capture_output=True, timeout=min(620,remaining()), check=True)
+        prior = json.loads(computed.stdout)
         baseline = run / "baseline"
         baseline.mkdir()
-        dump(baseline / "result.json", prior)
+        (baseline / "result.json").write_bytes(computed.stdout)
+        (baseline / "solver.log").write_bytes(computed.stderr)
         observed = record(
             run,
             "prior_experiment",
@@ -306,7 +308,6 @@ if __name__ == "__main__":
     p.add_argument("--domain", default="alloy")
     p.add_argument("--question")
     p.add_argument("--run-dir", type=Path)
-    p.add_argument("--seed-result", type=Path)
     args = p.parse_args()
     plug = importlib.import_module("domains." + args.domain + ".plugin")
     dest = args.run_dir or ROOT / "runs" / ("r" + uuid.uuid4().hex)
@@ -315,7 +316,6 @@ if __name__ == "__main__":
             args.domain,
             args.question or (plug.ROOT / "research_task.md").read_text(),
             dest,
-            args.seed_result,
         )
     except FileExistsError:
         raise

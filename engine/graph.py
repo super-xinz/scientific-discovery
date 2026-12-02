@@ -4,9 +4,9 @@ import json
 import os
 import urllib.request
 
-BASE = os.environ.get("EIGENIUS_URL", "http://127.0.0.1:18089")
+BASE = os.environ.get("EIGENIUS_URL", "http://127.0.0.1:18189")
 CORE = "urn:eigenius:core:"
-NS = "urn:research:v01:"
+NS = "urn:research:v02:"
 
 
 def rpc(method, params):

@@ -20,18 +20,4 @@ if [[ ! -x "$PY" ]] || ! "$PY" -c 'from discopt.calphad import databases; import
     UV_PROJECT_ENVIRONMENT="$CACHE/venv" "$uvbin" sync --project "$proj" --frozen --python 3.12
   fi
 fi
-if [[ ! -x "$LEAN" ]]; then
-  if command -v lean >/dev/null && lean --version | grep -q 'version 4.36.0'; then
-    mkdir -p "$CACHE/lean/bin"; ln -sf "$(command -v lean)" "$CACHE/lean/bin/lean"
-  elif [[ "$(uname -sm)" == "Darwin arm64" ]]; then
-    file=lean-4.36.0-darwin_aarch64.tar.zst
-    base='https://mirror.sjtu.edu.cn/elan/leanprover/lean4/releases/download/v4.36.0'
-    curl -fL --retry 2 "$base/$file" -o "$CACHE/$file" || curl -fL "https://github.com/leanprover/lean4/releases/download/v4.36.0/$file" -o "$CACHE/$file"
-    (cd "$CACHE" && echo "49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd  $file" | shasum -a 256 -c -)
-    mkdir -p "$CACHE/lean"; tar xf "$CACHE/$file" --strip-components 1 -C "$CACHE/lean"
-  else
-    echo "Set LEAN to a Lean 4.36.0 executable for your operating system." >&2; exit 1
-  fi
-fi
-"$LEAN" --version
 "$PY" -c 'from discopt.calphad import databases; print(databases.fetch("alni_dupin"))'

@@ -1,0 +1,125 @@
+[
+  {
+    "@id": "urn:eigenius:demo:prolog:Patient",
+    "urn:eigenius:core:description": "Patient",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:core:Class"
+    ],
+    "urn:eigenius:core:short_name": "Patient"
+  },
+  {
+    "@id": "urn:eigenius:demo:prolog:Healthy",
+    "urn:eigenius:core:description": "Healthy",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:eigentt:Axiom"
+    ],
+    "urn:eigenius:core:short_name": "Healthy",
+    "urn:eigenius:eigentt:axiom_statement": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-Pi"
+      ],
+      "urn:eigenius:eigentt:Term-Pi-body": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-Sort"
+        ],
+        "urn:eigenius:eigentt:Term-Sort-level": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:core:Level-Zero"
+          ]
+        }
+      },
+      "urn:eigenius:eigentt:Term-Pi-dom": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Patient",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-Pi-name": ""
+    }
+  },
+  {
+    "@id": "urn:eigenius:demo:prolog:patient_1",
+    "urn:eigenius:core:description": "patient_1",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:eigentt:Axiom"
+    ],
+    "urn:eigenius:core:short_name": "patient_1",
+    "urn:eigenius:eigentt:axiom_statement": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-ConstRef"
+      ],
+      "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Patient",
+      "urn:eigenius:eigentt:Term-ConstRef-levels": []
+    }
+  },
+  {
+    "@id": "urn:eigenius:demo:prolog:patient_2",
+    "urn:eigenius:core:description": "patient_2",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:eigentt:Axiom"
+    ],
+    "urn:eigenius:core:short_name": "patient_2",
+    "urn:eigenius:eigentt:axiom_statement": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-ConstRef"
+      ],
+      "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Patient",
+      "urn:eigenius:eigentt:Term-ConstRef-levels": []
+    }
+  },
+  {
+    "@id": "urn:eigenius:demo:prolog:claim_patient_1_healthy",
+    "urn:eigenius:core:description": "claim_patient_1_healthy",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:justification:Declaration"
+    ],
+    "urn:eigenius:eigentt:proposition": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-App"
+      ],
+      "urn:eigenius:eigentt:Term-App-arg": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:patient_1",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-App-head": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Healthy",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      }
+    },
+    "urn:eigenius:prov:was_attributed_to": "urn:eigenius:prov:agent:eigenius_core_team"
+  },
+  {
+    "@id": "urn:eigenius:demo:prolog:claim_patient_2_healthy",
+    "urn:eigenius:core:description": "claim_patient_2_healthy",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:justification:Declaration"
+    ],
+    "urn:eigenius:eigentt:proposition": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-App"
+      ],
+      "urn:eigenius:eigentt:Term-App-arg": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:patient_2",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-App-head": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Healthy",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      }
+    },
+    "urn:eigenius:prov:was_attributed_to": "urn:eigenius:prov:agent:eigenius_core_team"
+  }
+]

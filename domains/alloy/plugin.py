@@ -55,8 +55,8 @@ def typed_result(result, digest):
     }
 
 
-def reprove(result, folder):
-    return verify.prove(result, folder)
+def expected_goals(result):
+    return [verify.law(), verify.candidate(result)]
 
 
 def validate_plan(value):
@@ -72,18 +72,12 @@ def validate_plan(value):
         a + "x_al": float(value),
     }
     checks = g.call("load", json=json.dumps(inp), autoCommit=False)
-    proof = ROOT / "proofs/Lever.lean"
-    completed = subprocess.run(
-        [os.environ.get("LEAN", "lean"), "-DwarningAsError=true", str(proof)],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    return {
-        "accepted": bool(checks.get("success")) and completed.returncode == 0,
-        "structural_check": checks,
-        "law_sha256": verify.digest(proof),
-        "lean_exit": completed.returncode,
-        "lean_output": completed.stdout + completed.stderr,
-        "scope": "检查计算条件的类型及二元系线定律；假设是否适用于该候选仍待实验。",
-    }
+    from engine import proofs
+    goal = verify.law()
+    receipt = proofs.submit(goal, proofs.propose(goal, ["ordered_field"]))
+    return {"accepted":bool(checks.get("success")), "structural_check":checks,
+            "law_sha256":proofs.digest(goal),"receipt":receipt}
+
+
+def benchmark():
+    return 0.22
