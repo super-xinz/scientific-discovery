@@ -1,0 +1,120 @@
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 46%]
+........................................................................ [ 61%]
+........................................................................ [ 77%]
+........................................................................ [ 92%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tests/test_cef.py: 43 warnings
+tests/test_ionic.py: 97 warnings
+tests/test_lattice.py: 30 warnings
+tests/test_magnetic.py: 74 warnings
+tests/test_ordering.py: 16 warnings
+tests/test_partitioned.py: 81 warnings
+tests/test_tdb.py: 63 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/core/calculate.py:290: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    phase_output.shape = points.shape[:-1]
+
+tests/test_cef.py: 43 warnings
+tests/test_ionic.py: 97 warnings
+tests/test_lattice.py: 30 warnings
+tests/test_magnetic.py: 74 warnings
+tests/test_ordering.py: 16 warnings
+tests/test_partitioned.py: 81 warnings
+tests/test_tdb.py: 63 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/core/calculate.py:294: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    phase_compositions.shape = points.shape[:-1] + (len(pure_elements),)
+
+tests/test_design.py::test_undetermined_coefficients_rank_the_determining_measurement_first
+  <repo>/.runtime/upstream/discopt-calphad/src/discopt/calphad/design.py:150: RuntimeWarning: invalid value encountered in subtract
+    "reduction": float(np.sum((before - after)[finite])),
+
+tests/test_ionic.py::test_ionic_gibbs_matches_pycalphad[1500.0-cuo.tdb-elements0-IONIC_LIQ]
+tests/test_ionic.py::test_ionic_gibbs_matches_pycalphad[2500.0-cuo.tdb-elements0-IONIC_LIQ]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.05-1500.0]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.4-1000.0]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.55-1000.0]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.3-1400.0]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.02-1200.0]
+tests/test_ionic.py::test_cu_o_matches_pycalphad[0.34-1600.0]
+tests/test_ionic.py::test_cu_o_liquid_gap_below_pycalphad
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/io/tdb.py:1017: UserWarning: The type definition character `'` was defined in the following phases: ['FCC_A1'], but no corresponding TYPE_DEFINITION line was found in the TDB.
+    warnings.warn(f"The type definition character `{typechar}` was defined in the following phases: "
+
+tests/test_ionic.py::test_ionic_gibbs_matches_pycalphad[1500.0-femns.tdb-elements1-IONIC_LIQ]
+tests/test_ionic.py::test_ionic_gibbs_matches_pycalphad[2500.0-femns.tdb-elements1-IONIC_LIQ]
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/io/tdb.py:1017: UserWarning: The type definition character `%` was defined in the following phases: ['IONIC_LIQ'], but no corresponding TYPE_DEFINITION line was found in the TDB.
+    warnings.warn(f"The type definition character `{typechar}` was defined in the following phases: "
+
+tests/test_magnetic.py: 5 warnings
+tests/test_partitioned.py: 6 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/io/tdb.py:293: UserWarning: The type definition character `C` in `TYPE_DEFINITION C GES AMEND_PHASE_DESCRIPTION CBCC_A12 MAGNETIC -3 0.280, ` is not used by any phase.
+    warnings.warn(f"The type definition character `{typechar}` in `TYPE_DEFINITION {typechar} {line}` is not used by any phase.")
+
+tests/test_magnetic.py: 5 warnings
+tests/test_partitioned.py: 6 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/io/tdb.py:1017: UserWarning: The type definition character `R` was defined in the following phases: ['LIQUID'], but no corresponding TYPE_DEFINITION line was found in the TDB.
+    warnings.warn(f"The type definition character `{typechar}` was defined in the following phases: "
+
+tests/test_mlip.py: 24454 warnings
+tests/test_skill.py: 578 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/ase/atoms.py:432: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    a.shape = (-1,) + shape
+
+tests/test_mlip.py::test_symmetric_relaxation_stays_on_its_prototype
+  <repo>/.runtime/venv/lib/python3.12/site-packages/spglib/spg.py:472: DeprecationWarning: Set OLD_ERROR_HANDLING to false and catch the errors directly.
+    _set_no_error()
+
+tests/test_mlip.py::test_symmetric_relaxation_stays_on_its_prototype
+  <repo>/.runtime/venv/lib/python3.12/site-packages/spglib/spg.py:354: DeprecationWarning: Set OLD_ERROR_HANDLING to false and catch the errors directly.
+    _set_no_error()
+
+tests/test_mlip.py::test_random_decorations_average_to_the_random_alloy
+  <repo>/.runtime/upstream/discopt-calphad/tests/test_mlip.py:453: UserWarning: FCC_A1: σ covers only the configurational (random) spread, not the error of bonds; pass model_sigma= (kJ/mol) to include it
+    res = mlip.compute(
+
+tests/test_mlip.py::test_cluster_expansion_needs_a_model_sigma_when_it_fits_exactly
+  <repo>/.runtime/upstream/discopt-calphad/tests/test_mlip.py:629: UserWarning: FCC_A1: σ covers only the cluster expansion's cross-validation error, not the error of bonds; pass model_sigma= (kJ/mol) to include it
+    mlip.compute(
+
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+  <repo>/.runtime/upstream/discopt-calphad/src/discopt/calphad/mlip/liquid.py:174: DeprecationWarning: Use thermalize_momenta
+    MaxwellBoltzmannDistribution(atoms, temperature_K=options.melt_factor * T, rng=rng)
+
+tests/test_mlip.py: 21 warnings
+  <repo>/.runtime/venv/lib/python3.12/site-packages/ase/md/md.py:128: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    self.masses.shape = (-1, 1)
+
+tests/test_mlip.py::test_liquid_mixing_by_md_and_thermodynamic_integration
+  <repo>/.runtime/venv/lib/python3.12/site-packages/ase/md/langevinbaoab.py:286: UserWarning: Using heuristic P_mass 72007.95888228515 from P_tau 98.22694788464064
+    warnings.warn(
+
+tests/test_mlip.py::test_a_formation_enthalpy_says_nothing_about_the_solution
+  <repo>/.runtime/upstream/discopt-calphad/tests/test_mlip.py:925: UserWarning: the data determine only 1 of 3 coefficients; the solution is not unique
+    assert fit(db, res.dataset, EL, AL_FREE).rank == 1
+
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[600.0-Al-Fe_sundman2009.tdb-elements0-BCC_4SL]
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[1000.0-Al-Fe_sundman2009.tdb-elements0-BCC_4SL]
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[1400.0-Al-Fe_sundman2009.tdb-elements0-BCC_4SL]
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/model.py:1380: UserWarning: The order-disorder model for "BCC_4SL" has a contribution from the physical property model `magnetic_energy`. Partitioned physical properties are not correctly substituted into the disordered part of the energy. THE GIBBS ENERGY CALCULATED FOR THIS PHASE MAY BE INCORRECT. Please see the discussion in https://github.com/pycalphad/pycalphad/pull/311 for more details.
+    warnings.warn(
+
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[600.0-alcfe_b2.tdb-elements1-B2_BCC]
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[1000.0-alcfe_b2.tdb-elements1-B2_BCC]
+tests/test_partitioned.py::test_ordered_part_magnetism_matches_pycalphad_up_to_the_convention[1400.0-alcfe_b2.tdb-elements1-B2_BCC]
+  <repo>/.runtime/venv/lib/python3.12/site-packages/pycalphad/model.py:1380: UserWarning: The order-disorder model for "B2_BCC" has a contribution from the physical property model `magnetic_energy`. Partitioned physical properties are not correctly substituted into the disordered part of the energy. THE GIBBS ENERGY CALCULATED FOR THIS PHASE MAY BE INCORRECT. Please see the discussion in https://github.com/pycalphad/pycalphad/pull/311 for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+465 passed, 25914 warnings in 596.47s (0:09:56)

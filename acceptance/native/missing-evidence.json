@@ -1,0 +1,30 @@
+{
+  "status": "missing_premise",
+  "kernel": {
+    "errors": [
+      {
+        "resourceIri": "urn:research:proof:6257dc9c465245aaa06e657f9bb682c8:proof",
+        "rule": "InstitutionValidation",
+        "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` handler `urn:eigenius:prolog:check` failed: computation failed: missing_premise: urn:research:absent",
+        "severity": "error"
+      }
+    ],
+    "resourceCount": 1,
+    "branch": "main",
+    "merge": {},
+    "totalViolations": 1
+  },
+  "verdict": null,
+  "trace_lookup": {
+    "found": false,
+    "iri": "urn:research:proof:6257dc9c465245aaa06e657f9bb682c8:proof:verification"
+  },
+  "request": {
+    "@id": "urn:research:proof:6257dc9c465245aaa06e657f9bb682c8:proof",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:prolog:ProofTerm"
+    ],
+    "urn:eigenius:prolog:claim_iri": "urn:research:proof:6257dc9c465245aaa06e657f9bb682c8:claim",
+    "urn:eigenius:prolog:proof_payload": "urn:research:proof:6257dc9c465245aaa06e657f9bb682c8:data"
+  }
+}

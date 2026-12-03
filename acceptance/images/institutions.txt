@@ -1,0 +1,7 @@
+Registered institutions:
+  MeasurementStatistics (urn:eigenius:measurements:statistics_institution)
+    query:    urn:eigenius:measurements:StatisticalAnalysisPlan
+    query:    urn:eigenius:measurements:ClassificationAnalysisPlan
+    query:    urn:eigenius:measurements:MethodComparisonAnalysisPlan
+  ISO Prolog (urn:eigenius:prolog:institution)
+    query:    urn:eigenius:prolog:ProofTerm

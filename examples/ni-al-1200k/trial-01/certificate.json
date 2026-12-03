@@ -1,0 +1,35 @@
+{
+  "level": "CERTIFIED_TO_TOLERANCE",
+  "eps": 1e-05,
+  "lower_bounds": {
+    "LIQUID": 0.3933162047229964,
+    "AL3NI1": 6.671386464430499,
+    "AL3NI2": 3.6683876341254256,
+    "AL3NI5": 0.5266115421950808,
+    "BCC_A2": 0.0032057788066259803,
+    "BCC_B2": 0.0008871969396582745,
+    "FCC_A1": -9.618842508404494e-06,
+    "FCC_L12": -9.965243148390989e-06
+  },
+  "upper_bounds": {
+    "LIQUID": 0.5348265562929972,
+    "AL3NI1": 6.671386464430499,
+    "AL3NI2": 10.282393364380965,
+    "AL3NI5": 0.5266115421950808,
+    "BCC_A2": 0.296219822028724,
+    "BCC_B2": 0.17490456617295358,
+    "FCC_A1": 3.341206422646792e-09,
+    "FCC_L12": 3.341220633501507e-09
+  },
+  "worst_lb": -9.965243148390989e-06,
+  "residual": 3.3412046462899525e-09,
+  "primal_infeasibility": 1.1102230246251565e-16,
+  "n_total_max": 2.0,
+  "gap_bound": 1.9933827501428268e-05,
+  "T": 1200.0,
+  "messages": [
+    "BCC_A2, BCC_B2: vacancies on every sublattice; bounds cover formula units at least 0.5 occupied (min_occupancy)"
+  ],
+  "eps_J_per_mol": 0.09977355141600001,
+  "gap_bound_J": 0.19888687631314284
+}

@@ -1,0 +1,109 @@
+{
+  "stage": "reasoning",
+  "depends_on": [
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:006-hypothesis",
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:002-knowledge"
+  ],
+  "content": {
+    "rationale": "Eigenius inspect 返回的四条知识记录与题面所列资料的 ID、链接和适用范围一致。既往计算得到 γ 与 γ′ 的 Al 原子摩尔分数分别为 0.1470171194 和 0.2301499675，pycalphad 复算与之吻合。固定温压下，若沿用同一条两相共存线，杠杆定则给出 fγ′ = (x_al − xγ) / (xγ′ − xγ)。取两端点的中点即可预测等摩尔共存。在该两相区内，每增加 0.01 的整体 Al 原子摩尔分数，预计 γ′ 分数增加约 0.120。",
+    "source_ids": [
+      "assessment",
+      "benchmark",
+      "certificate",
+      "reference"
+    ],
+    "preflight": {
+      "accepted": true,
+      "structural_check": {
+        "success": true,
+        "resourceCount": 1,
+        "branch": "main"
+      },
+      "law_sha256": "23faf737ef2a7703614e911d3de4b5393419de9c6df6a2892874ea681e4743ce",
+      "receipt": {
+        "target_layer": "628d7ffcfce5219a3b2326f2f281ea78d0fa0e3cd4f9a9e8511c9d7d59598210",
+        "load": {
+          "success": true,
+          "layerId": "f36aa8854aa4aa93340d4e6f9e2cb8004c46b871799a9f336cac4bdc62a918a7",
+          "resourceCount": 1,
+          "branch": "main",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          },
+          "committedLayers": [
+            {
+              "role": "LAYER_ROLE_USER",
+              "name": "loaded",
+              "layerId": "f36aa8854aa4aa93340d4e6f9e2cb8004c46b871799a9f336cac4bdc62a918a7",
+              "branchAdvanced": true,
+              "merge": {
+                "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+              }
+            },
+            {
+              "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+              "name": "verdict_provenance",
+              "layerId": "3832bbc962f6aa6f82acd672a9adbe5226d7f99bdfcc2e6984addec4844c62b9",
+              "branchAdvanced": true,
+              "merge": {
+                "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+              }
+            }
+          ]
+        },
+        "trace_layer": "3832bbc962f6aa6f82acd672a9adbe5226d7f99bdfcc2e6984addec4844c62b9",
+        "trace_iri": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:proof:verification",
+        "trace": {
+          "@id": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:proof:verification",
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:prov:VerificationTrace"
+          ],
+          "urn:eigenius:institution:from_subject": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:proof",
+          "urn:eigenius:prov:checked_declaration": "goal",
+          "urn:eigenius:prov:checker_identity": "\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\"; payload=563ad7114f47a8eeb28a9eb21123ff149aca0eebe41d02917980fd5925199c20; layer=LayerId(f36aa8854aa4aa93340d4e6f9e2cb8004c46b871799a9f336cac4bdc62a918a7)",
+          "urn:eigenius:prov:checker_identity_kind": "source_pin",
+          "urn:eigenius:prov:judgement": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Judgement-holds"
+            ],
+            "urn:eigenius:eigentt:Judgement-holds-logic": "urn:eigenius:eigentt:logic_prolog",
+            "urn:eigenius:eigentt:Judgement-holds-term": {
+              "urn:eigenius:core:is_a": [
+                "urn:eigenius:eigentt:Term-Checked"
+              ],
+              "urn:eigenius:eigentt:Term-Checked-payload_iri": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:data"
+            },
+            "urn:eigenius:eigentt:Judgement-holds-type": {
+              "urn:eigenius:core:is_a": [
+                "urn:eigenius:eigentt:Term-App"
+              ],
+              "urn:eigenius:eigentt:Term-App-arg": {
+                "urn:eigenius:core:is_a": [
+                  "urn:eigenius:eigentt:Term-LitString"
+                ],
+                "urn:eigenius:eigentt:Term-LitString-value": "[[\"a\",\"x\",\"b\"],[[\"lt\",[\"rat\",0,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"lt\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"rat\",1,1]],[\"eq\",[\"var\",\"x\"],[\"add\",[\"mul\",[\"sub\",[\"rat\",1,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"var\",\"a\"]],[\"mul\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"var\",\"b\"]]]]]]"
+              },
+              "urn:eigenius:eigentt:Term-App-head": {
+                "urn:eigenius:core:is_a": [
+                  "urn:eigenius:eigentt:Term-ConstRef"
+                ],
+                "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:prolog:ordered_rational_statement",
+                "urn:eigenius:eigentt:Term-ConstRef-levels": []
+              }
+            }
+          },
+          "urn:eigenius:prov:permitted_axioms": [],
+          "urn:eigenius:prov:proof_system": "iso-prolog",
+          "urn:eigenius:prov:proof_term": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:data",
+          "urn:eigenius:prov:resource": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:claim",
+          "urn:eigenius:prov:timestamp": "2026-12-02T18:04:15.475Z",
+          "urn:eigenius:prov:was_generated_by": "urn:eigenius:activity:98265c6b-ec87-4495-9780-f6028c9c7d09"
+        },
+        "claim_iri": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:claim",
+        "payload_iri": "urn:research:proof:5ac8e0901aa24f548693b2959129f1af:data"
+      }
+    },
+    "errors": []
+  }
+}

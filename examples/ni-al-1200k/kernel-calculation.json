@@ -1,0 +1,73 @@
+{
+  "record": {
+    "@id": "urn:research:alloy:calc_a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4",
+    "urn:eigenius:core:is_a": [
+      "urn:research:alloy:Calculation"
+    ],
+    "urn:research:alloy:x_al": 0.18858354347338407,
+    "urn:research:alloy:temperature_k": 1200.0,
+    "urn:research:alloy:source_digest": "a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4"
+  },
+  "load": {
+    "success": true,
+    "layerId": "03eefed13cb374c8b4328bb04ecc70094b77d36e88360b182133e1b5b4e674cf",
+    "resourceCount": 1,
+    "branch": "main",
+    "branchAdvanced": true,
+    "merge": {
+      "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+    },
+    "committedLayers": [
+      {
+        "role": "LAYER_ROLE_USER",
+        "name": "loaded",
+        "layerId": "03eefed13cb374c8b4328bb04ecc70094b77d36e88360b182133e1b5b4e674cf",
+        "branchAdvanced": true,
+        "merge": {
+          "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+        }
+      }
+    ]
+  },
+  "program": {
+    "@id": "urn:research:v02:record_identity",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:program:Program"
+    ],
+    "urn:eigenius:program:input_type": "urn:research:alloy:Calculation",
+    "urn:eigenius:program:output_type": "urn:research:alloy:Calculation",
+    "urn:eigenius:program:body": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:program:Var"
+      ],
+      "urn:eigenius:program:name": "input"
+    }
+  },
+  "checks": {
+    "valid": true,
+    "programType": "Pi(Var(\"input\"), Record([(Iri(\"urn:research:alloy:source_digest\"), Var(\"G#0\"), EigonPrimitive(String))]), Record([(Iri(\"urn:research:alloy:source_digest\"), Var(\"G#0\"), EigonPrimitive(String))]))",
+    "checksPerformed": [
+      "parse"
+    ]
+  },
+  "trace": {
+    "success": true,
+    "output": {
+      "@id": "urn:research:alloy:calc_a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4",
+      "urn:eigenius:core:is_a": [
+        "urn:research:alloy:Calculation"
+      ],
+      "urn:eigenius:prov:derivation": "urn:eigenius:trace:exec-20edeb07-9d26-4d41-9d5c-07900838537a",
+      "urn:research:alloy:source_digest": "a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4",
+      "urn:research:alloy:temperature_k": 1200,
+      "urn:research:alloy:x_al": 0.18858354347338407
+    },
+    "traceIri": "urn:eigenius:trace:exec-20edeb07-9d26-4d41-9d5c-07900838537a",
+    "taskId": "9264d79c-3159-4f22-973a-d8c874c87da0",
+    "branchAdvanced": true,
+    "merge": {
+      "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+    }
+  },
+  "meaning": "Typed transport of the external result digest; mathematical and solver checks are separate."
+}

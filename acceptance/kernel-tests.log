@@ -1,0 +1,251 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from tmp.6zkNN5hG2f
+#1 transferring dockerfile: 34B 0.1s
+#1 transferring dockerfile: 3.04kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/rust:1.97-bookworm
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder  1/14] FROM docker.io/library/rust:1.97-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97
+#5 resolve docker.io/library/rust:1.97-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 18.61MB 0.6s done
+#4 DONE 0.7s
+
+#6 [builder 12/14] COPY patches/ patches/
+#6 CACHED
+
+#7 [builder  3/14] WORKDIR /build
+#7 CACHED
+
+#8 [builder  8/14] COPY cli/ cli/
+#8 CACHED
+
+#9 [builder  7/14] COPY storage/ storage/
+#9 CACHED
+
+#10 [builder 11/14] COPY julia/ julia/
+#10 CACHED
+
+#11 [builder  2/14] RUN sed -i "s|http://deb.debian.org|https://mirrors.ustc.edu.cn|g" /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y protobuf-compiler libclang-dev && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [builder  9/14] COPY proto/ proto/
+#12 CACHED
+
+#13 [builder 10/14] COPY ontologies/ ontologies/
+#13 CACHED
+
+#14 [builder  4/14] COPY Cargo.toml Cargo.lock ./
+#14 CACHED
+
+#15 [builder  5/14] COPY kernel/ kernel/
+#15 CACHED
+
+#16 [builder  6/14] COPY crates/ crates/
+#16 CACHED
+
+#17 [builder 13/14] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,id=discovery-prolog-1796232551-34202,target=/build/target     cargo tree --locked -p eigenius-cli > /tmp/dependency-tree && cargo build --locked --profile ci -p eigenius-cli              && mkdir -p /out     && cp /tmp/dependency-tree /out/dependency-tree && cp /build/target/ci/eigenius /out/eigenius
+#17 CACHED
+
+#18 [builder 14/14] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,id=discovery-prolog-1796232551-34202,target=/build/target     cargo test --locked --profile ci -p eigenius-kernel       --test certificate_admission --test witness_hash_agreement       --test the_institution_result_contract --test axiom_statements_mention_axioms
+#18 1.226  Downloading crates ...
+#18 1.973   Downloaded plotters-svg v0.3.7
+#18 2.023   Downloaded plotters-backend v0.3.7
+#18 2.064   Downloaded cast v0.3.0
+#18 2.082   Downloaded page_size v0.6.0
+#18 2.083   Downloaded rand_xorshift v0.4.0
+#18 2.097   Downloaded quick-error v1.2.3
+#18 2.108   Downloaded same-file v1.0.6
+#18 2.124   Downloaded wait-timeout v0.2.1
+#18 2.194   Downloaded unarray v0.1.4
+#18 2.202   Downloaded alloca v0.4.0
+#18 2.203   Downloaded oorandom v11.1.5
+#18 2.211   Downloaded criterion-plot v0.8.2
+#18 2.219   Downloaded tinytemplate v1.2.1
+#18 2.223   Downloaded walkdir v2.5.0
+#18 2.226   Downloaded anes v0.1.6
+#18 2.230   Downloaded rusty-fork v0.3.1
+#18 2.295   Downloaded criterion v0.8.2
+#18 2.313   Downloaded plotters v0.3.7
+#18 2.329   Downloaded proptest v1.11.0
+#18 2.474    Compiling syn v3.0.6
+#18 2.485    Compiling num-traits v0.2.19
+#18 2.485    Compiling futures-task v0.3.34
+#18 2.485    Compiling libc v0.2.189
+#18 2.491    Compiling futures-channel v0.3.34
+#18 2.501    Compiling regex-syntax v0.8.11
+#18 2.501    Compiling sync_wrapper v1.0.2
+#18 2.511    Compiling aho-corasick v1.1.5
+#18 2.511    Compiling serde_json v1.0.151
+#18 2.524    Compiling cc v1.5.1
+#18 3.000    Compiling futures-util v0.3.34
+#18 3.429    Compiling axum-core v0.5.6
+#18 3.551    Compiling half v2.7.1
+#18 6.204    Compiling rustix v1.1.5
+#18 6.848    Compiling bitflags v2.13.2
+#18 7.967    Compiling regex-automata v0.4.18
+#18 8.090    Compiling getrandom v0.4.3
+#18 8.134    Compiling either v1.18.0
+#18 8.619    Compiling tempfile v3.27.0
+#18 9.542    Compiling linux-raw-sys v0.12.1
+#18 10.26    Compiling alloca v0.4.0
+#18 10.60    Compiling num-integer v0.1.47
+#18 11.07    Compiling ciborium-ll v0.2.2
+#18 11.29    Compiling bytemuck v1.25.2
+#18 11.82    Compiling fastrand v2.5.0
+#18 12.34    Compiling plotters-backend v0.3.7
+#18 12.38    Compiling clap_builder v4.6.7
+#18 12.73    Compiling safe_arch v0.7.4
+#18 12.90    Compiling regex v1.13.1
+#18 13.10    Compiling num-bigint v0.4.8
+#18 13.58    Compiling plotters-svg v0.3.7
+#18 14.45    Compiling itertools v0.13.0
+#18 14.91    Compiling prost-build v0.14.4
+#18 15.20    Compiling ppv-lite86 v0.2.21
+#18 15.80    Compiling wait-timeout v0.2.1
+#18 15.86    Compiling bit-vec v0.8.0
+#18 18.40    Compiling cast v0.3.0
+#18 18.59    Compiling tokio-macros v2.7.2
+#18 19.46    Compiling serde_derive v1.0.229
+#18 21.47    Compiling async-trait v0.1.92
+#18 21.49    Compiling tonic-prost-build v0.14.6
+#18 22.44    Compiling matchers v0.2.0
+#18 22.85    Compiling thiserror-impl v2.0.21
+#18 23.06    Compiling quick-error v1.2.3
+#18 23.19    Compiling tokio v1.53.1
+#18 23.44    Compiling same-file v1.0.6
+#18 23.56    Compiling eigenius-kernel v0.1.0 (/build/kernel)
+#18 23.72    Compiling walkdir v2.5.0
+#18 25.35    Compiling rusty-fork v0.3.1
+#18 25.40    Compiling criterion-plot v0.8.2
+#18 25.80    Compiling clap v4.6.7
+#18 25.95    Compiling num-rational v0.4.2
+#18 26.03    Compiling thiserror v2.0.21
+#18 26.22    Compiling bit-set v0.8.0
+#18 26.44    Compiling rand_chacha v0.9.0
+#18 27.76    Compiling rayon v1.12.0
+#18 29.29    Compiling plotters v0.3.7
+#18 29.33    Compiling serde v1.0.229
+#18 29.59    Compiling wide v0.7.33
+#18 30.19    Compiling rand_xorshift v0.4.0
+#18 30.56    Compiling rand v0.9.5
+#18 30.95    Compiling page_size v0.6.0
+#18 31.39    Compiling anes v0.1.6
+#18 31.67    Compiling oorandom v11.1.5
+#18 32.32    Compiling tracing-serde v0.2.0
+#18 32.56    Compiling ciborium v0.2.2
+#18 33.23    Compiling tracing-subscriber v0.3.23
+#18 33.25    Compiling rust-stemmers v1.2.0
+#18 33.37    Compiling tinytemplate v1.2.1
+#18 36.36    Compiling unarray v0.1.4
+#18 36.69    Compiling proptest v1.11.0
+#18 38.35    Compiling criterion v0.8.2
+#18 46.90    Compiling tokio-util v0.7.19
+#18 46.92    Compiling tokio-stream v0.1.19
+#18 49.90    Compiling h2 v0.4.19
+#18 50.70    Compiling tower v0.5.3
+#18 54.08    Compiling axum v0.8.9
+#18 62.35    Compiling hyper v1.11.1
+#18 64.53    Compiling hyper-util v0.1.21
+#18 65.89    Compiling hyper-timeout v0.5.2
+#18 66.03    Compiling tonic v0.14.6
+#18 67.26    Compiling tonic-prost v0.14.6
+#18 67.26    Compiling tonic-web v0.14.6 (/build/patches/tonic-web)
+#18 153.6     Finished `ci` profile [optimized] target(s) in 2m 33s
+#18 153.7      Running tests/axiom_statements_mention_axioms.rs (target/ci/deps/axiom_statements_mention_axioms-6f72a16e57f31fc1)
+#18 153.7 
+#18 153.7 running 4 tests
+#18 156.1 test the_mentioned_axiom_may_come_later ... ok
+#18 156.1 test a_cycle_is_refused_and_named ... ok
+#18 156.1 test an_axiom_statement_may_mention_another_axiom ... ok
+#18 156.2 test a_malformed_axiom_does_not_take_the_others_with_it ... ok
+#18 156.2 
+#18 156.2 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.44s
+#18 156.2 
+#18 156.2      Running tests/certificate_admission.rs (target/ci/deps/certificate_admission-f8f4465156876c23)
+#18 156.2 
+#18 156.2 running 10 tests
+#18 156.2 test a_conclusion_with_no_judgement_is_rejected ... ok
+#18 157.8 test a_judgement_the_codec_cannot_read_is_rejected ... ok
+#18 157.8 test a_transcribed_external_run_admits_declared_not_observed ... ok
+#18 157.8 test a_proposition_that_is_a_sort_rather_than_a_term_is_rejected ... ok
+#18 157.8 test an_explicit_canonical_proposition_admits_the_same_witness_as_the_default ... ok
+#18 157.8 test arity_mismatch_in_certificate_is_rejected ... ok
+#18 157.8 test a_certificate_citing_the_wrong_proposition_is_rejected ... ok
+#18 157.8 test a_certificate_citing_an_untraced_iri_is_rejected ... ok
+#18 157.8 test a_certificate_matching_an_admitted_witness_type_checks ... ok
+#18 157.8 test the_fixture_chain_validates_clean ... ok
+#18 157.8 
+#18 157.8 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
+#18 157.8 
+#18 157.8      Running tests/the_institution_result_contract.rs (target/ci/deps/the_institution_result_contract-84314c9a9445bc50)
+#18 157.8 
+#18 157.8 running 13 tests
+#18 160.0 test an_unresolvable_result_class_refuses_the_dispatch ... ok
+#18 160.0 test a_term_on_an_undeclared_slot_of_a_derivation_is_refused ... ok
+#18 160.0 test a_term_on_an_undeclared_slot_is_refused ... ok
+#18 160.0 test a_term_slot_declared_is_a_type_is_admitted ... ok
+#18 160.0 test a_term_slot_that_only_gets_inferred_is_refused ... ok
+#18 160.0 test a_property_the_query_class_did_not_declare_is_refused ... ok
+#18 160.0 test the_same_term_on_a_slot_declared_as_a_proposition_is_admitted ... ok
+#18 160.0 test a_verdict_outside_the_permitted_set_is_refused ... ok
+#18 160.0 test a_term_on_a_property_the_kernel_does_not_actually_stamp_is_refused ... ok
+#18 160.0 test an_auto_on_load_query_class_must_return_a_verdict ... ok
+#18 160.0 test a_term_nested_inside_a_declared_wrapper_is_refused ... ok
+#18 160.0 test the_walk_does_not_descend_into_a_terms_own_arguments ... ok
+#18 160.0 test the_same_verdict_is_admitted_where_no_permitted_set_is_declared ... ok
+#18 160.0 
+#18 160.0 test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s
+#18 160.0 
+#18 160.0      Running tests/witness_hash_agreement.rs (target/ci/deps/witness_hash_agreement-5d4a8e3b7278c8b3)
+#18 160.0 
+#18 160.0 running 20 tests
+#18 161.7 test a_definition_round_trips_through_the_printer ... ok
+#18 161.8 test an_esl_authored_def_passes_commit_validation ... ok
+#18 163.2 test has_activity_unfolds_to_exactly_the_committed_parse ... ok
+#18 163.2 test esl_def_compiles_and_unfolds_at_a_use_site ... ok
+#18 163.2 test a_transparent_definition_unfolds_at_decode ... ok
+#18 163.2 test definition_body_cannot_escape_checking_by_riding_on_another_class ... ok
+#18 163.2 test an_opaque_definition_stays_folded ... ok
+#18 163.2 test binder_renaming_does_not_change_the_key ... ok
+#18 163.2 test a_partial_application_decodes_to_a_beta_normal_lambda ... ok
+#18 163.2 test emit_and_check_agree_on_the_definite_description ... ok
+#18 163.2 test folded_and_unfolded_uses_hash_the_same ... ok
+#18 163.2 test a_proposition_using_a_definition_type_checks_at_commit ... ok
+#18 163.2 test rule24_rejects_a_recursive_definition ... ok
+#18 163.2 test requires_activity_unfolds_to_exactly_the_committed_parse ... ok
+#18 163.3 test rule24_rejects_a_body_that_does_not_inhabit_its_declared_type ... ok
+#18 163.3 test rule24_accepts_a_well_formed_definition ... ok
+#18 163.3 test negation_agrees_and_does_not_collide ... ok
+#18 163.3 test rule24_rejects_a_body_that_is_not_in_normal_form ... ok
+#18 163.3 test nested_definitions_unfold_all_the_way_at_decode ... ok
+#18 163.3 test the_two_paths_are_actually_different ... ok
+#18 163.3 
+#18 163.3 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.24s
+#18 163.3 
+#18 DONE 163.3s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 17.8s done
+#19 exporting manifest sha256:f667649e9666d5e18e6f15abdaf228de91bdde9d76280d050b74810c51a1f82e 0.0s done
+#19 exporting config sha256:419423520ea80741936e168303f7706e67065e58a34c934c3cc0a09b3bbac4fc done
+#19 exporting attestation manifest sha256:38cad0a8e0f3251bc34b5b565ee3de1dedf316393ce1d8374c940bf62937d258 0.0s done
+#19 exporting manifest list sha256:daf16ede6d753038b054ce75118847dcbc169efe84858518b60d4e06caa5a076 done
+#19 naming to moby-dangling@sha256:daf16ede6d753038b054ce75118847dcbc169efe84858518b60d4e06caa5a076 done
+#19 unpacking to moby-dangling@sha256:daf16ede6d753038b054ce75118847dcbc169efe84858518b60d4e06caa5a076
+#19 unpacking to moby-dangling@sha256:daf16ede6d753038b054ce75118847dcbc169efe84858518b60d4e06caa5a076 5.7s done
+#19 DONE 23.6s

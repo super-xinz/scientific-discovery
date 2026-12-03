@@ -1,0 +1,54 @@
+{
+  "status": "invalid_proof",
+  "kernel": {
+    "errors": [
+      {
+        "resourceIri": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof",
+        "rule": "InstitutionValidation",
+        "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` returned Fails (Verdict `urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof:verdict`)",
+        "severity": "error"
+      }
+    ],
+    "resourceCount": 1,
+    "branch": "main",
+    "merge": {},
+    "totalViolations": 1,
+    "committedLayers": [
+      {
+        "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+        "name": "verdict_provenance",
+        "layerId": "cb5ed8bcf22929cd7bfca6edff411f8e24276c2100745e048c859689fad6bb3d",
+        "branchAdvanced": true,
+        "merge": {
+          "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+        }
+      }
+    ]
+  },
+  "verdict": {
+    "found": true,
+    "iri": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof:verdict",
+    "resource": {
+      "@id": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof:verdict",
+      "urn:eigenius:core:ctor_name": "Fails",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:institution:Verdict"
+      ],
+      "urn:eigenius:institution:diagnostic": "{\"checker\":\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\",\"status\":\"invalid_proof\"}",
+      "urn:eigenius:institution:verdict_query_class": "urn:eigenius:prolog:qc_proof_check",
+      "urn:eigenius:institution:verdict_subject": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof"
+    }
+  },
+  "trace_lookup": {
+    "found": false,
+    "iri": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof:verification"
+  },
+  "request": {
+    "@id": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:proof",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:prolog:ProofTerm"
+    ],
+    "urn:eigenius:prolog:claim_iri": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:claim",
+    "urn:eigenius:prolog:proof_payload": "urn:research:proof:e85121924d6a46f58e8766f8cfc135fa:data"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "chart": {
+    "rows": [
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.14901711371184137,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.02405806476473511,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.14901711371184137,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.024049679027926704,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.15693039795172717,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.11924634370515344,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.15693039795172717,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.11923867437304068,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.16484368219161297,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.21443474070341748,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.16484368219161297,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.2144276696987804,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.17275696643149877,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.3096231947957451,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.17275696643149877,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.3096166650300793,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1806702506713846,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.4048115964707144,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1806702506713846,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.4048056603659745,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1885835349112704,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.5000000000000117,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1885835349112704,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.4999946557353874,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1964968191511562,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.5951883985486529,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.1964968191511562,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.5951836510401763,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.204410103391042,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.690376799218513,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.204410103391042,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.6903726463832955,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.21232338763092776,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.7855651971312911,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.21232338763092776,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.7855616417120364,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.2202366718708136,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.8807535636961974,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.2202366718708136,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.8807506370491422,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.22814995611069935,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.9759418369543014,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "discopt"
+      },
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row_class"
+        ],
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:al": 0.22814995611069935,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:fraction": 0.9759396323883728,
+        "urn:eigenius:query:gen:6fa93d1fce4e2b6a:row:solver": "pycalphad"
+      }
+    ],
+    "rowCount": 22,
+    "outputResourceIris": [],
+    "branchAdvanced": false,
+    "merge": null
+  },
+  "eigenql": {
+    "rows": [
+      {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:query:gen:6a99c03ad47f0396:row_class"
+        ],
+        "urn:eigenius:query:gen:6a99c03ad47f0396:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:012-conclusion",
+        "urn:eigenius:query:gen:6a99c03ad47f0396:row:sha256": "348ad7936a393e8d69977866140e4021040a476cf6e2f8a3a8a39dfff67defef",
+        "urn:eigenius:query:gen:6a99c03ad47f0396:row:stage": "conclusion"
+      }
+    ],
+    "rowCount": 1,
+    "outputResourceIris": [],
+    "branchAdvanced": false,
+    "merge": null
+  }
+}

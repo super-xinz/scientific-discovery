@@ -1,0 +1,170 @@
+{
+  "input": {
+    "system": [
+      "AL",
+      "NI"
+    ],
+    "temperature_k": 1200.0,
+    "pressure_pa": 101325.0,
+    "x_al": 0.22814995611069938,
+    "x_ni": 0.7718500438893006,
+    "database": "alni_dupin",
+    "certify": false
+  },
+  "database_sha256": "ce3e7d23986ae08d2a526743facdbbdeb93c0ccdaa6a57fad3abe27e8a9b7595",
+  "considered": [
+    "AL3NI1",
+    "AL3NI2",
+    "AL3NI5",
+    "BCC_A2",
+    "BCC_B2",
+    "FCC_A1",
+    "FCC_L12",
+    "LIQUID"
+  ],
+  "applicability": {
+    "LIQUID": "ok",
+    "AL3NI1": "ok",
+    "AL3NI2": "ok",
+    "AL3NI5": "ok",
+    "BCC_A2": "ok",
+    "BCC_B2": "ok",
+    "FCC_A1": "ok",
+    "FCC_L12": "ok"
+  },
+  "versions": {
+    "discopt": "0.9.0",
+    "discopt-calphad": "0.0.1",
+    "pycalphad": "0.11.2",
+    "pounce-solver": "0.12.0"
+  },
+  "sets": [
+    {
+      "name": "FCC_A1",
+      "phase": "gamma",
+      "order": 0.0,
+      "x_al": 0.14701712621717888,
+      "formula_moles": 0.024058163045698473,
+      "atoms_per_formula": 1.0,
+      "fraction": 0.024058163045698473,
+      "sites": [
+        {
+          "AL": 0.14701712621717888,
+          "NI": 0.8529828737828211
+        },
+        {
+          "VA": 1.0
+        }
+      ]
+    },
+    {
+      "name": "FCC_L12",
+      "phase": "gamma_prime",
+      "order": 0.6765754850162744,
+      "x_al": 0.23014997985800353,
+      "formula_moles": 0.9759418369543014,
+      "atoms_per_formula": 1.0,
+      "fraction": 0.9759418369543014,
+      "sites": [
+        {
+          "AL": 0.004624818185912041,
+          "NI": 0.9953751818140879
+        },
+        {
+          "AL": 0.906725464874278,
+          "NI": 0.09327453512572204
+        },
+        {
+          "VA": 1.0
+        }
+      ]
+    }
+  ],
+  "gibbs_J_per_mol_atoms": -91017.76572212818,
+  "mu_over_RT": [
+    -18.78515334120178,
+    -6.266246046460806
+  ],
+  "iterations": 3,
+  "certificate": {
+    "level": "STABILITY_SEARCHED",
+    "eps": 1e-05,
+    "lower_bounds": {
+      "LIQUID": null,
+      "AL3NI1": 6.6713862045799015,
+      "AL3NI2": null,
+      "AL3NI5": 0.5266114674151812,
+      "BCC_A2": null,
+      "BCC_B2": null,
+      "FCC_A1": null,
+      "FCC_L12": null
+    },
+    "upper_bounds": {
+      "LIQUID": 0.5348265807461257,
+      "AL3NI1": 6.6713862045799015,
+      "AL3NI2": 10.282392542457828,
+      "AL3NI5": 0.5266114674151812,
+      "BCC_A2": 0.2962198576895734,
+      "BCC_B2": 0.1749045695944158,
+      "FCC_A1": 4.107583784218605e-08,
+      "FCC_L12": 4.8048676148937375e-11
+    },
+    "worst_lb": 0.5266114674151812,
+    "residual": 1.0355254431715366e-09,
+    "primal_infeasibility": 4.1022740759899534e-14,
+    "n_total_max": 2.0,
+    "gap_bound": null,
+    "T": 1200.0,
+    "messages": [
+      "BCC_A2, BCC_B2: vacancies on every sublattice; bounds cover formula units at least 0.5 occupied (min_occupancy)",
+      "local pricing only, so no global lower bounds: call res.certify() to certify"
+    ],
+    "eps_J_per_mol": 0.09977355141600001,
+    "gap_bound_J": null
+  },
+  "cross_validation": {
+    "sets": [
+      {
+        "name": "FCC_L12",
+        "phase": "gamma_prime",
+        "x_al": 0.23015015085124213,
+        "fraction": 0.9759396323883729,
+        "order": 0.6765755298263433,
+        "sites": [
+          {
+            "AL": 0.004624974242460973,
+            "NI": 0.9953750257575391
+          },
+          {
+            "AL": 0.9067256806775854,
+            "NI": 0.09327431932241355
+          },
+          {
+            "VA": 1.0
+          }
+        ]
+      },
+      {
+        "name": "FCC_L12",
+        "phase": "gamma",
+        "x_al": 0.14701780753837146,
+        "fraction": 0.02406036761189112,
+        "order": 1.2490009027033011e-15,
+        "sites": [
+          {
+            "AL": 0.14701780753837101,
+            "NI": 0.8529821924616287
+          },
+          {
+            "AL": 0.1470178075383727,
+            "NI": 0.8529821924616277
+          },
+          {
+            "VA": 1.0
+          }
+        ]
+      }
+    ],
+    "gibbs_J_per_mol_atoms": -91017.7705341046
+  }
+}

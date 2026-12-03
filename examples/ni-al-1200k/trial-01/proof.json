@@ -1,0 +1,54 @@
+[
+  {
+    "goal": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-App"
+      ],
+      "urn:eigenius:eigentt:Term-App-head": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:prolog:ordered_rational_statement",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-App-arg": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-LitString"
+        ],
+        "urn:eigenius:eigentt:Term-LitString-value": "[[\"a\",\"x\",\"b\"],[[\"lt\",[\"rat\",0,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"lt\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"rat\",1,1]],[\"eq\",[\"var\",\"x\"],[\"add\",[\"mul\",[\"sub\",[\"rat\",1,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"var\",\"a\"]],[\"mul\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"var\",\"b\"]]]]]]"
+      }
+    },
+    "proof": {
+      "goal_sha256": "23faf737ef2a7703614e911d3de4b5393419de9c6df6a2892874ea681e4743ce",
+      "steps": [
+        "ordered_field"
+      ]
+    }
+  },
+  {
+    "goal": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-App"
+      ],
+      "urn:eigenius:eigentt:Term-App-head": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-ConstRef"
+        ],
+        "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:prolog:ordered_rational_statement",
+        "urn:eigenius:eigentt:Term-ConstRef-levels": []
+      },
+      "urn:eigenius:eigentt:Term-App-arg": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Term-LitString"
+        ],
+        "urn:eigenius:eigentt:Term-LitString-value": "[[],[[\"lt\",[\"rat\",14701711371184137,100000000000000000],[\"rat\",18858354347338407,100000000000000000]],[\"lt\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",11507497805534969,50000000000000000]],[\"le\",[\"rat\",2,5],[\"rat\",5000001029931543,10000000000000000]],[\"le\",[\"rat\",5000001029931543,10000000000000000],[\"rat\",3,5]],[\"le\",[\"rat\",-1,10000000],[\"sub\",[\"div\",[\"sub\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",14701711371184137,100000000000000000]],[\"sub\",[\"rat\",11507497805534969,50000000000000000],[\"rat\",14701711371184137,100000000000000000]]],[\"rat\",5000001029931543,10000000000000000]]],[\"le\",[\"sub\",[\"div\",[\"sub\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",14701711371184137,100000000000000000]],[\"sub\",[\"rat\",11507497805534969,50000000000000000],[\"rat\",14701711371184137,100000000000000000]]],[\"rat\",5000001029931543,10000000000000000]],[\"rat\",1,10000000]]]]"
+      }
+    },
+    "proof": {
+      "goal_sha256": "ba6e2920e97eb5861dce768fd8883073302cb01c01bfd4a093e886b22f221c84",
+      "steps": [
+        "ordered_field"
+      ]
+    }
+  }
+]

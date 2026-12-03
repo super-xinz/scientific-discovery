@@ -1,0 +1,241 @@
+[
+  {
+    "test": "wrong_scientific_conclusion",
+    "input_claim": {
+      "x_al": 0.18858354347338407,
+      "gamma_prime_fraction": 0.45,
+      "phases": [
+        "gamma",
+        "gamma_prime"
+      ],
+      "proof": {
+        "source_sha256": "19f3cf9934e2a65a0bb858d03339cfc27216b84f66463a4d7eb77b2b6552ddc3",
+        "log_sha256": "0248e56569cb0edbba2a286b2360984117fa0322bfbc4031653789b006e2b206"
+      },
+      "result_sha256": "a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4",
+      "policy_sha256": "125c624eda0b3f36b968017645b9b016d954e959905e36a74f39b5b09b8f5dee"
+    },
+    "errors": [
+      "conclusion_contradicts_experiment"
+    ]
+  },
+  {
+    "test": "missing_scientific_evidence",
+    "removed": "trial-01/result.json",
+    "errors": [
+      "missing_or_changed_experiment"
+    ]
+  },
+  {
+    "test": "inverted_lever_rule",
+    "errors": [
+      {
+        "status": "invalid_proof",
+        "kernel": {
+          "errors": [
+            {
+              "resourceIri": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof",
+              "rule": "InstitutionValidation",
+              "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` returned Fails (Verdict `urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof:verdict`)",
+              "severity": "error"
+            }
+          ],
+          "resourceCount": 1,
+          "branch": "main",
+          "merge": {},
+          "totalViolations": 1,
+          "committedLayers": [
+            {
+              "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+              "name": "verdict_provenance",
+              "layerId": "ffa97ff9a8506bb07008fa29b8869af38ac8400abcf99ca840e6c65b040970ba",
+              "branchAdvanced": true,
+              "merge": {
+                "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+              }
+            }
+          ]
+        },
+        "verdict": {
+          "found": true,
+          "iri": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof:verdict",
+          "resource": {
+            "@id": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof:verdict",
+            "urn:eigenius:core:ctor_name": "Fails",
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:institution:Verdict"
+            ],
+            "urn:eigenius:institution:diagnostic": "{\"checker\":\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\",\"status\":\"invalid_proof\"}",
+            "urn:eigenius:institution:verdict_query_class": "urn:eigenius:prolog:qc_proof_check",
+            "urn:eigenius:institution:verdict_subject": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof"
+          }
+        },
+        "trace_lookup": {
+          "found": false,
+          "iri": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof:verification"
+        },
+        "request": {
+          "@id": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:proof",
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:prolog:ProofTerm"
+          ],
+          "urn:eigenius:prolog:claim_iri": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:claim",
+          "urn:eigenius:prolog:proof_payload": "urn:research:proof:a37c94172cce418aa657914e785a0ccf:data"
+        }
+      }
+    ]
+  },
+  {
+    "test": "missing_benchmark",
+    "errors": [
+      "experiment differs from committed record: <tmp>/tmpfl100swh/case/baseline/result.json"
+    ]
+  },
+  {
+    "test": "changed_steps",
+    "errors": [
+      "missing_or_changed_proof"
+    ]
+  },
+  {
+    "test": "changed_receipt",
+    "errors": [
+      "missing_or_changed_proof"
+    ]
+  },
+  {
+    "test": "different_policy",
+    "policy": {
+      "system": [
+        "AL",
+        "NI"
+      ],
+      "temperature_k": 1200.0,
+      "pressure_pa": 101325,
+      "database": "alni_dupin",
+      "database_sha256": "ce3e7d23986ae08d2a526743facdbbdeb93c0ccdaa6a57fad3abe27e8a9b7595",
+      "phases": [
+        "AL3NI1",
+        "AL3NI2",
+        "AL3NI5",
+        "BCC_A2",
+        "BCC_B2",
+        "FCC_A1",
+        "FCC_L12",
+        "LIQUID"
+      ],
+      "allowed": [
+        "gamma",
+        "gamma_prime"
+      ],
+      "target": [
+        0.39,
+        0.61
+      ],
+      "preferred": 0.5,
+      "order_threshold": 0.0001,
+      "balance_tol": 1e-07,
+      "cross_x_tol": 2e-05,
+      "cross_f_tol": 0.0002,
+      "eps_RT": 1e-05,
+      "max_trials": 6,
+      "max_seconds": 2400
+    },
+    "errors": [
+      "policy_changed"
+    ],
+    "stdout": "{\"accepted\": false, \"errors\": [\"policy_changed\"]}\n"
+  },
+  {
+    "test": "incomplete_phase_certificate",
+    "errors": [
+      {
+        "stage": "verify_result",
+        "constraint_id": "global_certificate",
+        "observed": {
+          "level": "CERTIFIED_TO_TOLERANCE",
+          "eps": 1e-05,
+          "lower_bounds": {
+            "AL3NI1": 6.671386464430499,
+            "AL3NI2": 3.6683876341254256,
+            "AL3NI5": 0.5266115421950808,
+            "BCC_A2": 0.0032057788066259803,
+            "BCC_B2": 0.0008871969396582745,
+            "FCC_A1": -9.618842508404494e-06,
+            "FCC_L12": -9.965243148390989e-06
+          },
+          "upper_bounds": {
+            "LIQUID": 0.5348265562929972,
+            "AL3NI1": 6.671386464430499,
+            "AL3NI2": 10.282393364380965,
+            "AL3NI5": 0.5266115421950808,
+            "BCC_A2": 0.296219822028724,
+            "BCC_B2": 0.17490456617295358,
+            "FCC_A1": 3.341206422646792e-09,
+            "FCC_L12": 3.341220633501507e-09
+          },
+          "worst_lb": -9.965243148390989e-06,
+          "residual": 3.3412046462899525e-09,
+          "primal_infeasibility": 1.1102230246251565e-16,
+          "n_total_max": 2.0,
+          "gap_bound": 1.9933827501428268e-05,
+          "T": 1200.0,
+          "messages": [
+            "BCC_A2, BCC_B2: vacancies on every sublattice; bounds cover formula units at least 0.5 occupied (min_occupancy)"
+          ],
+          "eps_J_per_mol": 0.09977355141600001,
+          "gap_bound_J": 0.19888687631314284
+        },
+        "expected": "all phase lower bounds ≥ −ε",
+        "error_type": "incomplete_verification"
+      }
+    ]
+  },
+  {
+    "test": "unfinished_search",
+    "errors": [
+      {
+        "stage": "verify_result",
+        "constraint_id": "global_certificate",
+        "observed": {
+          "level": "GLOBAL_SEARCH_INCOMPLETE",
+          "eps": 1e-05,
+          "lower_bounds": {
+            "LIQUID": 0.4622135387301922,
+            "AL3NI1": 4.715672958222649,
+            "AL3NI2": 0.2825561522056076,
+            "AL3NI5": 0.05382002292183152,
+            "BCC_A2": 0.011722910043462596,
+            "BCC_B2": null,
+            "FCC_A1": 0.0189115255600476,
+            "FCC_L12": -9.67599244625627e-06
+          },
+          "upper_bounds": {
+            "LIQUID": 0.5801218715414898,
+            "AL3NI1": 4.715672958222649,
+            "AL3NI2": 4.4342409002914565,
+            "AL3NI5": 0.05382002292183152,
+            "BCC_A2": 0.5062494930166821,
+            "BCC_B2": 6.424913934210963e-09,
+            "FCC_A1": 0.22599084434646777,
+            "FCC_L12": 9.915002152638408e-10
+          },
+          "worst_lb": -9.67599244625627e-06,
+          "residual": 1.7007266706059454e-09,
+          "primal_infeasibility": 1.1102230246251565e-16,
+          "n_total_max": 2.0,
+          "gap_bound": null,
+          "T": 1200.0,
+          "messages": [
+            "BCC_A2, BCC_B2: vacancies on every sublattice; bounds cover formula units at least 0.5 occupied (min_occupancy)",
+            "BCC_B2: no valid lower bound (feasible)"
+          ],
+          "eps_J_per_mol": 0.09977355141600001,
+          "gap_bound_J": null
+        },
+        "expected": "all phase lower bounds ≥ −ε",
+        "error_type": "incomplete_verification"
+      }
+    ]
+  }
+]

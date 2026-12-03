@@ -1,0 +1,35 @@
+/tmp/scidisc-prolog-accept/runtime/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb
+ Network discovery-rule-replay-37767_default Creating 
+ Network discovery-rule-replay-37767_default Created 
+ Container discovery-rule-replay-37767-orchestrator-1 Creating 
+ Container discovery-rule-replay-37767-kernel-1 Creating 
+ Container discovery-rule-replay-37767-kernel-1 Created 
+ Container discovery-rule-replay-37767-orchestrator-1 Created 
+ Container discovery-rule-replay-37767-orchestrator-1 Starting 
+ Container discovery-rule-replay-37767-kernel-1 Starting 
+ Container discovery-rule-replay-37767-orchestrator-1 Started 
+ Container discovery-rule-replay-37767-kernel-1 Started 
+ discovery-rule-replay-37767-kernel-1 Copying domains/alloy/alloy.esl to discovery-rule-replay-37767-kernel-1:/tmp/discovery-alloy.esl
+ discovery-rule-replay-37767-kernel-1 Copied domains/alloy/alloy.esl to discovery-rule-replay-37767-kernel-1:/tmp/discovery-alloy.esl
+Cached: 5 resource(s) already canonical at layer 7f60700c03504b82af56738794042096dd3ccf50d9e63d56ddea881be4243cc8 (branch main unchanged)
+{"accepted": true, "errors": []}
+ Container discovery-rule-replay-37767-orchestrator-1 Running 
+ Container discovery-rule-replay-37767-kernel-1 Recreate 
+ Container discovery-rule-replay-37767-kernel-1 Recreated 
+ Container discovery-rule-replay-37767-kernel-1 Starting 
+ Container discovery-rule-replay-37767-kernel-1 Started 
+ discovery-rule-replay-37767-kernel-1 Copying domains/alloy/alloy.esl to discovery-rule-replay-37767-kernel-1:/tmp/discovery-alloy.esl
+ discovery-rule-replay-37767-kernel-1 Copied domains/alloy/alloy.esl to discovery-rule-replay-37767-kernel-1:/tmp/discovery-alloy.esl
+Cached: 5 resource(s) already canonical at layer 7f60700c03504b82af56738794042096dd3ccf50d9e63d56ddea881be4243cc8 (branch main unchanged)
+ Container discovery-rule-replay-37767-orchestrator-1 Stopping 
+ Container discovery-rule-replay-37767-kernel-1 Stopping 
+ Container discovery-rule-replay-37767-orchestrator-1 Stopped 
+ Container discovery-rule-replay-37767-orchestrator-1 Removing 
+ Container discovery-rule-replay-37767-orchestrator-1 Removed 
+ Container discovery-rule-replay-37767-kernel-1 Stopped 
+ Container discovery-rule-replay-37767-kernel-1 Removing 
+ Container discovery-rule-replay-37767-kernel-1 Removed 
+ Network discovery-rule-replay-37767_default Removing 
+ Volume discovery-rule-replay-37767_research_db Removing 
+ Volume discovery-rule-replay-37767_research_db Removed 
+ Network discovery-rule-replay-37767_default Removed 

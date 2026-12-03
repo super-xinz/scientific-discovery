@@ -1,0 +1,927 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.orchestration
+#1 transferring dockerfile:
+#1 transferring dockerfile: 11.10kB 0.0s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/rust:1.97-bookworm
+#3 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/denoland/deno:2.9.1
+#4 DONE 0.1s
+
+#5 [internal] load metadata for docker.io/library/node:22-bookworm
+#5 DONE 2.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context:
+#6 transferring context: 2B 0.0s done
+#6 DONE 0.2s
+
+#7 [stage-2  1/13] FROM docker.io/denoland/deno:2.9.1@sha256:c40ad61ed0b40cca8fda05a2bbf44f8e02485bebec8ee4820bdb4b6fff42599d
+#7 resolve docker.io/denoland/deno:2.9.1@sha256:c40ad61ed0b40cca8fda05a2bbf44f8e02485bebec8ee4820bdb4b6fff42599d 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-2  2/13] WORKDIR /app
+#8 CACHED
+
+#9 [builder  1/13] FROM docker.io/library/rust:1.97-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97
+#9 resolve docker.io/library/rust:1.97-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97 0.0s done
+#9 CACHED
+
+#10 [notebook-builder 1/9] FROM docker.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2
+#10 resolve docker.io/library/node:22-alpine@sha256:16e22a550f3863206a3f701448c45f7912c6896a62de43add43bb9c86130c3e2 0.1s done
+#10 DONE 0.1s
+
+#11 FROM docker.io/library/node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e
+#11 resolve docker.io/library/node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e 0.1s done
+#11 sha256:3a6bfa6532f15a496c757962e9f82189224b2486987908a1c5d7fb2a8c1e3010 444B / 444B 0.6s done
+#11 sha256:16adf514465a6618c1d7efb272864a398c99ce85dfce3e3f2a151c1eb3f182db 3.32kB / 3.32kB 1.8s done
+#11 sha256:30572411b30879c7d44e399b41337a6afe9bf32bb0e3b1388f4753c8c4228dad 1.25MB / 1.25MB 2.8s done
+#11 sha256:ae106c37b46b3d342d9578852b14515dc272c8c0d20f14b72dd541c063a9d981 58.66MB / 58.66MB 7.9s done
+#11 sha256:41e80db409d5b905f3c0d8228a2f82637b923bf2af30b11e87cb3b42e5e070d7 23.44MB / 23.44MB 6.6s done
+#11 sha256:0c4d528de4b5383d96c1d03b858675d089f6dffcb1103cda3766265f17482fda 64.53MB / 64.53MB 11.0s done
+#11 sha256:5253071eb43403aa847239c81e354ab7f008a222e5f909eb323f9db555504a95 48.41MB / 48.41MB 4.9s done
+#11 extracting sha256:5253071eb43403aa847239c81e354ab7f008a222e5f909eb323f9db555504a95 4.3s done
+#11 sha256:3e076418e2fef05c49d1ad9e7afd24c85e08d63b43153895554ddb17ffa54e0d 203.43MB / 203.43MB 18.2s done
+#11 extracting sha256:41e80db409d5b905f3c0d8228a2f82637b923bf2af30b11e87cb3b42e5e070d7 1.6s done
+#11 extracting sha256:0c4d528de4b5383d96c1d03b858675d089f6dffcb1103cda3766265f17482fda 4.2s done
+#11 extracting sha256:3e076418e2fef05c49d1ad9e7afd24c85e08d63b43153895554ddb17ffa54e0d 11.0s done
+#11 extracting sha256:16adf514465a6618c1d7efb272864a398c99ce85dfce3e3f2a151c1eb3f182db 0.1s done
+#11 extracting sha256:ae106c37b46b3d342d9578852b14515dc272c8c0d20f14b72dd541c063a9d981 5.1s done
+#11 extracting sha256:30572411b30879c7d44e399b41337a6afe9bf32bb0e3b1388f4753c8c4228dad 0.1s done
+#11 extracting sha256:3a6bfa6532f15a496c757962e9f82189224b2486987908a1c5d7fb2a8c1e3010 0.1s done
+#11 DONE 40.7s
+
+#12 [substrate-builder  2/21] COPY --from=node:22-bookworm /usr/local/bin/node /usr/local/bin/node
+#12 DONE 1.6s
+
+#13 [substrate-builder  3/21] COPY --from=node:22-bookworm /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+#13 DONE 1.3s
+
+#14 [substrate-builder  4/21] RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm &&     sed -i 's|http://deb.debian.org|https://mirrors.ustc.edu.cn|g' /etc/apt/sources.list.d/debian.sources &&     apt-get update && apt-get install -y protobuf-compiler libclang-dev && rm -rf /var/lib/apt/lists/*
+#14 1.549 Get:1 https://mirrors.ustc.edu.cn/debian bookworm InRelease [151 kB]
+#14 1.628 Get:2 https://mirrors.ustc.edu.cn/debian bookworm-updates InRelease [55.4 kB]
+#14 1.635 Get:3 https://mirrors.ustc.edu.cn/debian-security bookworm-security InRelease [34.8 kB]
+#14 1.902 Get:4 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 Packages [8689 kB]
+#14 2.479 Get:5 https://mirrors.ustc.edu.cn/debian bookworm-updates/main arm64 Packages [6936 B]
+#14 2.502 Get:6 https://mirrors.ustc.edu.cn/debian-security bookworm-security/main arm64 Packages [384 kB]
+#14 4.314 Fetched 9322 kB in 3s (3222 kB/s)
+#14 4.314 Reading package lists...
+#14 5.509 Reading package lists...
+#14 6.622 Building dependency tree...
+#14 6.913 Reading state information...
+#14 7.413 The following additional packages will be installed:
+#14 7.413   libclang-14-dev libclang-common-14-dev libclang-rt-14-dev libclang1-14
+#14 7.413   libgc1 libllvm14 libobjc-12-dev libobjc4 libprotobuf-dev libprotobuf-lite32
+#14 7.413   libprotobuf32 libprotoc32 libz3-4
+#14 7.413 Suggested packages:
+#14 7.413   protobuf-mode-el
+#14 7.692 The following NEW packages will be installed:
+#14 7.693   libclang-14-dev libclang-common-14-dev libclang-dev libclang-rt-14-dev
+#14 7.693   libclang1-14 libgc1 libllvm14 libobjc-12-dev libobjc4 libprotobuf-dev
+#14 7.693   libprotobuf-lite32 libprotobuf32 libprotoc32 libz3-4 protobuf-compiler
+#14 7.943 0 upgraded, 15 newly installed, 0 to remove and 76 not upgraded.
+#14 7.943 Need to get 59.8 MB of archives.
+#14 7.943 After this operation, 475 MB of additional disk space will be used.
+#14 7.943 Get:1 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libgc1 arm64 1:8.2.2-3 [239 kB]
+#14 8.146 Get:2 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libobjc4 arm64 12.2.0-14+deb12u1 [39.0 kB]
+#14 8.176 Get:3 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libobjc-12-dev arm64 12.2.0-14+deb12u1 [165 kB]
+#14 8.247 Get:4 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libz3-4 arm64 4.8.12-3.1 [6282 kB]
+#14 9.489 Get:5 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libllvm14 arm64 1:14.0.6-12 [19.3 MB]
+#14 10.58 Get:6 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libclang1-14 arm64 1:14.0.6-12 [5465 kB]
+#14 10.70 Get:7 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libclang-common-14-dev all 1:14.0.6-12 [890 kB]
+#14 10.76 Get:8 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libclang-14-dev arm64 1:14.0.6-12 [22.5 MB]
+#14 11.50 Get:9 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libclang-dev arm64 1:14.0-55.7~deb12u1 [4728 B]
+#14 11.50 Get:10 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libclang-rt-14-dev arm64 1:14.0.6-12 [1787 kB]
+#14 11.51 Get:11 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libprotobuf32 arm64 3.21.12-3+deb12u1 [822 kB]
+#14 11.51 Get:12 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libprotobuf-lite32 arm64 3.21.12-3+deb12u1 [241 kB]
+#14 11.52 Get:13 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libprotobuf-dev arm64 3.21.12-3+deb12u1 [1218 kB]
+#14 11.60 Get:14 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 libprotoc32 arm64 3.21.12-3+deb12u1 [717 kB]
+#14 11.60 Get:15 https://mirrors.ustc.edu.cn/debian bookworm/main arm64 protobuf-compiler arm64 3.21.12-3+deb12u1 [84.2 kB]
+#14 13.16 debconf: delaying package configuration, since apt-utils is not installed
+#14 13.40 Fetched 59.8 MB in 4s (15.5 MB/s)
+#14 13.59 Selecting previously unselected package libgc1:arm64.
+#14 13.59 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 23279 files and directories currently installed.)
+#14 14.66 Preparing to unpack .../00-libgc1_1%3a8.2.2-3_arm64.deb ...
+#14 14.67 Unpacking libgc1:arm64 (1:8.2.2-3) ...
+#14 14.90 Selecting previously unselected package libobjc4:arm64.
+#14 14.91 Preparing to unpack .../01-libobjc4_12.2.0-14+deb12u1_arm64.deb ...
+#14 14.92 Unpacking libobjc4:arm64 (12.2.0-14+deb12u1) ...
+#14 15.05 Selecting previously unselected package libobjc-12-dev:arm64.
+#14 15.05 Preparing to unpack .../02-libobjc-12-dev_12.2.0-14+deb12u1_arm64.deb ...
+#14 15.06 Unpacking libobjc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#14 15.27 Selecting previously unselected package libz3-4:arm64.
+#14 15.28 Preparing to unpack .../03-libz3-4_4.8.12-3.1_arm64.deb ...
+#14 15.28 Unpacking libz3-4:arm64 (4.8.12-3.1) ...
+#14 16.12 Selecting previously unselected package libllvm14:arm64.
+#14 16.12 Preparing to unpack .../04-libllvm14_1%3a14.0.6-12_arm64.deb ...
+#14 16.13 Unpacking libllvm14:arm64 (1:14.0.6-12) ...
+#14 18.25 Selecting previously unselected package libclang1-14.
+#14 18.28 Preparing to unpack .../05-libclang1-14_1%3a14.0.6-12_arm64.deb ...
+#14 18.30 Unpacking libclang1-14 (1:14.0.6-12) ...
+#14 19.15 Selecting previously unselected package libclang-common-14-dev.
+#14 19.16 Preparing to unpack .../06-libclang-common-14-dev_1%3a14.0.6-12_all.deb ...
+#14 19.18 Unpacking libclang-common-14-dev (1:14.0.6-12) ...
+#14 19.47 Selecting previously unselected package libclang-14-dev.
+#14 19.47 Preparing to unpack .../07-libclang-14-dev_1%3a14.0.6-12_arm64.deb ...
+#14 19.47 Unpacking libclang-14-dev (1:14.0.6-12) ...
+#14 24.83 Selecting previously unselected package libclang-dev.
+#14 24.87 Preparing to unpack .../08-libclang-dev_1%3a14.0-55.7~deb12u1_arm64.deb ...
+#14 24.89 Unpacking libclang-dev (1:14.0-55.7~deb12u1) ...
+#14 25.02 Selecting previously unselected package libclang-rt-14-dev:arm64.
+#14 25.03 Preparing to unpack .../09-libclang-rt-14-dev_1%3a14.0.6-12_arm64.deb ...
+#14 25.04 Unpacking libclang-rt-14-dev:arm64 (1:14.0.6-12) ...
+#14 25.49 Selecting previously unselected package libprotobuf32:arm64.
+#14 25.49 Preparing to unpack .../10-libprotobuf32_3.21.12-3+deb12u1_arm64.deb ...
+#14 25.50 Unpacking libprotobuf32:arm64 (3.21.12-3+deb12u1) ...
+#14 25.76 Selecting previously unselected package libprotobuf-lite32:arm64.
+#14 25.77 Preparing to unpack .../11-libprotobuf-lite32_3.21.12-3+deb12u1_arm64.deb ...
+#14 25.77 Unpacking libprotobuf-lite32:arm64 (3.21.12-3+deb12u1) ...
+#14 25.92 Selecting previously unselected package libprotobuf-dev:arm64.
+#14 25.93 Preparing to unpack .../12-libprotobuf-dev_3.21.12-3+deb12u1_arm64.deb ...
+#14 25.94 Unpacking libprotobuf-dev:arm64 (3.21.12-3+deb12u1) ...
+#14 26.35 Selecting previously unselected package libprotoc32:arm64.
+#14 26.36 Preparing to unpack .../13-libprotoc32_3.21.12-3+deb12u1_arm64.deb ...
+#14 26.37 Unpacking libprotoc32:arm64 (3.21.12-3+deb12u1) ...
+#14 26.47 Selecting previously unselected package protobuf-compiler.
+#14 26.48 Preparing to unpack .../14-protobuf-compiler_3.21.12-3+deb12u1_arm64.deb ...
+#14 26.50 Unpacking protobuf-compiler (3.21.12-3+deb12u1) ...
+#14 26.66 Setting up libz3-4:arm64 (4.8.12-3.1) ...
+#14 26.67 Setting up libclang-rt-14-dev:arm64 (1:14.0.6-12) ...
+#14 26.68 Setting up libgc1:arm64 (1:8.2.2-3) ...
+#14 26.69 Setting up libllvm14:arm64 (1:14.0.6-12) ...
+#14 26.70 Setting up libprotobuf32:arm64 (3.21.12-3+deb12u1) ...
+#14 26.72 Setting up libprotobuf-lite32:arm64 (3.21.12-3+deb12u1) ...
+#14 26.73 Setting up libprotoc32:arm64 (3.21.12-3+deb12u1) ...
+#14 26.75 Setting up protobuf-compiler (3.21.12-3+deb12u1) ...
+#14 26.78 Setting up libclang1-14 (1:14.0.6-12) ...
+#14 26.85 Setting up libobjc4:arm64 (12.2.0-14+deb12u1) ...
+#14 26.89 Setting up libprotobuf-dev:arm64 (3.21.12-3+deb12u1) ...
+#14 26.92 Setting up libclang-common-14-dev (1:14.0.6-12) ...
+#14 26.94 Setting up libobjc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#14 27.00 Setting up libclang-14-dev (1:14.0.6-12) ...
+#14 27.04 Setting up libclang-dev (1:14.0-55.7~deb12u1) ...
+#14 27.12 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#14 DONE 28.3s
+
+#15 [substrate-builder  5/21] WORKDIR /build
+#15 DONE 0.1s
+
+#16 [stage-2  3/13] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates     && arch="$(dpkg --print-architecture)"     && case "$arch" in          amd64) oxen_arch=x86_64 ;;          arm64) oxen_arch=arm64 ;;          *) echo "unsupported arch for oxen CLI: $arch" >&2; exit 1 ;;        esac     && curl -fsSL -o /tmp/oxen.deb          "https://github.com/Oxen-AI/Oxen/releases/download/v0.50.4/oxen-linux-${oxen_arch}.deb"     && apt-get install -y --no-install-recommends /tmp/oxen.deb     && rm -f /tmp/oxen.deb     && rm -rf /var/lib/apt/lists/*     && oxen --version
+#16 2.519 Get:1 http://deb.debian.org/debian stable InRelease [140 kB]
+#16 3.353 Get:2 http://deb.debian.org/debian stable-updates InRelease [47.3 kB]
+#16 4.167 Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
+#16 8.235 Get:4 http://deb.debian.org/debian stable/main arm64 Packages [9615 kB]
+#16 8.935 Get:5 http://deb.debian.org/debian stable-updates/main arm64 Packages [1108 B]
+#16 9.592 Get:6 http://deb.debian.org/debian-security stable-security/main arm64 Packages [314 kB]
+#16 10.90 Fetched 10.2 MB in 9s (1084 kB/s)
+#16 10.90 Reading package lists...
+#16 12.22 Reading package lists...
+#16 14.04 Building dependency tree...
+#16 14.55 Reading state information...
+#16 15.51 The following additional packages will be installed:
+#16 15.51   libbrotli1 libcom-err2 libcurl4t64 libffi8 libgnutls30t64 libgssapi-krb5-2
+#16 15.51   libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2
+#16 15.51   libnghttp2-14 libnghttp3-9 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2
+#16 15.51   libsasl2-modules-db libssh2-1t64 libssl3t64 libtasn1-6 libunistring5 openssl
+#16 15.52   openssl-provider-legacy
+#16 15.52 Suggested packages:
+#16 15.52   gnutls-bin krb5-doc krb5-user
+#16 15.52 Recommended packages:
+#16 15.52   bash-completion krb5-locales libldap-common publicsuffix libsasl2-modules
+#16 16.02 The following NEW packages will be installed:
+#16 16.02   ca-certificates curl libbrotli1 libcom-err2 libcurl4t64 libffi8
+#16 16.02   libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+#16 16.02   libkrb5-3 libkrb5support0 libldap2 libnghttp2-14 libnghttp3-9 libp11-kit0
+#16 16.02   libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+#16 16.02   libunistring5 openssl
+#16 16.02 The following packages will be upgraded:
+#16 16.02   libssl3t64 openssl-provider-legacy
+#16 16.66 2 upgraded, 25 newly installed, 0 to remove and 28 not upgraded.
+#16 16.66 Need to get 9402 kB of archives.
+#16 16.66 After this operation, 18.8 MB of additional disk space will be used.
+#16 16.66 Get:1 http://deb.debian.org/debian stable/main arm64 openssl-provider-legacy arm64 3.5.9-1~deb13u1 [320 kB]
+#16 17.69 Get:2 http://deb.debian.org/debian stable/main arm64 libssl3t64 arm64 3.5.9-1~deb13u1 [2775 kB]
+#16 19.71 Get:3 http://deb.debian.org/debian stable/main arm64 openssl arm64 3.5.9-1~deb13u1 [1484 kB]
+#16 20.29 Get:4 http://deb.debian.org/debian stable/main arm64 ca-certificates all 20250419+deb13u1 [161 kB]
+#16 20.83 Get:5 http://deb.debian.org/debian stable/main arm64 libbrotli1 arm64 1.1.0-2+deb13u1 [294 kB]
+#16 21.16 Get:6 http://deb.debian.org/debian-security stable-security/main arm64 libkrb5support0 arm64 1.21.3-5+deb13u2 [33.2 kB]
+#16 21.46 Get:7 http://deb.debian.org/debian stable/main arm64 libcom-err2 arm64 1.47.2-3+b12 [24.9 kB]
+#16 21.85 Get:8 http://deb.debian.org/debian-security stable-security/main arm64 libk5crypto3 arm64 1.21.3-5+deb13u2 [82.2 kB]
+#16 22.24 Get:9 http://deb.debian.org/debian stable/main arm64 libkeyutils1 arm64 1.6.3-6 [9716 B]
+#16 22.90 Get:10 http://deb.debian.org/debian-security stable-security/main arm64 libkrb5-3 arm64 1.21.3-5+deb13u2 [309 kB]
+#16 23.43 Get:11 http://deb.debian.org/debian-security stable-security/main arm64 libgssapi-krb5-2 arm64 1.21.3-5+deb13u2 [128 kB]
+#16 24.01 Get:12 http://deb.debian.org/debian stable/main arm64 libunistring5 arm64 1.3-2 [453 kB]
+#16 24.44 Get:13 http://deb.debian.org/debian stable/main arm64 libidn2-0 arm64 2.3.8-2 [107 kB]
+#16 24.74 Get:14 http://deb.debian.org/debian stable/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg1-9 [20.1 kB]
+#16 25.07 Get:15 http://deb.debian.org/debian stable/main arm64 libsasl2-2 arm64 2.1.28+dfsg1-9 [55.6 kB]
+#16 25.47 Get:16 http://deb.debian.org/debian stable/main arm64 libldap2 arm64 2.6.10+dfsg-1 [179 kB]
+#16 26.15 Get:17 http://deb.debian.org/debian stable/main arm64 libnghttp2-14 arm64 1.64.0-1.1+deb13u2 [71.6 kB]
+#16 26.54 Get:18 http://deb.debian.org/debian stable/main arm64 libnghttp3-9 arm64 1.8.0-1 [63.2 kB]
+#16 26.97 Get:19 http://deb.debian.org/debian stable/main arm64 libpsl5t64 arm64 0.21.2-1.1+b1 [57.1 kB]
+#16 27.43 Get:20 http://deb.debian.org/debian stable/main arm64 libffi8 arm64 3.4.8-2 [21.3 kB]
+#16 28.24 Get:21 http://deb.debian.org/debian stable/main arm64 libp11-kit0 arm64 0.25.5-3 [409 kB]
+#16 28.77 Get:22 http://deb.debian.org/debian stable/main arm64 libtasn1-6 arm64 4.20.0-2+deb13u1 [47.3 kB]
+#16 29.51 Get:23 http://deb.debian.org/debian stable/main arm64 libgnutls30t64 arm64 3.8.9-3+deb13u4 [1379 kB]
+#16 30.09 Get:24 http://deb.debian.org/debian stable/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b5 [56.8 kB]
+#16 30.68 Get:25 http://deb.debian.org/debian stable/main arm64 libssh2-1t64 arm64 1.11.1-1+deb13u2 [236 kB]
+#16 31.39 Get:26 http://deb.debian.org/debian stable/main arm64 libcurl4t64 arm64 8.14.1-2+deb13u7 [361 kB]
+#16 32.04 Get:27 http://deb.debian.org/debian stable/main arm64 curl arm64 8.14.1-2+deb13u7 [263 kB]
+#16 33.48 debconf: unable to initialize frontend: Dialog
+#16 33.48 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 33.48 debconf: falling back to frontend: Readline
+#16 33.48 debconf: unable to initialize frontend: Readline
+#16 33.48 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 27.)
+#16 33.48 debconf: falling back to frontend: Teletype
+#16 33.50 debconf: unable to initialize frontend: Teletype
+#16 33.50 debconf: (This frontend requires a controlling tty.)
+#16 33.50 debconf: falling back to frontend: Noninteractive
+#16 35.74 Preconfiguring packages ...
+#16 36.33 Fetched 9402 kB in 16s (588 kB/s)
+#16 36.50 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4933 files and directories currently installed.)
+#16 36.63 Preparing to unpack .../openssl-provider-legacy_3.5.9-1~deb13u1_arm64.deb ...
+#16 36.66 Unpacking openssl-provider-legacy (3.5.9-1~deb13u1) over (3.5.6-1~deb13u2) ...
+#16 36.88 Setting up openssl-provider-legacy (3.5.9-1~deb13u1) ...
+#16 37.00 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4933 files and directories currently installed.)
+#16 37.02 Preparing to unpack .../libssl3t64_3.5.9-1~deb13u1_arm64.deb ...
+#16 37.04 Unpacking libssl3t64:arm64 (3.5.9-1~deb13u1) over (3.5.6-1~deb13u2) ...
+#16 37.79 Setting up libssl3t64:arm64 (3.5.9-1~deb13u1) ...
+#16 37.94 Selecting previously unselected package openssl.
+#16 37.94 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4933 files and directories currently installed.)
+#16 38.06 Preparing to unpack .../00-openssl_3.5.9-1~deb13u1_arm64.deb ...
+#16 38.08 Unpacking openssl (3.5.9-1~deb13u1) ...
+#16 38.46 Selecting previously unselected package ca-certificates.
+#16 38.46 Preparing to unpack .../01-ca-certificates_20250419+deb13u1_all.deb ...
+#16 38.48 Unpacking ca-certificates (20250419+deb13u1) ...
+#16 38.77 Selecting previously unselected package libbrotli1:arm64.
+#16 38.77 Preparing to unpack .../02-libbrotli1_1.1.0-2+deb13u1_arm64.deb ...
+#16 38.99 Unpacking libbrotli1:arm64 (1.1.0-2+deb13u1) ...
+#16 39.15 Selecting previously unselected package libkrb5support0:arm64.
+#16 39.15 Preparing to unpack .../03-libkrb5support0_1.21.3-5+deb13u2_arm64.deb ...
+#16 39.17 Unpacking libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+#16 39.30 Selecting previously unselected package libcom-err2:arm64.
+#16 39.30 Preparing to unpack .../04-libcom-err2_1.47.2-3+b12_arm64.deb ...
+#16 39.32 Unpacking libcom-err2:arm64 (1.47.2-3+b12) ...
+#16 39.42 Selecting previously unselected package libk5crypto3:arm64.
+#16 39.42 Preparing to unpack .../05-libk5crypto3_1.21.3-5+deb13u2_arm64.deb ...
+#16 39.43 Unpacking libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+#16 39.54 Selecting previously unselected package libkeyutils1:arm64.
+#16 39.54 Preparing to unpack .../06-libkeyutils1_1.6.3-6_arm64.deb ...
+#16 39.55 Unpacking libkeyutils1:arm64 (1.6.3-6) ...
+#16 39.72 Selecting previously unselected package libkrb5-3:arm64.
+#16 39.72 Preparing to unpack .../07-libkrb5-3_1.21.3-5+deb13u2_arm64.deb ...
+#16 39.72 Unpacking libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+#16 39.88 Selecting previously unselected package libgssapi-krb5-2:arm64.
+#16 39.88 Preparing to unpack .../08-libgssapi-krb5-2_1.21.3-5+deb13u2_arm64.deb ...
+#16 39.89 Unpacking libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+#16 39.99 Selecting previously unselected package libunistring5:arm64.
+#16 40.00 Preparing to unpack .../09-libunistring5_1.3-2_arm64.deb ...
+#16 40.01 Unpacking libunistring5:arm64 (1.3-2) ...
+#16 40.11 Selecting previously unselected package libidn2-0:arm64.
+#16 40.11 Preparing to unpack .../10-libidn2-0_2.3.8-2_arm64.deb ...
+#16 40.14 Unpacking libidn2-0:arm64 (2.3.8-2) ...
+#16 40.45 Selecting previously unselected package libsasl2-modules-db:arm64.
+#16 40.45 Preparing to unpack .../11-libsasl2-modules-db_2.1.28+dfsg1-9_arm64.deb ...
+#16 40.45 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg1-9) ...
+#16 40.55 Selecting previously unselected package libsasl2-2:arm64.
+#16 40.55 Preparing to unpack .../12-libsasl2-2_2.1.28+dfsg1-9_arm64.deb ...
+#16 40.55 Unpacking libsasl2-2:arm64 (2.1.28+dfsg1-9) ...
+#16 40.66 Selecting previously unselected package libldap2:arm64.
+#16 40.66 Preparing to unpack .../13-libldap2_2.6.10+dfsg-1_arm64.deb ...
+#16 40.68 Unpacking libldap2:arm64 (2.6.10+dfsg-1) ...
+#16 40.78 Selecting previously unselected package libnghttp2-14:arm64.
+#16 40.78 Preparing to unpack .../14-libnghttp2-14_1.64.0-1.1+deb13u2_arm64.deb ...
+#16 40.79 Unpacking libnghttp2-14:arm64 (1.64.0-1.1+deb13u2) ...
+#16 40.86 Selecting previously unselected package libnghttp3-9:arm64.
+#16 40.86 Preparing to unpack .../15-libnghttp3-9_1.8.0-1_arm64.deb ...
+#16 40.86 Unpacking libnghttp3-9:arm64 (1.8.0-1) ...
+#16 41.02 Selecting previously unselected package libpsl5t64:arm64.
+#16 41.02 Preparing to unpack .../16-libpsl5t64_0.21.2-1.1+b1_arm64.deb ...
+#16 41.05 Unpacking libpsl5t64:arm64 (0.21.2-1.1+b1) ...
+#16 41.21 Selecting previously unselected package libffi8:arm64.
+#16 41.21 Preparing to unpack .../17-libffi8_3.4.8-2_arm64.deb ...
+#16 41.28 Unpacking libffi8:arm64 (3.4.8-2) ...
+#16 41.62 Selecting previously unselected package libp11-kit0:arm64.
+#16 41.62 Preparing to unpack .../18-libp11-kit0_0.25.5-3_arm64.deb ...
+#16 41.64 Unpacking libp11-kit0:arm64 (0.25.5-3) ...
+#16 42.70 Selecting previously unselected package libtasn1-6:arm64.
+#16 42.72 Preparing to unpack .../19-libtasn1-6_4.20.0-2+deb13u1_arm64.deb ...
+#16 42.73 Unpacking libtasn1-6:arm64 (4.20.0-2+deb13u1) ...
+#16 42.91 Selecting previously unselected package libgnutls30t64:arm64.
+#16 42.91 Preparing to unpack .../20-libgnutls30t64_3.8.9-3+deb13u4_arm64.deb ...
+#16 42.92 Unpacking libgnutls30t64:arm64 (3.8.9-3+deb13u4) ...
+#16 43.26 Selecting previously unselected package librtmp1:arm64.
+#16 43.26 Preparing to unpack .../21-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_arm64.deb ...
+#16 43.29 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#16 43.43 Selecting previously unselected package libssh2-1t64:arm64.
+#16 43.43 Preparing to unpack .../22-libssh2-1t64_1.11.1-1+deb13u2_arm64.deb ...
+#16 43.47 Unpacking libssh2-1t64:arm64 (1.11.1-1+deb13u2) ...
+#16 43.67 Selecting previously unselected package libcurl4t64:arm64.
+#16 43.67 Preparing to unpack .../23-libcurl4t64_8.14.1-2+deb13u7_arm64.deb ...
+#16 43.70 Unpacking libcurl4t64:arm64 (8.14.1-2+deb13u7) ...
+#16 43.87 Selecting previously unselected package curl.
+#16 43.87 Preparing to unpack .../24-curl_8.14.1-2+deb13u7_arm64.deb ...
+#16 43.87 Unpacking curl (8.14.1-2+deb13u7) ...
+#16 44.26 Setting up libkeyutils1:arm64 (1.6.3-6) ...
+#16 44.32 Setting up libbrotli1:arm64 (1.1.0-2+deb13u1) ...
+#16 44.34 Setting up libnghttp2-14:arm64 (1.64.0-1.1+deb13u2) ...
+#16 44.37 Setting up libcom-err2:arm64 (1.47.2-3+b12) ...
+#16 44.37 Setting up libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+#16 44.40 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg1-9) ...
+#16 44.45 Setting up libunistring5:arm64 (1.3-2) ...
+#16 44.47 Setting up libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+#16 44.49 Setting up libsasl2-2:arm64 (2.1.28+dfsg1-9) ...
+#16 44.62 Setting up libnghttp3-9:arm64 (1.8.0-1) ...
+#16 44.67 Setting up libffi8:arm64 (3.4.8-2) ...
+#16 44.73 Setting up libtasn1-6:arm64 (4.20.0-2+deb13u1) ...
+#16 44.78 Setting up libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+#16 44.83 Setting up libssh2-1t64:arm64 (1.11.1-1+deb13u2) ...
+#16 44.88 Setting up openssl (3.5.9-1~deb13u1) ...
+#16 44.91 Setting up libldap2:arm64 (2.6.10+dfsg-1) ...
+#16 44.92 Setting up libidn2-0:arm64 (2.3.8-2) ...
+#16 44.94 Setting up ca-certificates (20250419+deb13u1) ...
+#16 45.19 debconf: unable to initialize frontend: Dialog
+#16 45.19 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 45.19 debconf: falling back to frontend: Readline
+#16 45.19 debconf: unable to initialize frontend: Readline
+#16 45.19 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#16 45.19 debconf: falling back to frontend: Teletype
+#16 45.20 debconf: unable to initialize frontend: Teletype
+#16 45.20 debconf: (This frontend requires a controlling tty.)
+#16 45.20 debconf: falling back to frontend: Noninteractive
+#16 47.58 Updating certificates in /etc/ssl/certs...
+#16 49.92 148 added, 0 removed; done.
+#16 50.09 Setting up libp11-kit0:arm64 (0.25.5-3) ...
+#16 50.15 Setting up libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+#16 50.21 Setting up libgnutls30t64:arm64 (3.8.9-3+deb13u4) ...
+#16 50.27 Setting up libpsl5t64:arm64 (0.21.2-1.1+b1) ...
+#16 50.29 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#16 50.31 Setting up libcurl4t64:arm64 (8.14.1-2+deb13u7) ...
+#16 50.33 Setting up curl (8.14.1-2+deb13u7) ...
+#16 50.35 Processing triggers for libc-bin (2.41-12+deb13u3) ...
+#16 50.45 Processing triggers for ca-certificates (20250419+deb13u1) ...
+#16 50.47 Updating certificates in /etc/ssl/certs...
+#16 51.38 0 added, 0 removed; done.
+#16 51.38 Running hooks in /etc/ca-certificates/update.d...
+#16 51.39 done.
+#16 93.03 Reading package lists...
+#16 95.65 Building dependency tree...
+#16 96.18 Reading state information...
+#16 98.18 The following NEW packages will be installed:
+#16 98.18   oxen
+#16 98.32 0 upgraded, 1 newly installed, 0 to remove and 28 not upgraded.
+#16 98.32 Need to get 0 B/28.6 MB of archives.
+#16 98.32 After this operation, 72.7 MB of additional disk space will be used.
+#16 98.32 Get:1 /tmp/oxen.deb oxen all 0.50.4 [28.6 MB]
+#16 99.26 debconf: unable to initialize frontend: Dialog
+#16 99.26 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 99.26 debconf: falling back to frontend: Readline
+#16 99.26 debconf: unable to initialize frontend: Readline
+#16 99.26 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+#16 99.26 debconf: falling back to frontend: Teletype
+#16 99.27 debconf: unable to initialize frontend: Teletype
+#16 99.27 debconf: (This frontend requires a controlling tty.)
+#16 99.27 debconf: falling back to frontend: Noninteractive
+#16 103.1 Selecting previously unselected package oxen.
+#16 103.1 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5721 files and directories currently installed.)
+#16 103.1 Preparing to unpack /tmp/oxen.deb ...
+#16 103.2 Unpacking oxen (0.50.4) ...
+#16 107.8 Setting up oxen (0.50.4) ...
+#16 108.4 oxen 0.50.4
+#16 DONE 108.9s
+
+#17 [internal] load build context
+#17 transferring context: 20.37MB 2.0s done
+#17 DONE 2.3s
+
+#18 [substrate-builder  6/21] COPY Cargo.toml Cargo.lock ./
+#18 DONE 0.4s
+
+#19 [substrate-builder  7/21] COPY patches/ patches/
+#19 DONE 0.3s
+
+#20 [stage-2  4/13] COPY orchestration/deno.json orchestration/deno.lock ./
+#20 DONE 3.7s
+
+#21 [notebook-builder 2/9] WORKDIR /build
+#21 CACHED
+
+#22 [stage-2  5/14] COPY orchestration/src/ src/
+#22 DONE 0.4s
+
+#23 [notebook-builder 3/9] COPY clients/eigenius-ts/ clients/eigenius-ts/
+#23 CACHED
+
+#24 [substrate-builder  8/21] COPY kernel/ kernel/
+#24 DONE 0.8s
+
+#25 [notebook-builder 4/9] COPY notebooks/ notebooks/
+#25 DONE 0.7s
+
+#26 [substrate-builder  9/21] COPY crates/ crates/
+#26 DONE 0.8s
+
+#27 [notebook-builder 5/9] WORKDIR /build/clients/eigenius-ts
+#27 DONE 0.5s
+
+#28 [substrate-builder 10/21] COPY storage/ storage/
+#28 DONE 0.5s
+
+#29 [substrate-builder 11/21] COPY cli/ cli/
+#29 DONE 0.4s
+
+#30 [substrate-builder 12/21] COPY proto/ proto/
+#30 DONE 0.3s
+
+#31 [stage-2  6/14] RUN deno cache --frozen src/main.ts
+#31 2.655 [0m[32mDownload[0m https://registry.npmjs.org/@connectrpc%2fconnect
+#31 2.659 [0m[32mDownload[0m https://registry.npmjs.org/@connectrpc%2fconnect-node
+#31 2.660 [0m[32mDownload[0m https://registry.npmjs.org/@bufbuild%2fprotobuf
+#31 2.660 [0m[32mDownload[0m https://registry.npmjs.org/cbor-x
+#31 2.661 [0m[32mDownload[0m https://registry.npmjs.org/@modelcontextprotocol%2fsdk
+#31 2.664 [0m[32mDownload[0m https://registry.npmjs.org/zod
+#31 2.666 [0m[32mDownload[0m https://jsr.io/@std/media-types/meta.json
+#31 2.666 [0m[32mDownload[0m https://jsr.io/@std/path/meta.json
+#31 3.917 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0_meta.json
+#31 3.944 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4_meta.json
+#31 4.126 [0m[32mDownload[0m https://jsr.io/@std/internal/meta.json
+#31 4.682 [0m[32mDownload[0m https://jsr.io/@std/internal/1.0.12_meta.json
+#31 4.819 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/content_type.ts
+#31 4.819 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/mod.ts
+#31 4.819 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/parse_media_type.ts
+#31 4.820 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/get_charset.ts
+#31 4.820 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/format_media_type.ts
+#31 4.820 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/_db.ts
+#31 4.820 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/type_by_extension.ts
+#31 4.821 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/basename.ts
+#31 4.821 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/constants.ts
+#31 4.821 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/dirname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/extname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/format.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/from_file_url.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/is_absolute.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/join.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/normalize.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/parse.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/relative.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/resolve.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/to_file_url.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/to_namespaced_path.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/common.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/types.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/glob_to_regexp.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/is_glob.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/join_globs.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/normalize_glob.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/_util.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/media-types/1.1.0/vendor/db.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/basename.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/basename.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/dirname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/dirname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/extname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/extname.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/format.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/format.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/from_file_url.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/from_file_url.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/is_absolute.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/is_absolute.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/join.ts
+#31 4.825 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/join.ts
+#31 4.826 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/normalize.ts
+#31 4.826 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/normalize.ts
+#31 4.827 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/parse.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/parse.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/relative.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/relative.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/resolve.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/resolve.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/to_file_url.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/to_file_url.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/to_namespaced_path.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/to_namespaced_path.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/common.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/glob_to_reg_exp.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/glob_to_regexp.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/glob_to_regexp.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/join_globs.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/join_globs.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/normalize_glob.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/normalize_glob.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/basename.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/strip_trailing_separators.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/_util.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/constants.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/_util.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/dirname.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/assert_path.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/format.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/from_file_url.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/normalize.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/normalize_string.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/relative.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/_common/to_file_url.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/posix/constants.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/path/1.1.4/windows/constants.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/internal/1.0.12/os.ts
+#31 4.864 [0m[32mDownload[0m https://jsr.io/@std/internal/1.0.12/_os.ts
+#31 5.336 [0m[32mDownload[0m https://registry.npmjs.org/@bufbuild/protoc-gen-es/-/protoc-gen-es-2.11.0.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/@connectrpc/connect-node/-/connect-node-2.1.1.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.29.0.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/@connectrpc/connect/-/connect-2.1.1.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.11.0.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/zod/-/zod-3.25.76.tgz
+#31 5.339 [0m[32mDownload[0m https://registry.npmjs.org/@connectrpc/connect-web/-/connect-web-2.1.1.tgz
+#31 5.340 [0m[32mDownload[0m https://registry.npmjs.org/cbor-x/-/cbor-x-1.6.4.tgz
+#31 5.340 [0m[32mDownload[0m https://registry.npmjs.org/@bufbuild/protoplugin/-/protoplugin-2.11.0.tgz
+#31 5.341 [0m[32mDownload[0m https://registry.npmjs.org/cors/-/cors-2.8.6.tgz
+#31 5.341 [0m[32mDownload[0m https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz
+#31 5.341 [0m[32mDownload[0m https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz
+#31 5.343 [0m[32mDownload[0m https://registry.npmjs.org/eventsource/-/eventsource-3.0.7.tgz
+#31 5.343 [0m[32mDownload[0m https://registry.npmjs.org/express/-/express-5.2.1.tgz
+#31 5.343 [0m[32mDownload[0m https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.3.2.tgz
+#31 5.344 [0m[32mDownload[0m https://registry.npmjs.org/json-schema-typed/-/json-schema-typed-8.0.2.tgz
+#31 5.344 [0m[32mDownload[0m https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz
+#31 5.344 [0m[32mDownload[0m https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz
+#31 5.344 [0m[32mDownload[0m https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.0.6.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.13.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/ajv/-/ajv-8.18.0.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/hono/-/hono-4.12.12.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/raw-body/-/raw-body-3.0.2.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/jose/-/jose-6.2.2.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/cbor-extract/-/cbor-extract-2.2.2.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/typescript/-/typescript-5.4.5.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/@typescript/vfs/-/vfs-1.6.4.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/vary/-/vary-1.1.2.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/send/-/send-1.2.1.tgz
+#31 5.346 [0m[32mDownload[0m https://registry.npmjs.org/body-parser/-/body-parser-2.2.2.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/on-finished/-/on-finished-2.4.1.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/once/-/once-1.4.0.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/content-disposition/-/content-disposition-1.1.0.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz
+#31 5.347 [0m[32mDownload[0m https://registry.npmjs.org/parseurl/-/parseurl-1.3.3.tgz
+#31 5.348 [0m[32mDownload[0m https://registry.npmjs.org/depd/-/depd-2.0.0.tgz
+#31 5.348 [0m[32mDownload[0m https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz
+#31 5.348 [0m[32mDownload[0m https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz
+#31 5.348 [0m[32mDownload[0m https://registry.npmjs.org/qs/-/qs-6.15.1.tgz
+#31 5.348 [0m[32mDownload[0m https://registry.npmjs.org/type-is/-/type-is-2.0.1.tgz
+#31 5.349 [0m[32mDownload[0m https://registry.npmjs.org/router/-/router-2.2.0.tgz
+#31 5.349 [0m[32mDownload[0m https://registry.npmjs.org/fresh/-/fresh-2.0.0.tgz
+#31 5.349 [0m[32mDownload[0m https://registry.npmjs.org/debug/-/debug-4.4.3.tgz
+#31 5.349 [0m[32mDownload[0m https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz
+#31 5.349 [0m[32mDownload[0m https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/etag/-/etag-1.8.1.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.0.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/range-parser/-/range-parser-1.2.1.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.7.tgz
+#31 5.350 [0m[32mDownload[0m https://registry.npmjs.org/ip-address/-/ip-address-10.1.0.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/which/-/which-2.0.2.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz
+#31 5.351 [0m[32mDownload[0m https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.0.tgz
+#31 5.352 [0m[32mDownload[0m https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz
+#31 5.352 [0m[32mDownload[0m https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz
+#31 5.352 [0m[32mDownload[0m https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz
+#31 5.352 [0m[32mDownload[0m https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz
+#31 5.353 [0m[32mDownload[0m https://registry.npmjs.org/@cbor-extract/cbor-extract-linux-arm64/-/cbor-extract-linux-arm64-2.2.2.tgz
+#31 5.353 [0m[32mDownload[0m https://registry.npmjs.org/node-gyp-build-optional-packages/-/node-gyp-build-optional-packages-5.1.1.tgz
+#31 5.353 [0m[32mDownload[0m https://registry.npmjs.org/ms/-/ms-2.1.3.tgz
+#31 5.354 [0m[32mDownload[0m https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz
+#31 5.354 [0m[32mDownload[0m https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz
+#31 5.365 [0m[32mDownload[0m https://registry.npmjs.org/mime-db/-/mime-db-1.54.0.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/side-channel/-/side-channel-1.1.0.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/media-typer/-/media-typer-1.1.0.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz
+#31 5.366 [0m[32mDownload[0m https://registry.npmjs.org/negotiator/-/negotiator-1.0.0.tgz
+#31 5.367 [0m[32mDownload[0m https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz
+#31 5.367 [0m[32mDownload[0m https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz
+#31 5.367 [0m[32mDownload[0m https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz
+#31 5.367 [0m[32mDownload[0m https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz
+#31 5.367 [0m[32mDownload[0m https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz
+#31 5.369 [0m[32mDownload[0m https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz
+#31 5.369 [0m[32mDownload[0m https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz
+#31 5.369 [0m[32mDownload[0m https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz
+#31 5.369 [0m[32mDownload[0m https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz
+#31 5.370 [0m[32mDownload[0m https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz
+#31 5.371 [0m[32mDownload[0m https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz
+#31 5.373 [0m[32mDownload[0m https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz
+#31 5.373 [0m[32mDownload[0m https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz
+#31 7.993 [0m[38;5;245mInstalled[0m 3 [0m[38;5;245mpackages[0m [0m[38;5;245min[0m 5s
+#31 7.993 [0m[38;5;245mReused[0m 0 [0m[38;5;245mpackages from cache[0m
+#31 8.001 [0m[38;5;245mDownloaded[0m 3 [0m[38;5;245mpackages from JSR[0m
+#31 8.001 [0m[32m+++[0m
+#31 8.001 [0m[38;5;245mDownloaded[0m 104 [0m[38;5;245mpackages from npm[0m
+#31 8.001 [0m[32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[0m
+#31 8.029 
+#31 8.029 [0m[36mDependencies:[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mjsr:[0m@std/internal [0m[38;5;245m1.0.12[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mjsr:[0m@std/media-types [0m[38;5;245m1.1.0[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mjsr:[0m@std/path [0m[38;5;245m1.1.4[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@bufbuild/protobuf [0m[38;5;245m2.11.0[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@bufbuild/protoc-gen-es [0m[38;5;245m2.11.0[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@connectrpc/connect [0m[38;5;245m2.1.1[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@connectrpc/connect-node [0m[38;5;245m2.1.1[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@connectrpc/connect-web [0m[38;5;245m2.1.1[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0m@modelcontextprotocol/sdk [0m[38;5;245m1.29.0[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0mcbor-x [0m[38;5;245m1.6.4[0m
+#31 8.029 [0m[32m+[0m [0m[38;5;245mnpm:[0mzod [0m[38;5;245m3.25.76[0m
+#31 8.029 
+#31 8.030 [0m[33m╭[0m [0m[1m[33mWarning[0m
+#31 8.030 [0m[33m│[0m
+#31 8.030 [0m[33m│[0m  Ignored build scripts for packages:
+#31 8.030 [0m[33m│[0m  [0m[3mnpm:cbor-extract@2.2.2[0m
+#31 8.030 [0m[33m│[0m
+#31 8.030 [0m[33m│[0m  Lifecycle scripts are only supported when using a `node_modules` directory.
+#31 8.030 [0m[33m│[0m  Enable it in your deno config file:
+#31 8.030 [0m[33m│[0m  [0m[1m"nodeModulesDir": "auto"[0m
+#31 8.030 [0m[33m╰─[0m
+#31 DONE 8.7s
+
+#32 [notebook-builder 6/9] RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+#32 13.13 
+#32 13.13 added 3 packages in 10s
+#32 DONE 13.9s
+
+#33 [notebook-builder 7/9] WORKDIR /build/notebooks
+#33 DONE 0.5s
+
+#34 [notebook-builder 8/9] RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+#34 159.7 
+#34 159.7 added 370 packages in 3m
+#34 DONE 161.3s
+
+#35 [notebook-builder 9/9] RUN npm run build
+#35 13.49 
+#35 13.49 > @eigenius/notebooks@0.0.1 build
+#35 13.49 > tsc -b && vite build
+#35 13.49 
+#35 106.6 vite v5.4.21 building for production...
+#35 106.9 transforming...
+#35 244.8 ✓ 3315 modules transformed.
+#35 277.0 rendering chunks...
+#35 277.9 computing gzip size...
+#35 279.0 dist/index.html                                           0.42 kB │ gzip:   0.28 kB
+#35 279.0 dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff             4.42 kB
+#35 279.0 dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2            4.93 kB
+#35 279.0 dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2            5.21 kB
+#35 279.0 dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2            5.47 kB
+#35 279.0 dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff             5.98 kB
+#35 279.0 dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff             6.19 kB
+#35 279.0 dist/assets/KaTeX_Size1-Regular-C195tn64.woff             6.50 kB
+#35 279.0 dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2      6.91 kB
+#35 279.1 dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2         6.91 kB
+#35 279.1 dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf              7.59 kB
+#35 279.1 dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff       7.66 kB
+#35 279.1 dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff          7.72 kB
+#35 279.1 dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2           9.64 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2       10.34 kB
+#35 279.1 dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf             10.36 kB
+#35 279.1 dist/assets/KaTeX_Script-Regular-D5yQViql.woff           10.59 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2         11.32 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2            11.35 kB
+#35 279.1 dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf             11.51 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2        12.03 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2          12.22 kB
+#35 279.1 dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf             12.23 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff        12.32 kB
+#35 279.1 dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf       12.34 kB
+#35 279.1 dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf          12.37 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff          13.21 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff             13.30 kB
+#35 279.1 dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2      13.57 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff         14.11 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff           14.41 kB
+#35 279.1 dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff       16.03 kB
+#35 279.1 dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2         16.40 kB
+#35 279.1 dist/assets/KaTeX_Math-Italic-t53AETM-.woff2             16.44 kB
+#35 279.1 dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf            16.65 kB
+#35 279.1 dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2         16.78 kB
+#35 279.1 dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2             16.99 kB
+#35 279.1 dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff          18.67 kB
+#35 279.1 dist/assets/KaTeX_Math-Italic-DA0__PXp.woff              18.75 kB
+#35 279.1 dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff          19.41 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf         19.44 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf           19.57 kB
+#35 279.1 dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf              19.58 kB
+#35 279.1 dist/assets/KaTeX_Main-Italic-BMLOBm91.woff              19.68 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf          22.36 kB
+#35 279.1 dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf            24.50 kB
+#35 279.1 dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2               25.32 kB
+#35 279.1 dist/assets/KaTeX_Main-Regular-B22Nviop.woff2            26.27 kB
+#35 279.1 dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf        27.56 kB
+#35 279.1 dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2             28.08 kB
+#35 279.1 dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff                29.91 kB
+#35 279.1 dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff             30.77 kB
+#35 279.1 dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf           31.20 kB
+#35 279.1 dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf               31.31 kB
+#35 279.1 dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf           32.97 kB
+#35 279.1 dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff              33.52 kB
+#35 279.1 dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf               33.58 kB
+#35 279.1 dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf                 51.34 kB
+#35 279.1 dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf              53.58 kB
+#35 279.1 dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf               63.63 kB
+#35 279.1 dist/assets/index-B2X_b2Wa.css                           46.51 kB │ gzip:  11.04 kB
+#35 279.1 dist/assets/index-BgoOznHw.js                         2,784.78 kB │ gzip: 851.50 kB
+#35 279.1 
+#35 279.1 (!) Some chunks are larger than 500 kB after minification. Consider:
+#35 279.1 - Using dynamic import() to code-split the application
+#35 279.1 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#35 279.1 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#35 279.1 ✓ built in 2m 52s
+#35 289.2 npm notice
+#35 289.2 npm notice New major version of npm available! 10.9.8 -> 12.2.3
+#35 289.2 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#35 289.2 npm notice To update run: npm install -g npm@12.2.3
+#35 289.2 npm notice
+#35 DONE 290.2s
+
+#36 [stage-2  7/14] COPY --from=notebook-builder /build/notebooks/dist/ /app/notebooks/
+#36 DONE 1.3s
+
+#37 [substrate-builder  8/21] COPY kernel/ kernel/
+#37 CACHED
+
+#38 [substrate-builder 10/21] COPY storage/ storage/
+#38 CACHED
+
+#39 [substrate-builder 12/21] COPY proto/ proto/
+#39 CACHED
+
+#40 [substrate-builder  6/21] COPY Cargo.toml Cargo.lock ./
+#40 CACHED
+
+#41 [substrate-builder 11/21] COPY cli/ cli/
+#41 CACHED
+
+#42 [substrate-builder  7/21] COPY patches/ patches/
+#42 CACHED
+
+#43 [substrate-builder  9/21] COPY crates/ crates/
+#43 CACHED
+
+#44 [substrate-builder 13/21] COPY ontologies/ ontologies/
+#44 DONE 0.3s
+
+#45 [substrate-builder 14/21] COPY orchestration/runtime-substrate-native/ orchestration/runtime-substrate-native/
+#45 DONE 0.2s
+
+#46 [substrate-builder 15/21] COPY julia/ julia/
+#46 DONE 0.2s
+
+#47 [substrate-builder 16/21] WORKDIR /build/orchestration/runtime-substrate-native
+#47 DONE 0.2s
+
+#48 [substrate-builder 17/21] RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+#48 59.61 
+#48 59.61 added 70 packages in 57s
+#48 DONE 60.5s
+
+#49 [substrate-builder 18/21] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/build/orchestration/runtime-substrate-native/target     cargo tree --locked > /tmp/substrate-dependencies.txt && ./node_modules/.bin/napi build --platform --release     && cp *.node /tmp/     && cp index.js index.d.ts package.json /tmp/
+#49 16.28  WARNING  Skipping cross-process filesystem reconciliation lock for inode:2438982: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 16.29  WARNING  Skipping cross-process filesystem reconciliation lock for /build/orchestration/runtime-substrate-native/target/napi-rs/.artifact-locks/ba3913f68e44dd33: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 16.35  WARNING  Skipping cross-process filesystem reconciliation lock for /build/orchestration/runtime-substrate-native/target/napi-rs/eigenius-orchestrator-runtime-substrate-e500da0a185bf38a: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 16.39  WARNING  Skipping cross-process filesystem reconciliation lock for inode:2438980: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 17.44     Blocking waiting for file lock on build directory
+#49 230.9    Compiling eigenius-kernel v0.1.0 (/build/kernel)
+#49 230.9    Compiling eigenius-orchestrator-runtime-substrate v0.1.0 (/build/orchestration/runtime-substrate-native)
+#49 355.8    Compiling eigenius-runtime-substrate v0.1.0 (/build/crates/runtime-substrate)
+#49 364.7    Compiling eigenius-r v0.1.0 (/build/crates/eigenius-r)
+#49 364.7    Compiling eigenius-julia v0.1.0 (/build/crates/eigenius-julia)
+#49 364.7    Compiling eigenius-oci v0.1.0 (/build/crates/eigenius-oci)
+#49 584.9     Finished `release` profile [optimized] target(s) in 9m 28s
+#49 596.8  WARNING  Skipping cross-process filesystem reconciliation lock for inode:2346156: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 596.8  WARNING  Skipping cross-process filesystem reconciliation lock for /build/orchestration/runtime-substrate-native: the system did not provide a complete machine, boot-session, and process-namespace identity (missing: machine)
+#49 DONE 600.3s
+
+#50 [substrate-builder 19/21] WORKDIR /build
+#50 DONE 0.2s
+
+#51 [substrate-builder 20/21] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/build/target     cargo build -p eigenius-r-worker --release     && cp target/release/libeigenius_r_worker.so /tmp/
+#51 4.846    Compiling eigenius-kernel v0.1.0 (/build/kernel)
+#51 77.97    Compiling eigenius-runtime-substrate v0.1.0 (/build/crates/runtime-substrate)
+#51 152.4    Compiling eigenius-r-worker v0.1.0 (/build/crates/eigenius-r-worker)
+#51 156.4     Finished `release` profile [optimized] target(s) in 2m 34s
+#51 DONE 156.8s
+
+#52 [substrate-builder 21/21] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/build/target     cargo build -p eigenius-schemaorg-worker --release     && cp target/release/eigenius-schemaorg-worker /tmp/
+#52 0.925    Compiling utf8parse v0.2.2
+#52 0.926    Compiling anstyle-query v1.1.5
+#52 0.930    Compiling colorchoice v1.0.5
+#52 0.930    Compiling is_terminal_polyfill v1.70.2
+#52 0.933    Compiling anstyle v1.0.14
+#52 0.940    Compiling strsim v0.11.1
+#52 0.941    Compiling clap_lex v1.1.1
+#52 0.946    Compiling clap_derive v4.6.7
+#52 1.237    Compiling anstyle-parse v1.0.0
+#52 1.532    Compiling anstream v1.0.0
+#52 2.031    Compiling clap_builder v4.6.7
+#52 5.187    Compiling clap v4.6.7
+#52 5.347    Compiling eigenius-schemaorg v0.1.0 (/build/crates/eigenius-schemaorg)
+#52 6.387    Compiling eigenius-schemaorg-worker v0.1.0 (/build/crates/eigenius-schemaorg-worker)
+#52 ...
+
+#21 [notebook-builder 2/9] WORKDIR /build
+#21 CACHED
+
+#52 [substrate-builder 21/21] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/build/target     cargo build -p eigenius-schemaorg-worker --release     && cp target/release/eigenius-schemaorg-worker /tmp/
+#52 12.25     Finished `release` profile [optimized] target(s) in 11.88s
+#52 DONE 12.6s
+
+#53 [stage-2  6/14] RUN deno cache --frozen src/main.ts
+#53 CACHED
+
+#54 [notebook-builder 4/9] COPY notebooks/ notebooks/
+#54 CACHED
+
+#55 [stage-2  7/14] COPY --from=notebook-builder /build/notebooks/dist/ /app/notebooks/
+#55 CACHED
+
+#56 [notebook-builder 3/9] COPY clients/eigenius-ts/ clients/eigenius-ts/
+#56 CACHED
+
+#57 [notebook-builder 6/9] RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+#57 CACHED
+
+#58 [notebook-builder 8/9] RUN --mount=type=cache,target=/root/.npm npm install --no-audit --no-fund
+#58 CACHED
+
+#59 [stage-2  5/14] COPY orchestration/src/ src/
+#59 CACHED
+
+#60 [notebook-builder 5/9] WORKDIR /build/clients/eigenius-ts
+#60 CACHED
+
+#61 [stage-2  4/14] COPY orchestration/deno.json orchestration/deno.lock ./
+#61 CACHED
+
+#62 [notebook-builder 7/9] WORKDIR /build/notebooks
+#62 CACHED
+
+#63 [notebook-builder 9/9] RUN npm run build
+#63 CACHED
+
+#64 [stage-2  8/14] COPY --from=substrate-builder /tmp/index.js                               /tmp/index.d.ts                               /tmp/package.json                               /app/runtime-substrate-native/
+#64 DONE 0.2s
+
+#65 [stage-2  9/14] COPY --from=substrate-builder /tmp/substrate-dependencies.txt /opt/substrate-dependencies.txt
+#65 DONE 0.2s
+
+#66 [stage-2 10/14] COPY --from=substrate-builder /tmp/*.node /app/runtime-substrate-native/
+#66 DONE 0.2s
+
+#67 [stage-2 11/14] COPY julia/runtime-worker/ /opt/eigenius/julia-runtime-worker/
+#67 DONE 0.1s
+
+#68 [stage-2 12/14] COPY crates/eigenius-r-worker/r/EigeniusRWorker.R /opt/eigenius/r-runtime-worker/EigeniusRWorker.R
+#68 DONE 0.1s
+
+#69 [stage-2 13/14] COPY --from=substrate-builder /tmp/libeigenius_r_worker.so /opt/eigenius/r-runtime-worker/libeigenius_r_worker.so
+#69 DONE 0.1s
+
+#70 [stage-2 14/14] COPY --from=substrate-builder /tmp/eigenius-schemaorg-worker /opt/eigenius/oci-runtime-worker/eigenius-schemaorg-worker
+#70 DONE 0.1s
+
+#71 exporting to image
+#71 exporting layers
+#71 exporting layers 11.9s done
+#71 exporting manifest sha256:932e8d56a3f84b73b31376944a4e9e049ddc7d1f65835c3d0d69dad1516a5356 0.0s done
+#71 exporting config sha256:023855958c1ec9ccb10b6298cbba552de04a6f1ecaa6d3670297c201612ab628 0.0s done
+#71 exporting attestation manifest sha256:db3900aae2377bd68815f3fc72046827fb2f686add5a10be9604f6dd64917805
+#71 exporting attestation manifest sha256:db3900aae2377bd68815f3fc72046827fb2f686add5a10be9604f6dd64917805 0.0s done
+#71 exporting manifest list sha256:c31326ed47b84ea96294a4da7d787bc7511a7a507eaa23a2e457ed2989a6ec54 0.0s done
+#71 naming to docker.io/library/discovery-orchestrator:verified-build 0.0s done
+#71 unpacking to docker.io/library/discovery-orchestrator:verified-build
+#71 unpacking to docker.io/library/discovery-orchestrator:verified-build 9.6s done
+#71 DONE 22.3s

@@ -1,0 +1,7 @@
+{
+  "valid": true,
+  "programType": "Pi(Var(\"input\"), Record([(Iri(\"urn:research:v02:payload\"), Var(\"G#0\"), EigonPrimitive(String)), (Iri(\"urn:research:v02:sha256\"), Var(\"G#1\"), EigonPrimitive(String)), (Iri(\"urn:research:v02:stage\"), Var(\"G#2\"), EigonPrimitive(String))]), Record([(Iri(\"urn:research:v02:payload\"), Var(\"G#0\"), EigonPrimitive(String)), (Iri(\"urn:research:v02:sha256\"), Var(\"G#1\"), EigonPrimitive(String)), (Iri(\"urn:research:v02:stage\"), Var(\"G#2\"), EigonPrimitive(String))]))",
+  "checksPerformed": [
+    "parse"
+  ]
+}

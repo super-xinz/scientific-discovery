@@ -19,3 +19,9 @@ bash scripts/restore.sh
 ```
 
 复查命令将发行快照恢复至新的 Docker 卷，按历史图层读取目标与证据并重新提交证明。可用 `COMPOSE_PROJECT_NAME` 指定未使用的项目名。
+
+## 独立复现和本轮结果
+
+`bash scripts/reproduce.sh` 每次创建独立的 Compose 项目、数据卷和本地端口，完成求解、证明检查及 Notebook 发布。命令会打印服务地址和报告路径。已有发行镜像可直接使用，完全重编译可先执行 `bash scripts/build.sh --no-cache`。
+
+[科研报告](examples/ni-al-1200k/report.md) · [原生 Notebook](examples/ni-al-1200k/notebook.json) · [逐项验收与命令](acceptance/README.md) · [证明能力迁移对照](docs/proof-migration.md)

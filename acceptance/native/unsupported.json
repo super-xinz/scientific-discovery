@@ -1,0 +1,54 @@
+{
+  "status": "unsupported_proposition",
+  "kernel": {
+    "errors": [
+      {
+        "resourceIri": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof",
+        "rule": "InstitutionValidation",
+        "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` returned Fails (Verdict `urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof:verdict`)",
+        "severity": "error"
+      }
+    ],
+    "resourceCount": 1,
+    "branch": "main",
+    "merge": {},
+    "totalViolations": 1,
+    "committedLayers": [
+      {
+        "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+        "name": "verdict_provenance",
+        "layerId": "741a0109768869e866549eddd900ccd6fd115629927ec4baad1069f7b4da55df",
+        "branchAdvanced": true,
+        "merge": {
+          "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+        }
+      }
+    ]
+  },
+  "verdict": {
+    "found": true,
+    "iri": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof:verdict",
+    "resource": {
+      "@id": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof:verdict",
+      "urn:eigenius:core:ctor_name": "Fails",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:institution:Verdict"
+      ],
+      "urn:eigenius:institution:diagnostic": "{\"status\":\"unsupported_proposition\"}",
+      "urn:eigenius:institution:verdict_query_class": "urn:eigenius:prolog:qc_proof_check",
+      "urn:eigenius:institution:verdict_subject": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof"
+    }
+  },
+  "trace_lookup": {
+    "found": false,
+    "iri": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof:verification"
+  },
+  "request": {
+    "@id": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:proof",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:prolog:ProofTerm"
+    ],
+    "urn:eigenius:prolog:claim_iri": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:claim",
+    "urn:eigenius:prolog:proof_payload": "urn:research:proof:ec857499cd134f3993a8e55d80749ee4:data"
+  }
+}

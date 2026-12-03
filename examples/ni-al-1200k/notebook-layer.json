@@ -1,0 +1,24 @@
+{
+  "notebookIri": "urn:eigenius:notebook:c886870223aaa50120299b8e48f16ac237e9a13690ad1b5b75b328409ab39d0f",
+  "receipt": {
+    "success": true,
+    "layerId": "64101570eb603f905254c7565c586c159d3a7fd54340c33948d716c00a1c695d",
+    "resourceCount": 9,
+    "branch": "main",
+    "branchAdvanced": true,
+    "merge": {
+      "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+    },
+    "committedLayers": [
+      {
+        "role": "LAYER_ROLE_USER",
+        "name": "loaded",
+        "layerId": "64101570eb603f905254c7565c586c159d3a7fd54340c33948d716c00a1c695d",
+        "branchAdvanced": true,
+        "merge": {
+          "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+        }
+      }
+    ]
+  }
+}

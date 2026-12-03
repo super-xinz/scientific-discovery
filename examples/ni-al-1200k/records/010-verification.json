@@ -1,0 +1,11 @@
+{
+  "stage": "verification",
+  "depends_on": [
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:009-result",
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:001-question"
+  ],
+  "content": {
+    "errors": [],
+    "accepted": true
+  }
+}

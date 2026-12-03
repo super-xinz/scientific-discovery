@@ -1,0 +1,168 @@
+[
+  {
+    "target_layer": "895852ddca99d1d64e73f4941224e9029a1691b25a74e427ae1f0ed827308bcd",
+    "load": {
+      "success": true,
+      "layerId": "9e1fffa63aa4fff8e8b88f7d7965938b8af75005f2f65eb20ee25fd33893ff54",
+      "resourceCount": 1,
+      "branch": "main",
+      "branchAdvanced": true,
+      "merge": {
+        "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+      },
+      "committedLayers": [
+        {
+          "role": "LAYER_ROLE_USER",
+          "name": "loaded",
+          "layerId": "9e1fffa63aa4fff8e8b88f7d7965938b8af75005f2f65eb20ee25fd33893ff54",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        },
+        {
+          "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+          "name": "verdict_provenance",
+          "layerId": "e3b577ac3e9e214379574a16bb2b7109aebe170dc6dc355f5e3dbf5bc018da23",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        }
+      ]
+    },
+    "trace_layer": "e3b577ac3e9e214379574a16bb2b7109aebe170dc6dc355f5e3dbf5bc018da23",
+    "trace_iri": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:proof:verification",
+    "trace": {
+      "@id": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:proof:verification",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:prov:VerificationTrace"
+      ],
+      "urn:eigenius:institution:from_subject": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:proof",
+      "urn:eigenius:prov:checked_declaration": "goal",
+      "urn:eigenius:prov:checker_identity": "\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\"; payload=563ad7114f47a8eeb28a9eb21123ff149aca0eebe41d02917980fd5925199c20; layer=LayerId(9e1fffa63aa4fff8e8b88f7d7965938b8af75005f2f65eb20ee25fd33893ff54)",
+      "urn:eigenius:prov:checker_identity_kind": "source_pin",
+      "urn:eigenius:prov:judgement": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Judgement-holds"
+        ],
+        "urn:eigenius:eigentt:Judgement-holds-logic": "urn:eigenius:eigentt:logic_prolog",
+        "urn:eigenius:eigentt:Judgement-holds-term": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-Checked"
+          ],
+          "urn:eigenius:eigentt:Term-Checked-payload_iri": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:data"
+        },
+        "urn:eigenius:eigentt:Judgement-holds-type": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-App"
+          ],
+          "urn:eigenius:eigentt:Term-App-arg": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-LitString"
+            ],
+            "urn:eigenius:eigentt:Term-LitString-value": "[[\"a\",\"x\",\"b\"],[[\"lt\",[\"rat\",0,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"lt\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"rat\",1,1]],[\"eq\",[\"var\",\"x\"],[\"add\",[\"mul\",[\"sub\",[\"rat\",1,1],[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]]],[\"var\",\"a\"]],[\"mul\",[\"div\",[\"sub\",[\"var\",\"x\"],[\"var\",\"a\"]],[\"sub\",[\"var\",\"b\"],[\"var\",\"a\"]]],[\"var\",\"b\"]]]]]]"
+          },
+          "urn:eigenius:eigentt:Term-App-head": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-ConstRef"
+            ],
+            "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:prolog:ordered_rational_statement",
+            "urn:eigenius:eigentt:Term-ConstRef-levels": []
+          }
+        }
+      },
+      "urn:eigenius:prov:permitted_axioms": [],
+      "urn:eigenius:prov:proof_system": "iso-prolog",
+      "urn:eigenius:prov:proof_term": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:data",
+      "urn:eigenius:prov:resource": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:claim",
+      "urn:eigenius:prov:timestamp": "2026-12-02T18:04:31.319Z",
+      "urn:eigenius:prov:was_generated_by": "urn:eigenius:activity:807c56c0-2b51-4824-9696-36e64f0b9be5"
+    },
+    "claim_iri": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:claim",
+    "payload_iri": "urn:research:proof:8667d26fefbf4596b3599df86e1c068f:data"
+  },
+  {
+    "target_layer": "c754a73fe43093358aa8701dfa6579e9bd492da4047b3f2f829cb97d31937b0b",
+    "load": {
+      "success": true,
+      "layerId": "8e8669acb3d017c6442cc4e5f1f25e04611a44a821c51c7cfc0fd687fd5ae064",
+      "resourceCount": 1,
+      "branch": "main",
+      "branchAdvanced": true,
+      "merge": {
+        "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+      },
+      "committedLayers": [
+        {
+          "role": "LAYER_ROLE_USER",
+          "name": "loaded",
+          "layerId": "8e8669acb3d017c6442cc4e5f1f25e04611a44a821c51c7cfc0fd687fd5ae064",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        },
+        {
+          "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+          "name": "verdict_provenance",
+          "layerId": "d0dfce05bb943bf7c3c28d11e2873761cf6302f11e5f6fca37e2a2a4d22cdffa",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        }
+      ]
+    },
+    "trace_layer": "d0dfce05bb943bf7c3c28d11e2873761cf6302f11e5f6fca37e2a2a4d22cdffa",
+    "trace_iri": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:proof:verification",
+    "trace": {
+      "@id": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:proof:verification",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:prov:VerificationTrace"
+      ],
+      "urn:eigenius:institution:from_subject": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:proof",
+      "urn:eigenius:prov:checked_declaration": "goal",
+      "urn:eigenius:prov:checker_identity": "\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\"; payload=a7bd96788572ae06ecedcb275606c546caa6e443a295a1ee100b01492d35058a; layer=LayerId(8e8669acb3d017c6442cc4e5f1f25e04611a44a821c51c7cfc0fd687fd5ae064)",
+      "urn:eigenius:prov:checker_identity_kind": "source_pin",
+      "urn:eigenius:prov:judgement": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Judgement-holds"
+        ],
+        "urn:eigenius:eigentt:Judgement-holds-logic": "urn:eigenius:eigentt:logic_prolog",
+        "urn:eigenius:eigentt:Judgement-holds-term": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-Checked"
+          ],
+          "urn:eigenius:eigentt:Term-Checked-payload_iri": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:data"
+        },
+        "urn:eigenius:eigentt:Judgement-holds-type": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-App"
+          ],
+          "urn:eigenius:eigentt:Term-App-arg": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-LitString"
+            ],
+            "urn:eigenius:eigentt:Term-LitString-value": "[[],[[\"lt\",[\"rat\",14701711371184137,100000000000000000],[\"rat\",18858354347338407,100000000000000000]],[\"lt\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",11507497805534969,50000000000000000]],[\"le\",[\"rat\",2,5],[\"rat\",5000001029931543,10000000000000000]],[\"le\",[\"rat\",5000001029931543,10000000000000000],[\"rat\",3,5]],[\"le\",[\"rat\",-1,10000000],[\"sub\",[\"div\",[\"sub\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",14701711371184137,100000000000000000]],[\"sub\",[\"rat\",11507497805534969,50000000000000000],[\"rat\",14701711371184137,100000000000000000]]],[\"rat\",5000001029931543,10000000000000000]]],[\"le\",[\"sub\",[\"div\",[\"sub\",[\"rat\",18858354347338407,100000000000000000],[\"rat\",14701711371184137,100000000000000000]],[\"sub\",[\"rat\",11507497805534969,50000000000000000],[\"rat\",14701711371184137,100000000000000000]]],[\"rat\",5000001029931543,10000000000000000]],[\"rat\",1,10000000]]]]"
+          },
+          "urn:eigenius:eigentt:Term-App-head": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-ConstRef"
+            ],
+            "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:prolog:ordered_rational_statement",
+            "urn:eigenius:eigentt:Term-ConstRef-levels": []
+          }
+        }
+      },
+      "urn:eigenius:prov:permitted_axioms": [],
+      "urn:eigenius:prov:proof_system": "iso-prolog",
+      "urn:eigenius:prov:proof_term": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:data",
+      "urn:eigenius:prov:resource": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:claim",
+      "urn:eigenius:prov:timestamp": "2026-12-02T18:04:31.956Z",
+      "urn:eigenius:prov:was_generated_by": "urn:eigenius:activity:314b135c-c22e-464d-8ef5-eeba0f4a9398"
+    },
+    "claim_iri": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:claim",
+    "payload_iri": "urn:research:proof:05e0c16505454eeba671ccba4bf58f80:data"
+  }
+]

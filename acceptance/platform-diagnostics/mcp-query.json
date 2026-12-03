@@ -1,0 +1,86 @@
+{
+  "rows": [
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:native_example"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:001-question"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:002-knowledge"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:003-prior_experiment"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:004-error"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:005-revision"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:006-hypothesis"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:007-reasoning"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:008-experiment"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:009-result"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:010-verification"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:011-proof"
+    },
+    {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:query:gen:e33a171e9d6458df:row_class"
+      ],
+      "urn:eigenius:query:gen:e33a171e9d6458df:row:record": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:012-conclusion"
+    }
+  ],
+  "rowCount": 13,
+  "outputResourceIris": [],
+  "branchAdvanced": false,
+  "merge": null
+}

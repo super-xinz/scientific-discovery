@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "layerId": "ea7b630902b9c9646ddc6026b5897a8735ee4c4be4d707fcab92334c6c0cb2e6",
+  "resourceCount": 28,
+  "branch": "main",
+  "branchAdvanced": true,
+  "merge": {
+    "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+  },
+  "committedLayers": [
+    {
+      "role": "LAYER_ROLE_USER",
+      "name": "loaded",
+      "layerId": "ea7b630902b9c9646ddc6026b5897a8735ee4c4be4d707fcab92334c6c0cb2e6",
+      "branchAdvanced": true,
+      "merge": {
+        "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "claim": {
+    "x_al": 0.18858354347338407,
+    "gamma_prime_fraction": 0.5000001029931543,
+    "phases": [
+      "gamma",
+      "gamma_prime"
+    ],
+    "proof": {
+      "source_sha256": "19f3cf9934e2a65a0bb858d03339cfc27216b84f66463a4d7eb77b2b6552ddc3",
+      "log_sha256": "0248e56569cb0edbba2a286b2360984117fa0322bfbc4031653789b006e2b206"
+    },
+    "result_sha256": "a46c12ce81f12ba98d6b781a53b82b64367d4a3cc3abb7bb766772883ec7bdd4",
+    "policy_sha256": "125c624eda0b3f36b968017645b9b016d954e959905e36a74f39b5b09b8f5dee"
+  },
+  "iri": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:012-conclusion",
+  "trial": "trial-01"
+}

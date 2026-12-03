@@ -1,0 +1,111 @@
+{
+  "goal": {
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:eigentt:Term-App"
+    ],
+    "urn:eigenius:eigentt:Term-App-arg": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-ConstRef"
+      ],
+      "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:patient_1",
+      "urn:eigenius:eigentt:Term-ConstRef-levels": []
+    },
+    "urn:eigenius:eigentt:Term-App-head": {
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:eigentt:Term-ConstRef"
+      ],
+      "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Healthy",
+      "urn:eigenius:eigentt:Term-ConstRef-levels": []
+    }
+  },
+  "proof": {
+    "goal_sha256": "c72f26fd81b90451ca6d6a69aae072a613855cddba30492c33f954f7103a9c7f",
+    "steps": [
+      "ordered_field"
+    ]
+  },
+  "receipt": {
+    "target_layer": "681d70446d1f97df7c92e524b0fb907d4bd794d7db7257f58c2141ec3547e048",
+    "load": {
+      "success": true,
+      "layerId": "dc2b2ae415072a0e17e44f14bef82cbed148a52a770f05d12ae71dd1a2ede07f",
+      "resourceCount": 1,
+      "branch": "main",
+      "branchAdvanced": true,
+      "merge": {
+        "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+      },
+      "committedLayers": [
+        {
+          "role": "LAYER_ROLE_USER",
+          "name": "loaded",
+          "layerId": "dc2b2ae415072a0e17e44f14bef82cbed148a52a770f05d12ae71dd1a2ede07f",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        },
+        {
+          "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+          "name": "verdict_provenance",
+          "layerId": "8ad70b7690cc66fb39b640610fae1f62883d8d6217d32b7b26f632dd698b2f24",
+          "branchAdvanced": true,
+          "merge": {
+            "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+          }
+        }
+      ]
+    },
+    "trace_layer": "8ad70b7690cc66fb39b640610fae1f62883d8d6217d32b7b26f632dd698b2f24",
+    "trace_iri": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:proof:verification",
+    "trace": {
+      "@id": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:proof:verification",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:prov:VerificationTrace"
+      ],
+      "urn:eigenius:institution:from_subject": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:proof",
+      "urn:eigenius:prov:checked_declaration": "goal",
+      "urn:eigenius:prov:checker_identity": "\"SWI-Prolog version 9.0.4 for aarch64-linux sha256:f3a6c5846e9eed509489e19a66b800048d521d7984e626a6c833ed5408479ffd\"; payload=81eef358f124680fa56a1f73a56c590d869a4ba9d347e3ecfae48acbfb94d664; layer=LayerId(dc2b2ae415072a0e17e44f14bef82cbed148a52a770f05d12ae71dd1a2ede07f)",
+      "urn:eigenius:prov:checker_identity_kind": "source_pin",
+      "urn:eigenius:prov:judgement": {
+        "urn:eigenius:core:is_a": [
+          "urn:eigenius:eigentt:Judgement-holds"
+        ],
+        "urn:eigenius:eigentt:Judgement-holds-logic": "urn:eigenius:eigentt:logic_prolog",
+        "urn:eigenius:eigentt:Judgement-holds-term": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-Checked"
+          ],
+          "urn:eigenius:eigentt:Term-Checked-payload_iri": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:data"
+        },
+        "urn:eigenius:eigentt:Judgement-holds-type": {
+          "urn:eigenius:core:is_a": [
+            "urn:eigenius:eigentt:Term-App"
+          ],
+          "urn:eigenius:eigentt:Term-App-arg": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-ConstRef"
+            ],
+            "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:patient_1",
+            "urn:eigenius:eigentt:Term-ConstRef-levels": []
+          },
+          "urn:eigenius:eigentt:Term-App-head": {
+            "urn:eigenius:core:is_a": [
+              "urn:eigenius:eigentt:Term-ConstRef"
+            ],
+            "urn:eigenius:eigentt:Term-ConstRef-iri": "urn:eigenius:demo:prolog:Healthy",
+            "urn:eigenius:eigentt:Term-ConstRef-levels": []
+          }
+        }
+      },
+      "urn:eigenius:prov:permitted_axioms": [],
+      "urn:eigenius:prov:proof_system": "iso-prolog",
+      "urn:eigenius:prov:proof_term": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:data",
+      "urn:eigenius:prov:resource": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:claim",
+      "urn:eigenius:prov:timestamp": "2026-12-02T18:03:26.433Z",
+      "urn:eigenius:prov:was_generated_by": "urn:eigenius:activity:4a1f83b9-5348-44cc-b6c6-1281fade1b33"
+    },
+    "claim_iri": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:claim",
+    "payload_iri": "urn:research:proof:694e7c62a19043c7aa9d09a0745ac958:data"
+  }
+}

@@ -1,0 +1,21 @@
+<repo>/.runtime/prolog-v1/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb
+Docker Compose project scientific-discovery-d8cf469fe25e4d7a · Notebook http://127.0.0.1:51007/notebooks/
+<repo>/.runtime/prolog-v1/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb
+ Network scientific-discovery-d8cf469fe25e4d7a_default Creating 
+ Network scientific-discovery-d8cf469fe25e4d7a_default Created 
+ Volume scientific-discovery-d8cf469fe25e4d7a_research_db Creating 
+ Volume scientific-discovery-d8cf469fe25e4d7a_research_db Created 
+ Container scientific-discovery-d8cf469fe25e4d7a-orchestrator-1 Creating 
+ Container scientific-discovery-d8cf469fe25e4d7a-kernel-1 Creating 
+ Container scientific-discovery-d8cf469fe25e4d7a-kernel-1 Created 
+ Container scientific-discovery-d8cf469fe25e4d7a-orchestrator-1 Created 
+ Container scientific-discovery-d8cf469fe25e4d7a-orchestrator-1 Starting 
+ Container scientific-discovery-d8cf469fe25e4d7a-kernel-1 Starting 
+ Container scientific-discovery-d8cf469fe25e4d7a-orchestrator-1 Started 
+ Container scientific-discovery-d8cf469fe25e4d7a-kernel-1 Started 
+ scientific-discovery-d8cf469fe25e4d7a-kernel-1 Copying domains/alloy/alloy.esl to scientific-discovery-d8cf469fe25e4d7a-kernel-1:/tmp/discovery-alloy.esl
+ scientific-discovery-d8cf469fe25e4d7a-kernel-1 Copied domains/alloy/alloy.esl to scientific-discovery-d8cf469fe25e4d7a-kernel-1:/tmp/discovery-alloy.esl
+Loaded 5 resource(s) into branch main. Layer: 7f60700c03504b82af56738794042096dd3ccf50d9e63d56ddea881be4243cc8
+runs/r751b7ebdbb5148f2ac4a31e9e764946e
+{"accepted": true, "errors": []}
+<repo>/runs/r751b7ebdbb5148f2ac4a31e9e764946e/report.md

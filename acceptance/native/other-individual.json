@@ -1,0 +1,54 @@
+{
+  "status": "invalid_proof",
+  "kernel": {
+    "errors": [
+      {
+        "resourceIri": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof",
+        "rule": "InstitutionValidation",
+        "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` returned Fails (Verdict `urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof:verdict`)",
+        "severity": "error"
+      }
+    ],
+    "resourceCount": 1,
+    "branch": "main",
+    "merge": {},
+    "totalViolations": 1,
+    "committedLayers": [
+      {
+        "role": "LAYER_ROLE_AUDIT_PROVENANCE",
+        "name": "verdict_provenance",
+        "layerId": "400ff482070160c41187c07f599068e12e71d6d75070c053e3f3d6a16894cbff",
+        "branchAdvanced": true,
+        "merge": {
+          "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+        }
+      }
+    ]
+  },
+  "verdict": {
+    "found": true,
+    "iri": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof:verdict",
+    "resource": {
+      "@id": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof:verdict",
+      "urn:eigenius:core:ctor_name": "Fails",
+      "urn:eigenius:core:is_a": [
+        "urn:eigenius:institution:Verdict"
+      ],
+      "urn:eigenius:institution:diagnostic": "{\"detail\":\"goal mismatch\",\"status\":\"invalid_proof\"}",
+      "urn:eigenius:institution:verdict_query_class": "urn:eigenius:prolog:qc_proof_check",
+      "urn:eigenius:institution:verdict_subject": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof"
+    }
+  },
+  "trace_lookup": {
+    "found": false,
+    "iri": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof:verification"
+  },
+  "request": {
+    "@id": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:proof",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:prolog:ProofTerm"
+    ],
+    "urn:eigenius:prolog:claim_iri": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:claim",
+    "urn:eigenius:prolog:proof_payload": "urn:research:proof:bd5d492c985242b783a10ce5a8abbba7:data"
+  }
+}

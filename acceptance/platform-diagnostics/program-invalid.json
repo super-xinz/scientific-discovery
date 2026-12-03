@@ -1,0 +1,12 @@
+{
+  "errors": [
+    {
+      "rule": "parse",
+      "message": "class 'urn:research:v02:MissingType' not found in layer chain",
+      "severity": "error"
+    }
+  ],
+  "checksPerformed": [
+    "parse"
+  ]
+}

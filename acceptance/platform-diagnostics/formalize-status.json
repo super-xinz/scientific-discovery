@@ -1,0 +1,14 @@
+{
+  "found": true,
+  "task": {
+    "taskId": "1441f284-2ed2-4619-99e4-c24231372a78",
+    "sessionId": "00000000-0000-0000-0000-000000000000",
+    "status": "Failed",
+    "layerHead": "a05addaa9b27d42829370fa0ecef070b87e505f10a8abe344ddc7f2108f2c5ea",
+    "createdAtMs": "1796234799036",
+    "updatedAtMs": "1796234799049",
+    "kind": "Formalize",
+    "docId": "native_science_demo",
+    "sourceSha256": "8095818f32bc31a19ecae7daae795ea20610adc10e66f4717f2e149edd1200cd"
+  }
+}

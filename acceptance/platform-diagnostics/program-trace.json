@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "output": {
+    "@id": "urn:research:v02:native_example",
+    "urn:eigenius:core:is_a": [
+      "urn:research:v02:Record"
+    ],
+    "urn:eigenius:prov:derivation": "urn:eigenius:trace:exec-d8664175-8181-4e8d-bd75-66c4abc7b81c",
+    "urn:research:v02:payload": "demo record",
+    "urn:research:v02:sha256": "native_example",
+    "urn:research:v02:stage": "native_test"
+  },
+  "traceIri": "urn:eigenius:trace:exec-d8664175-8181-4e8d-bd75-66c4abc7b81c",
+  "taskId": "a9f48119-7cca-4c04-a545-ed7c01fad1a3",
+  "branchAdvanced": true,
+  "merge": {
+    "outcome": "MERGE_OUTCOME_FAST_FORWARD"
+  }
+}

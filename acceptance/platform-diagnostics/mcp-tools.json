@@ -1,0 +1,430 @@
+{
+  "tools": [
+    {
+      "name": "eigenius_query",
+      "description": "Execute an EigenQL query against the Eigenius knowledge graph. Returns the rows as decoded JS objects (Eigon-CBOR → JSON), plus any FIBER ... INTO output IRIs and the branch-CAS outcome. Optionally pin reads to a specific branch or layer for time-travel queries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eigenql": {
+            "type": "string",
+            "description": "EigenQL program string. See docs/guides/eigenql/ for the language reference."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to pin reads to (defaults to 'main')."
+          },
+          "atLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to pin reads to. Mutually exclusive with `branch`."
+          }
+        },
+        "required": [
+          "eigenql"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_inspect",
+      "description": "Resolve a single resource by its IRI. Returns the resource decoded from Eigon-CBOR to a JSON object (property keys are full IRIs).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "iri": {
+            "type": "string",
+            "description": "IRI of the resource to inspect."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to read from (defaults to 'main')."
+          },
+          "atLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to pin the read to. Mutually exclusive with `branch`."
+          }
+        },
+        "required": [
+          "iri"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_list_branches",
+      "description": "List every branch ref with its head LayerId and head commit time.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_list_tags",
+      "description": "List every immutable tag ref with its target LayerId.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_list_institutions",
+      "description": "List indexed D14 institutions with their QueryClasses, comorphisms, runtime kind, and required RuntimeEnvironment (if external). Use this to discover what FIBER queries and AutoOnLoad gates are available on the chain.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "atLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to read against (defaults to the active top)."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_get_schema",
+      "description": "Generate a JSON Schema for an ontology class, derived from the class's required / recommended properties walked through the layer chain. Useful for grounding LLM JSON generation in the typed shape.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "classIri": {
+            "type": "string",
+            "description": "IRI of the class to generate a schema for."
+          },
+          "atLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to read against (defaults to the active top)."
+          }
+        },
+        "required": [
+          "classIri"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_layer_topology",
+      "description": "Walk the layer chain and return a graph (nodes + edges) summarising what each layer contributed. Use this to orient before deeper queries — see which classes / properties / institutions live where.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rootLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to root the walk at (defaults to the active top)."
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Maximum parent-pointer hops from `rootLayer`. 0 = unlimited."
+          },
+          "includeResources": {
+            "type": "boolean",
+            "description": "When true, emit a node per resource. When false (default), only Class / Property / Institution become nodes."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_load",
+      "description": "Load Eigon-JSON resources into the kernel as a new chain layer. The D41 commit pipeline runs structural validation, then either rejects on retroactive violations (`policy: 'reject'`, default) or iteratively tombstones violating lower-layer IRIs (`policy: 'cascadeTombstone'`). The response surfaces per-layer outcomes — the user layer, optional audit-provenance sibling, and optional institution-classes child — each with its own branch-CAS outcome.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "string",
+            "description": "Eigon-JSON: a single resource (object) or a document (array of resources)."
+          },
+          "autoCommit": {
+            "type": "boolean",
+            "description": "Commit after successful validation (default: true)."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to commit into (defaults to 'main'). Must already exist."
+          },
+          "policy": {
+            "type": "string",
+            "enum": [
+              "reject",
+              "cascadeTombstone"
+            ],
+            "description": "Commit policy for retroactive validation (D41 §3.3). 'reject' (default) fails the commit on any violation; 'cascadeTombstone' iteratively tombstones violating lower-layer IRIs."
+          },
+          "maxViolations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "When policy='reject', cap on the number of ValidationError entries returned. 0 = kernel default (currently 100). The true count is always reported via `totalViolations`."
+          },
+          "explicitTombstones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "IRIs the caller wants tombstoned as part of this commit (D41 §10.1)."
+          }
+        },
+        "required": [
+          "json"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_validate_program",
+      "description": "Run a program's static checks (Eigon-JSON) against the active layer chain without executing it: body decodes to a EigenTT term, referenced classes resolve, component templates match the input type, output schemas are bijective. Returns which checks ran (checksPerformed), the program's DECLARED type, and any validation errors. This is not a type-check — the kernel runs no EigenTT check on a program, so `valid` does not mean well-typed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "string",
+            "description": "Program resource as Eigon-JSON (single object or document)."
+          }
+        },
+        "required": [
+          "json"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_run_program",
+      "description": "Execute a program with input data, both supplied inline as Eigon-JSON. Returns the output resource (decoded from CBOR), the trace IRI, the task ID (when a persistent backend is attached), and any chain-resident output IRIs from FIBER reify steps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "programJson": {
+            "type": "string",
+            "description": "Program resource as Eigon-JSON."
+          },
+          "inputJson": {
+            "type": "string",
+            "description": "Input resource as Eigon-JSON."
+          }
+        },
+        "required": [
+          "programJson",
+          "inputJson"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_run_program_by_iri",
+      "description": "Execute a program already loaded into the chain, identified by IRI, against an input also in the chain. Avoids re-shipping bytes — the natural fit when the agent has just loaded both. Both reads can be pinned to a specific LayerId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "programIri": {
+            "type": "string",
+            "description": "IRI of the program resource."
+          },
+          "inputIri": {
+            "type": "string",
+            "description": "IRI of the input resource."
+          },
+          "atLayer": {
+            "type": "string",
+            "description": "Hex-encoded LayerId to pin both reads to (defaults to active top)."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch the trace layer commits into (defaults to 'main')."
+          }
+        },
+        "required": [
+          "programIri",
+          "inputIri"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_health",
+      "description": "Health check the kernel. Returns version, layer / resource counts, and the D21 resume-sweep state.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_formalize_document",
+      "description": "Formalize prose into typed, kernel-checked claims (D71). Returns a TASK ID, not the result: a document costs minutes and N LLM round-trips. Poll `eigenius_get_task_status` until the task is Completed, then fetch the artifact with `eigenius_get_formalization_result`. The artifact is NOT committed — read it, then load it with `eigenius_load` if you want it on the chain. Vocabulary is not passed here: commit it with `eigenius_load` and name the resulting branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceText": {
+            "type": "string",
+            "description": "The prose to formalize."
+          },
+          "docId": {
+            "type": "string",
+            "description": "Names the run's `doc-<id>` working branch, which holds the document glossary and this run's recorded LLM draws. Re-using a doc id replays those draws instead of re-asking the model."
+          },
+          "sourcePath": {
+            "type": "string",
+            "description": "Where the bytes came from; recorded on the artifact root. Free text — the sha256 is what pins them."
+          },
+          "sourceRef": {
+            "type": "string",
+            "description": "An existing reference:Reference IRI to cite. Omit to mint a document-local one into the artifact."
+          },
+          "ns": {
+            "type": "string",
+            "description": "IRI prefix for the emitted resources (default urn:eigenius:doc:<docId>)."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to parse over — this is how you say WHICH LEXICON (default 'main')."
+          },
+          "atLayer": {
+            "type": "string",
+            "description": "Hex LayerId to parse over; mutually exclusive with branch."
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ordered lexicon:Lexicon IRIs — array order IS resolution precedence (D65 §4). Mutually exclusive with profile."
+          },
+          "profile": {
+            "type": "string",
+            "description": "A lexicon:LexiconProfile IRI naming that ordered list."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model for this run's proposers other than the reading ranker; also what each of their recorded draws names as its answerer."
+          },
+          "readingModel": {
+            "type": "string",
+            "description": "Model for the reading ranker (jev-… asks TypeSafe, claude-… Anthropic; default jev-latest); also what its recorded draws name as their answerer."
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "Abort on the first unit that does not encode, instead of recording it as an enc:CutItem (default false — an interactive caller wants the failing units named, not an aborted run)."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "application/cbor",
+              "application/eigon+json",
+              "text/x-esl"
+            ],
+            "description": "Artifact encoding. Prefer text/x-esl when you intend to READ it."
+          }
+        },
+        "required": [
+          "sourceText",
+          "docId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_get_formalization_result",
+      "description": "Fetch the artifact a completed formalization task produced. `found: false` means the task has not finished — poll `eigenius_get_task_status` first. A text artifact (application/eigon+json, text/x-esl) comes back as text; CBOR comes back base64-encoded, since it is bytes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Task UUID from eigenius_formalize_document."
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_list_tasks",
+      "description": "List every D21 task in the session — running, suspended, completed, or failed. Empty when no persistent backend is attached.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "eigenius_get_task_status",
+      "description": "Look up a specific task's status, pinned LayerId, and result-layer head (when completed).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Task UUID."
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

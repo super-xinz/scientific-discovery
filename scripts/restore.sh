@@ -4,6 +4,10 @@ source "$(dirname "$0")/common.sh"
 export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-discovery-prolog-replay}"
 export SCI_KERNEL_PORT="${SCI_KERNEL_PORT:-51160}" SCI_NOTEBOOK_PORT="${SCI_NOTEBOOK_PORT:-18190}"
 export EIGENIUS_URL="http://127.0.0.1:$SCI_NOTEBOOK_PORT"
+bash scripts/setup.sh
+if ! docker image inspect discovery-kernel:prolog discovery-orchestrator:prolog >/dev/null 2>&1; then
+  bash scripts/build.sh
+fi
 volume="${COMPOSE_PROJECT_NAME}_research_db"
 docker volume create --label "com.docker.compose.project=$COMPOSE_PROJECT_NAME" --label com.docker.compose.volume=research_db "$volume" >/dev/null
 docker run --rm -i -v "$volume:/db" --entrypoint sh discovery-kernel:prolog -ec 'test -z "$(ls -A /db)"; tar xzf - -C /db' <examples/evidence-db.tar.gz

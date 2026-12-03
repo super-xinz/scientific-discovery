@@ -1,0 +1,26 @@
+{
+  "stage": "error",
+  "depends_on": [
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:003-prior_experiment",
+    "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:001-question"
+  ],
+  "content": {
+    "candidate": 0.22,
+    "errors": [
+      {
+        "stage": "verify_result",
+        "constraint_id": "gamma_prime_fraction",
+        "observed": 0.8779066545885085,
+        "expected": [
+          0.4,
+          0.6
+        ],
+        "error_type": "constraint_violation",
+        "claim_id": "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:003-prior_experiment",
+        "related_evidence": [
+          "urn:research:v02:r4c315d641ed84152b988f923a5faff5c:003-prior_experiment"
+        ]
+      }
+    ]
+  }
+}

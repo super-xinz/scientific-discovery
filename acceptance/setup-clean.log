@@ -1,0 +1,100 @@
+WARN `--no-project` was provided, but no project was found
+Using CPython 3.12.15 interpreter at: <home>/.local/bin/python3.12
+Creating virtual environment at: /tmp/scidisc-prolog-accept/runtime/venv
+Installed 88 packages in 795ms
+ + appnope==1.0.0
+ + ase==3.29.0
+ + asttokens==3.0.2
+ + attrs==26.1.0
+ + cloudpickle==3.1.2
+ + comm==0.2.3
+ + contourpy==1.4.0
+ + coverage==7.16.1
+ + cycler==0.12.1
+ + debugpy==1.8.22
+ + discopt==0.9.0
+ + discopt-doe==0.4.0
+ + et-xmlfile==2.0.0
+ + executing==2.3.0
+ + fastjsonschema==2.22.2
+ + flexcache==0.3
+ + flexparser==0.4
+ + fonttools==4.65.0
+ + highspy==1.15.1
+ + icet==4.0
+ + iniconfig==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.17.1
+ + ipython-pygments-lexers==1.1.1
+ + jax==0.11.1
+ + jaxlib==0.11.1
+ + jedi==0.20.1
+ + joblib==1.6.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + kiwisolver==1.5.1
+ + llvmlite==0.50.0
+ + matplotlib==3.11.2
+ + matplotlib-inline==0.2.2
+ + ml-dtypes==0.6.0
+ + mpmath==1.3.0
+ + narwhals==2.26.0
+ + nbclient==0.11.0
+ + nbformat==5.11.1
+ + nest-asyncio2==1.7.4
+ + numba==0.68.0
+ + numpy==2.5.3
+ + openpyxl==3.1.5
+ + opt-einsum==3.4.0
+ + packaging==26.3
+ + pandas==3.0.5
+ + parso==0.8.7
+ + pexpect==4.9.0
+ + pillow==12.3.0
+ + pint==0.26.1
+ + platformdirs==4.11.8
+ + pluggy==1.6.0
+ + pounce-solver==0.12.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pycalphad==0.11.2
+ + pygments==2.21.0
+ + pyparsing==3.3.2
+ + pytest==9.1.1
+ + pytest-cov==7.1.0
+ + python-dateutil==2.9.0.post0
+ + pyzmq==27.2.0
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + ruff==0.16.7
+ + runtype==0.5.3
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + setuptools==84.0.0
+ + setuptools-scm==10.3.2
+ + six==1.17.0
+ + spglib==2.7.0
+ + stack-data==0.6.3
+ + symengine==0.13.0
+ + sympy==1.14.0
+ + threadpoolctl==3.7.0
+ + tinydb==4.9.0
+ + tornado==6.5.10
+ + trainstation==1.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + vcs-versioning==2.4.0
+ + wcwidth==0.9.2
+ + xarray==2026.7.0
+Using Python 3.12.15 environment at: /tmp/scidisc-prolog-accept/runtime/venv
+Resolved 1 package in 8ms
+   Building discopt-calphad @ file:///tmp/scidisc-prolog-accept/runtime/upstream/discopt-calphad
+      Built discopt-calphad @ file:///tmp/scidisc-prolog-accept/runtime/upstream/discopt-calphad
+Prepared 1 package in 1.82s
+Installed 1 package in 3ms
+ + discopt-calphad==0.0.1 (from file:///tmp/scidisc-prolog-accept/runtime/upstream/discopt-calphad)
+/tmp/scidisc-prolog-accept/runtime/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb

@@ -1,0 +1,53 @@
+{
+  "input": {
+    "x_al": 0.3,
+    "temperature_k": 1200,
+    "per_price_seconds": 0.05
+  },
+  "phases": [
+    "LIQUID",
+    "AL3NI1",
+    "AL3NI2",
+    "AL3NI5",
+    "BCC_A2",
+    "BCC_B2",
+    "FCC_A1",
+    "FCC_L12"
+  ],
+  "certificate": {
+    "level": "GLOBAL_SEARCH_INCOMPLETE",
+    "eps": 1e-05,
+    "lower_bounds": {
+      "LIQUID": 0.4622135387301922,
+      "AL3NI1": 4.715672958222649,
+      "AL3NI2": 0.2825561522056076,
+      "AL3NI5": 0.05382002292183152,
+      "BCC_A2": 0.011722910043462596,
+      "BCC_B2": null,
+      "FCC_A1": 0.0189115255600476,
+      "FCC_L12": -9.67599244625627e-06
+    },
+    "upper_bounds": {
+      "LIQUID": 0.5801218715414898,
+      "AL3NI1": 4.715672958222649,
+      "AL3NI2": 4.4342409002914565,
+      "AL3NI5": 0.05382002292183152,
+      "BCC_A2": 0.5062494930166821,
+      "BCC_B2": 6.424913934210963e-09,
+      "FCC_A1": 0.22599084434646777,
+      "FCC_L12": 9.915002152638408e-10
+    },
+    "worst_lb": -9.67599244625627e-06,
+    "residual": 1.7007266706059454e-09,
+    "primal_infeasibility": 1.1102230246251565e-16,
+    "n_total_max": 2.0,
+    "gap_bound": null,
+    "T": 1200.0,
+    "messages": [
+      "BCC_A2, BCC_B2: vacancies on every sublattice; bounds cover formula units at least 0.5 occupied (min_occupancy)",
+      "BCC_B2: no valid lower bound (feasible)"
+    ],
+    "eps_J_per_mol": 0.09977355141600001,
+    "gap_bound_J": null
+  }
+}

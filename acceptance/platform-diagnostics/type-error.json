@@ -1,0 +1,15 @@
+{
+  "errors": [
+    {
+      "resourceIri": "urn:research:v02:bad_type",
+      "propertyIri": "urn:research:alloy:temperature_k",
+      "rule": "TypeMismatch",
+      "message": "expected data_type 'urn:eigenius:core:float', got incompatible value",
+      "severity": "error"
+    }
+  ],
+  "resourceCount": 1,
+  "branch": "main",
+  "merge": {},
+  "totalViolations": 1
+}

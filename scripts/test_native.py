@@ -27,7 +27,7 @@ save(
     "mcp-query",
     g.call(
         "query",
-        eigenql='MATCH "urn:research:v01:Record"(?r) {} RETURN [] { record: ?r }',
+        eigenql=f'MATCH "{g.NS}Record"(?r) {{}} RETURN [] {{ record: ?r }}',
     ),
 )
 for name, prog in [

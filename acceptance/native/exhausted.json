@@ -1,0 +1,30 @@
+{
+  "status": "budget_exhausted",
+  "kernel": {
+    "errors": [
+      {
+        "resourceIri": "urn:research:proof:cdc7939beaf8492cb47d6d7cb5001c76:proof",
+        "rule": "InstitutionValidation",
+        "message": "AutoOnLoad QueryClass `urn:eigenius:prolog:qc_proof_check` handler `urn:eigenius:prolog:check` failed: computation failed: budget_exhausted",
+        "severity": "error"
+      }
+    ],
+    "resourceCount": 1,
+    "branch": "main",
+    "merge": {},
+    "totalViolations": 1
+  },
+  "verdict": null,
+  "trace_lookup": {
+    "found": false,
+    "iri": "urn:research:proof:cdc7939beaf8492cb47d6d7cb5001c76:proof:verification"
+  },
+  "request": {
+    "@id": "urn:research:proof:cdc7939beaf8492cb47d6d7cb5001c76:proof",
+    "urn:eigenius:core:is_a": [
+      "urn:eigenius:prolog:ProofTerm"
+    ],
+    "urn:eigenius:prolog:claim_iri": "urn:research:proof:cdc7939beaf8492cb47d6d7cb5001c76:claim",
+    "urn:eigenius:prolog:proof_payload": "urn:research:proof:cdc7939beaf8492cb47d6d7cb5001c76:data"
+  }
+}

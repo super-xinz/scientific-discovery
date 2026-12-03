@@ -1,0 +1,34 @@
+Wed Dec  2 18:03:17 UTC 2026
+0c6e54c2278db670600c1b08a8c1792c53098e86
+fresh volume confirmed
+/tmp/scidisc-prolog-accept/runtime/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb
+ Network discovery-prolog-clean-1203_default Creating 
+ Network discovery-prolog-clean-1203_default Created 
+ Volume discovery-prolog-clean-1203_research_db Creating 
+ Volume discovery-prolog-clean-1203_research_db Created 
+ Container discovery-prolog-clean-1203-orchestrator-1 Creating 
+ Container discovery-prolog-clean-1203-kernel-1 Creating 
+ Container discovery-prolog-clean-1203-kernel-1 Created 
+ Container discovery-prolog-clean-1203-orchestrator-1 Created 
+ Container discovery-prolog-clean-1203-kernel-1 Starting 
+ Container discovery-prolog-clean-1203-orchestrator-1 Starting 
+ Container discovery-prolog-clean-1203-orchestrator-1 Started 
+ Container discovery-prolog-clean-1203-kernel-1 Started 
+ discovery-prolog-clean-1203-kernel-1 Copying domains/alloy/alloy.esl to discovery-prolog-clean-1203-kernel-1:/tmp/discovery-alloy.esl
+ discovery-prolog-clean-1203-kernel-1 Copied domains/alloy/alloy.esl to discovery-prolog-clean-1203-kernel-1:/tmp/discovery-alloy.esl
+Loaded 5 resource(s) into branch main. Layer: 7f60700c03504b82af56738794042096dd3ccf50d9e63d56ddea881be4243cc8
+/tmp/scidisc-prolog-accept/runtime/venv/lib/python3.12/site-packages/pycalphad/tests/databases/alni_dupin_2001.tdb
+ Container discovery-prolog-clean-1203-orchestrator-1 Running 
+ Container discovery-prolog-clean-1203-kernel-1 Running 
+ discovery-prolog-clean-1203-kernel-1 Copying domains/alloy/alloy.esl to discovery-prolog-clean-1203-kernel-1:/tmp/discovery-alloy.esl
+ discovery-prolog-clean-1203-kernel-1 Copied domains/alloy/alloy.esl to discovery-prolog-clean-1203-kernel-1:/tmp/discovery-alloy.esl
+Cached: 5 resource(s) already canonical at layer 7f60700c03504b82af56738794042096dd3ccf50d9e63d56ddea881be4243cc8 (branch main unchanged)
+runs/r4c315d641ed84152b988f923a5faff5c
+{"accepted": true, "errors": []}
+/tmp/scidisc-prolog-accept/release/runs/r4c315d641ed84152b988f923a5faff5c/report.md
+No valid dual bound was produced for model 'price_BCC_B2_0': the relaxation layer could not bound this objective (status=feasible). The result cannot be certified globally optimal. A nonlinear term with no envelope is the usual cause; an epigraph reformulation (minimize z subject to f(x) <= z) often gives the relaxation something to bound.
+ Container discovery-prolog-clean-1203-kernel-1 Stopping 
+ Container discovery-prolog-clean-1203-kernel-1 Stopped 
+ Container discovery-prolog-clean-1203-kernel-1 Starting 
+ Container discovery-prolog-clean-1203-kernel-1 Started 
+snapshot exported
