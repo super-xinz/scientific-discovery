@@ -86,3 +86,17 @@ nav section>small,.recent>small{display:block;margin:0 10px 4px;color:#666b73}
 .metrics dt{color:#52525b}
 .metrics dd{margin:0;font-weight:550;font-variant-numeric:tabular-nums}
 #chat:focus-within{border-color:#94b7eb;box-shadow:0 0 0 3px #eff5ff}
+.task-context{flex:none;max-height:38vh;overflow:auto;padding:14px 18px;background:#fafbfc;border-bottom:1px solid #eceef1}
+.task-context p{font-size:13px;color:#515967;margin:6px 0 10px}
+.task-context .chips{margin:10px 0 0}
+.task-context .line+.line{margin-top:10px}
+.desk .wrap{max-width:900px}
+.desk .tabs{display:flex;gap:20px;border-bottom:1px solid #e4e4e7;margin:16px 0 20px}
+.tabs button{background:none;border:0;color:#52525b;font:inherit;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true],.tabs button:hover{color:var(--research-blue);border-color:currentColor}
+.file-grid{display:flex;flex-wrap:wrap;gap:8px}
+.origin-file{display:inline-block;margin:18px 0 8px;color:var(--research-blue);overflow-wrap:anywhere}
+.raw{font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;margin:0;padding:16px;background:#f7f8fa;border-radius:10px}
+.desk article p{margin:6px 0 22px;white-space:pre-wrap;line-height:1.85}
+.desk .result img{max-height:340px;object-fit:contain}
+.desk .note{color:#565d67;font-size:13px}

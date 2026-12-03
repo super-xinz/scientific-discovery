@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from "react"
 import {createRoot} from "react-dom/client"
-import {Atom, ArrowUp, ArrowUpRight, PanelLeft, Plus, X, FlaskConical, RotateCw, MessageSquare, CheckCircle2, Sparkles, Quote, ArrowRight} from "lucide-react"
+import {Atom, ArrowUp, ArrowUpRight, PanelLeft, Plus, X, FlaskConical, RotateCw, MessageSquare, CheckCircle2, Sparkles, Quote} from "lucide-react"
 import {Button} from "./ui/button"
 import {Card} from "./ui/card"
 import {Textarea} from "./ui/textarea"
@@ -8,6 +8,8 @@ import {Separator} from "./ui/separator"
 import "./theme.css"
 import "./assistant.css"
 
+const desk = new URLSearchParams(location.search).has("record")
+const bridge = window.webkit?.messageHandlers?.workspace
 const panel = new URLSearchParams(location.search).has("panel")
 const pct = (value,n=5)=>(100*value).toFixed(n)+"%"
 const current = ()=>location.hash.slice(1)
@@ -45,15 +47,28 @@ function RecordLink({item,id,busy,close}) {
     </span>
   </a>
 }
-function Study({doc,run,verify,busy}) {
+function Experiment({doc,verify,busy}) {
+  const [page,change] = useState("计算结果")
+  const [preview,view] = useState(null)
+  const [content,display] = useState("")
   const r = doc.result, base="/files/"+doc.id+"/"
   const files = {"完整报告":"report.md","实验笔记":"notebook.json","研究记录":"ledger.jsonl","基准数据":"baseline/result.json","扫描数据":"curve.csv"}
   if(r) for(const [title,file] of Object.entries({"Agent 提案":"proposal","求解结果":"result","最优性证书":"certificate","证明":"proof","验证回执":"receipts"})) files[title]=r.trial+"/"+file+".json"
+  useEffect(()=>{
+    if(!preview) return
+    const controller=new AbortController()
+    fetch(base+preview,{signal:controller.signal}).then(async response=>{
+      if(!response.ok) throw Error()
+      const text=await response.text()
+      if(!controller.signal.aborted) display(preview.endsWith(".json") && text.length<500000 ? JSON.stringify(JSON.parse(text),null,2) : text)
+    }).catch(()=>{if(!controller.signal.aborted) display("文件缺失或无法读取，请复查证据。")})
+    return ()=>controller.abort()
+  },[preview,base])
   return <>
-    <div className="line"><h1>{doc.title}</h1><Button variant="outline" size="sm" disabled={busy} onClick={run}><RotateCw/>重新实验</Button></div>
-    {!r ? <><p>{doc.question}</p>{["incomplete","rejected"].includes(doc.status) && <Button disabled={busy} onClick={verify}>重新复查</Button>}</> :
-    <>
-      <div className="context"><Status item={doc} running={doc.action==="verify"}/></div>
+    <div className="line"><h1>{doc.title}</h1><Status item={doc} running={!!doc.action && doc.action!=="ask"}/></div>
+    <div className="tabs">{["计算结果","研究过程","文件与证据"].map(name=>
+      <button key={name} aria-pressed={name===page} onClick={()=>change(name)}>{name}</button>)}</div>
+    {page==="计算结果" && (r ? <>
       <Card className="result">
         <div className="label">模型预测 · 1200 K · 101325 Pa · alni_dupin</div>
         <h2>铝占 {pct(r.al,4)}，其余为镍</h2>
@@ -67,11 +82,40 @@ function Study({doc,run,verify,busy}) {
         <Button id="verify" variant="outline" size="sm" disabled={busy} onClick={verify}><CheckCircle2/>复查证据</Button>
         {doc.checks && <small className={doc.status==="verified"?"ok":"error"}>{doc.status==="verified" ? "上次复查 "+new Date(doc.checkedAt*1000).toLocaleString("zh-CN") : "证据复查未通过。"+JSON.stringify(doc.checks.errors)}</small>}
       </Card>
-      <details><summary>Agent 为什么调整配比？</summary><p>{doc.question}</p><p>{r.revision}</p></details>
-      <details><summary>证明和证书能说明什么？</summary><p>Prolog 检查了杠杆定律和本轮数值约束。八个候选相都参与了模型计算。按一摩尔原子计，模型内的吉布斯能与全局最优值相差至多 {Number(r.gap).toFixed(6)} J。该界限只约束能量，相分数仍有数值误差。两种 BCC 相的证书要求占位率至少为 0.5。实际材料还需实测。</p></details>
-      <details><summary>报告与原始证据</summary><div className="links">{Object.entries(files).map(([title,file])=><a key={file} href={base+file} target="_blank" rel="noopener">{title} ↗</a>)}</div></details>
+        <p className="note">两套程序使用同一数据库。复查通过说明推导和数值符合模型条件，真实合金的相分数仍需实测。</p>
+      </> : <><p>{doc.question}</p>{["incomplete","rejected"].includes(doc.status) && <Button disabled={busy} onClick={verify}>重新复查</Button>}</>)}
+    {page==="研究过程" && <article>
+      <h2>研究问题</h2><p>{doc.question}</p>
+      {r && <>
+        <h2>基准计算</h2><p>铝占 22% 时，γ′ 占 {pct(r.baseline,2)}。目标范围为 40%–60%。</p>
+        <h2>Agent 的调整依据</h2><p>{r.revision}</p>
+        <h2>验证范围</h2><p>Prolog 检查了杠杆定律和本轮数值约束。八个候选相都参与计算。按一摩尔原子计，模型内吉布斯能与全局最优值相差至多 {Number(r.gap).toFixed(6)} J。这个界限约束能量，相分数仍有数值误差。两种 BCC 相的证书要求占位率至少为 0.5。</p>
+      </>}
+    </article>}
+    {page==="文件与证据" && <>
+      <div className="file-grid">{Object.entries(files).map(([title,file])=>
+        <Button key={file} size="sm" variant={preview===file?"secondary":"outline"} onClick={()=>{if(preview!==file){display("");view(file)}}}>{title}</Button>)}</div>
+      {preview && <><a className="origin-file" href={base+preview} target="_blank" rel="noopener">{preview} ↗</a>
+        <pre className="raw">{content || "正在读取…"}</pre></>}
     </>}
   </>
+}
+function Discussion({doc,run,busy,compose}){
+  const r=doc.result
+  const link="/?record#"+doc.id
+  return <section className="task-context">
+    <div className="line"><strong>{doc.title}</strong><Status item={doc} running={!!doc.action && doc.action!=="ask"}/></div>
+    {r && <p>调整后，模型预测 γ′ 占 {pct(r.primary,2)}。真实材料还需实测。</p>}
+    <div className="line">
+      <Button asChild variant="outline" size="sm"><a href={link} target="_blank" rel="noopener"
+        onClick={e=>{if(bridge){e.preventDefault();bridge.postMessage({action:"open",id:doc.id})}}}>查看实验记录<ArrowUpRight/></a></Button>
+      <Button variant="ghost" size="sm" disabled={busy} onClick={run}><RotateCw/>重新实验</Button>
+    </div>
+    {!doc.messages.length && r && <div className="chips">
+      <Button size="sm" variant="outline" onClick={()=>compose("为什么要调整配比？")}>为什么调整配比？</Button>
+      <Button size="sm" variant="outline" onClick={()=>compose("下一步要实测什么才能检验模型预测？")}>下一步测什么？</Button>
+    </div>}
+  </section>
 }
 function Assistant() {
   const [id,select] = useState(current)
@@ -82,7 +126,14 @@ function Assistant() {
   const [sending,send] = useState(false)
   const [epoch,reload] = useState(0)
   const dialog=useRef(), scroll=useRef()
-  const {doc,latest,projects} = data
+  const {latest,projects} = data
+  const doc=data.doc?.id===id ? data.doc : undefined
+  useEffect(()=>{
+    if(!desk) bridge?.postMessage({action:"select",id})
+    const channel=new BroadcastChannel("f-scientist-activity")
+    channel.onmessage=()=>reload(n=>n+1)
+    return ()=>channel.close()
+  },[id])
   const busy=!!data.busy || sending || !data.topic
   useEffect(()=>{
     const change=()=>{select(current());toggle(false);write(drafts.get(current()) || "");fail("")}
@@ -105,7 +156,7 @@ function Assistant() {
         const list=await api()
         const project=list.projects.find(p=>p.id===id)
         const last=list.projects.find(p=>p.kind==="study" && ["verified","saved","complete"].includes(p.status))
-        const item=project || last
+        const item=project || (!desk && last)
         const detail=item && await api("/api/"+item.id)
         if(!active) return
         show({...list,doc:project && detail,latest:!project && detail})
@@ -119,14 +170,18 @@ function Assistant() {
     return ()=>{active=false;clearTimeout(timer)}
   },[id,epoch])
   useEffect(()=>{
-    scroll.current.scrollTop=doc?.messages.length && (doc.kind==="ask" || doc.action==="ask" || scroll.current.dataset.pending==="ask") ? scroll.current.scrollHeight : 0
-    scroll.current.dataset.pending=doc?.action || ""
+    if(desk) return
+    scroll.current.scrollTop=doc?.messages.length ? scroll.current.scrollHeight : 0
+
   },[doc?.id,doc?.action,doc?.messages.length])
   async function submit(action,question=""){
     if(busy) return
     send(true);fail("")
     try{
       const result=await api("/api",{action,question,id:doc?.id===id?id:""})
+      const channel=new BroadcastChannel("f-scientist-activity")
+      channel.postMessage("refresh")
+      channel.close()
       if(action==="ask"){drafts.delete(id);if(current()===id) write("")}
       if(current()===id && result.id!==id) location.hash=result.id
       else reload(n=>n+1)
@@ -137,6 +192,18 @@ function Assistant() {
     requestAnimationFrame(()=>{const input=document.getElementById("question");input.focus();input.setSelectionRange(text.length,text.length);input.scrollTop=input.scrollHeight})
   }
   function run(){toggle(false);document.getElementById("task").value=data.topic;dialog.current.showModal()}
+  if(desk) return <main className="desk">
+    <header>{bridge ? <Button size="sm" variant="ghost" onClick={()=>bridge.postMessage({action:"close"})}>← 返回笔记本</Button> :
+      <a href={"/#"+id}>返回讨论</a>}
+      {doc && <span className="current" title={doc.id}>{recordName(doc)}</span>}
+    </header>
+    <div id="scroll" ref={scroll}><div className="wrap">
+      {doc?.kind==="study" ? <Experiment key={doc.id} doc={doc} verify={()=>submit("verify")} busy={busy}/> :
+        <p>{data.topic?"未找到这份实验记录。":"正在读取实验记录…"}</p>}
+      {doc?.action && doc.action!=="ask" && <p role="status">{doc.action==="verify"?"正在复查证据…":doc.progress}</p>}
+      {(error || doc?.error) && <p className="error">{error||doc.error}</p>}
+    </div></div>
+  </main>
   const result=latest?.result
   const groups=[["研究讨论",projects.filter(p=>p.kind==="ask")],["实验记录",projects.filter(p=>p.kind==="study"&&!isExample(p))],["示例",projects.filter(isExample)]]
   const recent=projects.filter(p=>!isExample(p) && p.id!==latest?.id).slice(0,3)
@@ -158,22 +225,18 @@ function Assistant() {
         {doc && <span className="current" title={doc.kind==="study"?doc.id:doc.title}>{doc.kind==="study"?recordName(doc):doc.title}</span>}
         {data.busy && data.busy!==id ? <a href={"#"+data.busy}>查看进行中的任务 →</a> : <Button asChild variant="ghost" size="icon-sm"><a href="#new" title="新建讨论" aria-label="新建讨论"><Plus/></a></Button>}
       </header>
+      {doc?.kind==="study" && <Discussion doc={doc} run={run} busy={busy} compose={text=>compose(draft+text)}/>}
       <div id="scroll" ref={scroll}><div className="wrap">
-        {doc ? doc.kind==="study" && <Study doc={doc} run={run} verify={()=>submit("verify")} busy={busy}/> :
+        {!doc &&
           <>
             <h1>{id==="new"?"新建研究讨论":"想研究什么？"}</h1>
             <div className="chips">
               <Button variant="outline" size="sm" onClick={()=>compose(draft+"请解释这段内容，哪些是前提，哪些是结论？")}><Quote/>{panel?"解释选文":"解释一段文字"}</Button>
               <Button variant="outline" size="sm" onClick={()=>compose(draft+"有哪些可能的解释？下一次观测怎样区分它们？")}><Sparkles/>设计验证方案</Button>
             </div>
-            {id!=="new" && <Card className="result panel">
-              <div className="line"><span className="label"><FlaskConical size={16}/>{result ? (isExample(latest)?"内置示例":"实验记录 · "+latest.id.slice(1,7)) : "可运行的实验"}</span>{result && <Status item={latest} running={latest.action==="verify"}/>}</div>
-              <h2>镍铝合金的平衡配比</h2>
-              <p>{result?"在 1200 K 下，模型预测铝占 "+pct(result.al,4)+" 时，γ′ 占 "+pct(result.primary)+"。":"在 1200 K 下寻找让两相各占一半的配比。"}</p>
-              {!panel && result && <img src={"/files/"+latest.id+"/curve.png"} alt="镍铝合金相分数曲线"/>}
-              <div className="line"><Button size="sm" variant={result?"outline":"default"} onClick={run} disabled={busy}><FlaskConical/>{result?"重新实验":"运行实验"}</Button>
-                {result && <Button asChild size="sm"><a href={"#"+latest.id}>查看结果<ArrowRight/></a></Button>}</div>
-            </Card>}
+            {id!=="new" && result && <section className="recent"><small>最近的实验</small>
+              <RecordLink item={latest} id={id} busy={data.busy}/></section>}
+            {id!=="new" && <Button size="sm" variant="outline" disabled={busy} onClick={run}><FlaskConical/>运行镍铝实验</Button>}
             {id!=="new" && recent.length>0 && <section className="recent"><small>继续研究</small>
               {recent.map(item=><RecordLink key={item.id} item={item} id={id} busy={data.busy}/>)}
             </section>}

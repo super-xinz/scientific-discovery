@@ -6,10 +6,12 @@ let assistant = URL(string: "http://127.0.0.1:18188/?panel")!
 let root = try! String(contentsOf: Bundle.main.url(forResource: "project", withExtension: "txt")!, encoding: .utf8)
     .trimmingCharacters(in: .newlines)
 
-final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, NSToolbarDelegate {
+final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandler, NSToolbarDelegate {
     let window = NSWindow(contentRect: NSMakeRect(0,0,1400,880), styleMask: [.titled,.closable,.resizable,.miniaturizable], backing: .buffered, defer: false)
     let book = WKWebView()
     let agent = WKWebView()
+    let record = WKWebView()
+    var activeRecord: String?
     let separator = NSView()
     var width: NSLayoutConstraint!
     var pending = Set<URL>()
@@ -44,7 +46,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         let container = window.contentView!
         separator.wantsLayer = true
         separator.layer?.backgroundColor = NSColor.separatorColor.cgColor
-        for item in [book,separator,agent] as [NSView] {
+        for item in [book,separator,agent,record] as [NSView] {
             item.translatesAutoresizingMaskIntoConstraints = false
             container.addSubview(item)
             item.topAnchor.constraint(equalTo:container.topAnchor).isActive = true
@@ -54,7 +56,13 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         NSLayoutConstraint.activate([book.leadingAnchor.constraint(equalTo:container.leadingAnchor),
             book.trailingAnchor.constraint(equalTo:separator.leadingAnchor),separator.widthAnchor.constraint(equalToConstant:1),
             agent.leadingAnchor.constraint(equalTo:separator.trailingAnchor),agent.trailingAnchor.constraint(equalTo:container.trailingAnchor),width])
-        for web in [book,agent] {
+        record.isHidden = true
+        NSLayoutConstraint.activate([record.leadingAnchor.constraint(equalTo:book.leadingAnchor),
+            record.trailingAnchor.constraint(equalTo:book.trailingAnchor)])
+        for web in [agent,record] {
+            web.configuration.userContentController.add(self, name:"workspace")
+        }
+        for web in [book,agent,record] {
             web.navigationDelegate = self
             web.uiDelegate = self
         }
@@ -93,7 +101,8 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
         alert.beginSheetModal(for:window)
     }
     @objc func quote() {
-        book.evaluateJavaScript("window.getSelection().toString().trim().slice(0,5001)") { value,_ in
+        let source = record.isHidden ? book : record
+        source.evaluateJavaScript("window.getSelection().toString().trim().slice(0,5001)") { value,_ in
             guard let text = value as? String, !text.isEmpty else { self.notice("请先在笔记中选中要讨论的文字。"); return }
             if self.agent.isHidden { self.toggleAgent() }
             self.agent.callAsyncJavaScript("return window.addQuote(text)", arguments:["text":text], in:nil, in:.page) { result in
@@ -104,6 +113,26 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
                 }
             }
         }
+    }
+    // Only the local assistant can select an experiment. Keep the editor mounted,
+    // so returning to the notebook preserves unsaved edits and the scroll position.
+    func userContentController(_ controller:WKUserContentController, didReceive message:WKScriptMessage) {
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, origin.protocol == "http",
+              origin.host == "127.0.0.1", origin.port == 18188,
+              let event = message.body as? [String:String], let action = event["action"] else { return }
+        if message.webView === agent && action == "select" {
+            activeRecord = event["id"]
+        } else if message.webView === agent && action == "open",
+                  let id = event["id"], id == activeRecord,
+                  id.range(of:"^(r[0-9a-f]{32}|ni-al-1200k)$",options:.regularExpression) != nil {
+            record.load(URLRequest(url:URL(string:"http://127.0.0.1:18188/?record#"+id)!))
+            book.isHidden = true
+            record.isHidden = false
+            return
+        } else if message.webView !== record || action != "close" { return }
+        record.isHidden = true
+        book.isHidden = false
     }
     @objc func connect() {
         if !pending.isEmpty { return }
