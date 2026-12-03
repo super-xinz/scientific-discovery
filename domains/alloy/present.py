@@ -7,9 +7,57 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from .alloy_tool import calculate, POLICY
 from engine.research_loop import dump
 from engine import graph as g
+
+
+def draw_curve(run, a, x, y):
+    for family in ("Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", "STHeiti"):
+        if any(font.name == family for font in font_manager.fontManager.ttflist):
+            break
+    else:
+        family = None
+    labels = (
+        ("目标区间", "discopt 局部平衡", "基准（已验证）", "候选成分（已验证）", "合金中铝的原子摩尔分数", "γ′ 相摩尔分数（按原子数计）")
+        if family else
+        ("Target range", "discopt local equilibrium", "Certified baseline", "Certified candidate", "Overall Al atomic mole fraction", "γ′ mole fraction (atom basis)")
+    )
+    fig, ax = plt.subplots(figsize=(7.8, 4.5), layout="constrained")
+    ax.axhspan(*POLICY["target"], color="#e4f3e9", label=labels[0])
+    ax.plot(a[:, 0], a[:, 1], ".-", color="#24639b", label=labels[1])
+    ax.scatter(
+        a[:, 0],
+        a[:, 2],
+        s=44,
+        facecolors="none",
+        edgecolors="#56737e",
+        label="pycalphad",
+    )
+    if (run / "baseline/result.json").exists():
+        base = json.loads((run / "baseline/result.json").read_text())
+        bx = base["input"]["x_al"]
+        bf = next(s["fraction"] for s in base["sets"] if s["phase"] == "gamma_prime")
+        ax.scatter(
+            bx, bf, marker="X", c="#bd4e28", s=90, zorder=5, label=labels[2]
+        )
+    ax.scatter(
+        x, y, c="#126748", marker="D", s=70, zorder=5, label=labels[3]
+    )
+    ax.set(
+        xlabel=labels[4],
+        ylabel=labels[5],
+        ylim=(0, 1),
+    )
+    ax.legend(frameon=False, fontsize=9)
+    if family:
+        ax.xaxis.label.set_fontfamily(family)
+        ax.yaxis.label.set_fontfamily(family)
+        for label in ax.get_legend().get_texts():
+            label.set_fontfamily(family)
+    fig.savefig(run / "curve.png", dpi=190)
+    plt.close(fig)
 
 
 def present(run):
@@ -46,37 +94,7 @@ def present(run):
         header="x_Al,discopt_f_gamma_prime,pycalphad_f_gamma_prime",
         comments="",
     )
-    fig, ax = plt.subplots(figsize=(7.8, 4.5), layout="constrained")
-    ax.axhspan(*POLICY["target"], color="#e4f3e9", label="Target range")
-    ax.plot(a[:, 0], a[:, 1], ".-", color="#24639b", label="discopt local equilibrium")
-    ax.scatter(
-        a[:, 0],
-        a[:, 2],
-        s=44,
-        facecolors="none",
-        edgecolors="#56737e",
-        label="pycalphad",
-    )
-    if (run / "baseline/result.json").exists():
-        base = json.loads((run / "baseline/result.json").read_text())
-        bx = base["input"]["x_al"]
-        bf = next(s["fraction"] for s in base["sets"] if s["phase"] == "gamma_prime")
-        ax.scatter(
-            bx, bf, marker="X", c="#bd4e28", s=90, zorder=5, label="Certified baseline"
-        )
-    else:
-        base = None
-    ax.scatter(
-        x, y, c="#126748", marker="D", s=70, zorder=5, label="Certified candidate"
-    )
-    ax.set(
-        xlabel="Overall Al atomic mole fraction",
-        ylabel="γ′ mole fraction (atom basis)",
-        ylim=(0, 1),
-    )
-    ax.legend(frameon=False, fontsize=9)
-    fig.savefig(run / "curve.png", dpi=190)
-    plt.close(fig)
+    draw_curve(run, a, x, y)
     p = json.loads((folder / "proposal.json").read_text())
     c = r["certificate"]
     dump(folder / "certificate.json", c)
