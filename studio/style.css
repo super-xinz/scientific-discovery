@@ -92,3 +92,27 @@ dialog .row span{font-size:13px;color:var(--muted)}
  #tip{font-size:12px}
  .chips button{padding:8px 10px}
 }
+/* Compact native companion. The notebook keeps its original Fluent UI. */
+.panel-mode{--blue:#0f6cbd;--line:#e5e5e5;--muted:#666;--soft:#f7f7f8;color:#242424;font-size:14px}
+.panel-mode header{padding:0 16px;gap:10px;height:46px}
+.panel-mode header a{font-weight:600;color:inherit}
+.panel-mode #menu{font-size:17px}
+.panel-mode .book{display:none}
+.panel-mode .wrap,.panel-mode #entry{padding-inline:16px}
+.panel-mode h1{font-size:19px;letter-spacing:0;margin:0 0 6px}
+.panel-mode h2,.panel-mode dialog strong{font-size:16px;margin:0 0 6px}
+.panel-mode .panel,.panel-mode dialog{padding:16px;border-radius:10px;background:white;border:1px solid var(--line);box-shadow:0 1px 3px #00000009}
+.panel-mode .panel p,.panel-mode .welcome p,.panel-mode details p,.panel-mode summary,.panel-mode #feedback p,.panel-mode .links a{font-size:14px;line-height:1.65}
+.panel-mode .welcome{margin:0 0 14px}
+.panel-mode .chips{margin:14px 0;gap:8px}
+.panel-mode :is(.chips button,.primary,.secondary){display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:6px;border-color:var(--line);padding:7px 12px;font-size:13px;font-weight:500;box-shadow:0 1px 2px #00000009;transition:background-color .15s}
+.panel-mode :is(button,a):focus-visible{outline:3px solid #0f6cbd55;outline-offset:1px}
+.panel-mode .primary{background:var(--blue);color:white}
+.panel-mode .primary:hover{background:#115ea3}
+.panel-mode #chat{border-radius:10px;padding:12px;border-color:#d1d1d1;box-shadow:0 1px 3px #0000000b}
+.panel-mode #chat:focus-within{border-color:var(--blue)}
+.panel-mode #chat textarea{height:82px}
+.panel-mode #tip{font-size:12px}
+.panel-mode .user{background:#f2f5f9;border-radius:10px}
+.panel-mode .answer{line-height:1.7}
+.panel-mode #job{max-width:118px;text-overflow:ellipsis;overflow:hidden}

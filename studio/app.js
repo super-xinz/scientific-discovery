@@ -1,4 +1,22 @@
 const el = id => document.getElementById(id);
+const panel = new URLSearchParams(location.search).has("panel");
+if (panel) {
+  document.body.classList.add("panel-mode");
+  document.querySelector("header a").textContent = "科研 Agent";
+  el("menu").textContent = "☰";
+  el("menu").title = "课题列表";
+  el("tip").textContent = "发送后，问题和相关上下文将交给 Codex。";
+  window.addQuote = text => {
+    const input = el("question");
+    const draft = (input.value ? input.value+"\n" : "") + text.replace(/^/gm, "> ") + "\n";
+    if (draft.length > input.maxLength) return false;
+    input.value = draft;
+    input.focus();
+    input.setSelectionRange(draft.length,draft.length);
+    input.scrollTop = input.scrollHeight;
+    return true;
+  };
+}
 const demo = "ni-al-1200k";
 const drafts = new Map();
 let current = "", request = 0, timer, sending = false, catalog;
@@ -32,6 +50,12 @@ function sidebar() {
 function home(data) {
   const latest = catalog.projects.find(p=> p.kind==="study" && ["verified","saved","complete"].includes(p.status));
   const r = data?.result;
+  if (panel) return '<div class="welcome"><h1>想讨论什么？</h1><p>选中笔记里的文字，点「引用选文」，或直接在下方提问。</p></div>'+
+    '<div class="chips"><button data-prompt="请用通俗的话解释这段内容，哪些是前提，哪些是结论？">解释选文</button><button data-prompt="有哪些不同的解释？下一步做什么观测能区分它们？">设计验证方案</button></div>'+
+    '<div class="panel"><div><h2>镍铝合金的平衡配比</h2>'+
+    (r ? '<p>上次计算中，铝占 '+pct(r.al,4)+'，γ′ 占 '+pct(r.primary,5)+'。</p>' : '<p>在 1200 K 下寻找让两相各占一半的配比。</p>')+
+    '<div class="row"><button class="primary" data-run>运行实验</button>'+
+    (r ? '<a class="caption" href="#'+latest.id+'">查看结果 →</a>' : '')+'</div></div></div>';
   return '<div class="welcome"><h1>你想研究什么？</h1><p>把问题交给科研 Agent，一起梳理可能的解释，设计能检验它们的实验。</p></div>'+
     '<div class="chips"><button data-prompt="我观察到一颗恒星的亮度周期性下降。有哪些可能的解释？怎样用下一次观测区分它们？">分析天文观测</button>'+
     '<button data-prompt="怎样设计一次实验，判断温度变化会不会改变镍铝合金的两相比例？">设计材料实验</button></div>'+
@@ -139,7 +163,7 @@ document.addEventListener("click",e=>{
   }
   if (button?.id==="verify") submit("verify");
   if (button?.dataset.prompt) {
-    el("question").value=button.dataset.prompt;
+    el("question").value=(panel ? el("question").value : "")+button.dataset.prompt;
     el("question").focus();
   }
 });
