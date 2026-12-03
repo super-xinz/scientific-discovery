@@ -116,7 +116,7 @@ function Assistant() {
   return <>
     {drawer && <button className="veil" aria-label="收起课题列表" onClick={()=>toggle(false)}/>}
     <aside className={drawer?"visible":""}>
-      <div className="brand"><Atom size={19}/>F-Scientist</div>
+      {!panel && <div className="brand">F-Scientist</div>}
       <Button asChild variant="outline"><a href="#new" onClick={()=>toggle(false)}><Plus/>新建课题</a></Button>
       <Button variant="ghost" onClick={run} disabled={busy}><FlaskConical/>运行镍铝实验</Button>
       <Separator/>

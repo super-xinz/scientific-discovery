@@ -3398,16 +3398,18 @@
    },
    iri: {
      fontFamily: tokens.fontFamilyMonospace,
-@@ -232,7 +185,7 @@
+@@ -232,7 +185,9 @@
      }
    };
 
 -  const modified = meta.modified ? `修改于 ${meta.modified}` : "";
 +  const modified = meta.modified ? new Date(meta.modified).toLocaleString("zh-CN") : "";
++  const [editingTitle, setEditingTitle] = useState(false);
++  const displayTitle = meta.title.replace(/^F-Scientist · Ni–Al · r([a-f0-9]{6})[a-f0-9]{26}$/, "镍铝合金平衡实验 · $1");
    const titleEmpty = meta.title.trim().length === 0;
 
    return (
-@@ -244,134 +197,26 @@
+@@ -244,134 +199,27 @@
          style={{ display: "none" }}
          onChange={onFilePicked}
        />
@@ -3437,7 +3439,8 @@
 +      <div className="fs-doc">
 +        <div className="fs-doc-inner">
 +          <div className="fs-title">
-+            <Input aria-label="笔记本标题" placeholder="未命名笔记本" required value={meta.title}
++            <Input aria-label="笔记本标题" placeholder="未命名笔记本" required title={meta.title} value={editingTitle ? meta.title : displayTitle}
++              onFocus={()=>setEditingTitle(true)} onBlur={()=>setEditingTitle(false)}
 +              onChange={e => updateMeta({title:e.target.value})}/>
 +            <Badge variant="secondary" title={modified ? "修改于 "+modified : undefined}>{cells.length} 个单元格</Badge>
 +            <Action size="icon-sm" variant="ghost" aria-label="编辑笔记本信息" title="编辑笔记本信息" onClick={()=>setEditMetaOpen(true)}><Settings2/></Action>
@@ -3592,7 +3595,7 @@
 - *   doesn't shift later (D34 §3.1).
 - */
 -
- import { useState } from "react";
+-import { useState } from "react";
 -import { useNotebookStore } from "../../runtime/notebookStore";
 -import type { WorkspaceDestination } from "../../runtime/notebookStore";
 -import {
@@ -3643,10 +3646,11 @@
 -  Tag20Filled,
 -  Tag20Regular,
 -} from "@fluentui/react-icons";
++import { useEffect, useState } from "react";
 +import { useNotebookStore, type WorkspaceDestination as Destination } from "../../runtime/notebookStore";
 +import { Button } from "../../shadcn/ui/button";
 +import { Separator } from "../../shadcn/ui/separator";
-+import { Atom, PanelLeft, ArrowLeft, ArrowRight, NotebookText, GitBranch, History,
++import { PanelLeft, ChevronLeft, ChevronRight, NotebookText, GitBranch, History,
 +  Tags, GitMerge, Waypoints, ShieldCheck, ListChecks, Archive, Database, Activity } from "lucide-react";
  import { BranchBar } from "../BranchBar";
  import { Notebook } from "../Notebook";
@@ -3877,7 +3881,7 @@
    const destination = useNotebookStore((s) => s.destination);
    const setDestination = useNotebookStore((s) => s.setDestination);
    // Browser-style back/forward over destination history. The store
-@@ -321,186 +61,33 @@
+@@ -321,186 +61,43 @@
    const canGoForward = useNotebookStore(
      (s) => s.destinationCursor < s.destinationHistory.length - 1,
    );
@@ -3943,18 +3947,22 @@
 -          <BranchBar />
 -        </div>
 +  const [compact, collapse] = useState(() => window.innerWidth < 960);
++  useEffect(() => {
++    const narrow = window.matchMedia("(max-width: 959px)");
++    const adapt = () => collapse(narrow.matches);
++    narrow.addEventListener("change", adapt);
++    return () => narrow.removeEventListener("change", adapt);
++  }, []);
++  const arrows = <div className="fs-history">
++    <Button variant="ghost" size="icon-sm" aria-label="后退" title="后退" disabled={!canGoBack} onClick={goBackDestination}><ChevronLeft/></Button>
++    <Button variant="ghost" size="icon-sm" aria-label="前进" title="前进" disabled={!canGoForward} onClick={goForwardDestination}><ChevronRight/></Button>
++  </div>;
 +  const label = compact ? "展开侧边栏" : "收起侧边栏";
 +  return <div className="fs-shell">
 +    <nav className="fs-nav" aria-label="侧边栏导航" data-compact={compact}>
-+      <div className="fs-brand"><span><Atom size={18}/></span>{!compact && "F-Scientist"}</div>
-+      <div className="fs-items">
-+        {items.map(([group, key, name, Icon]) =>
-+          <div key={key}>
-+            {group && (compact ? <Separator className="my-3"/> : <div className="fs-group">{group}</div>)}
-+            <Button variant="ghost" size="sm" className="justify-start w-full gap-2.5"
-+              title={name} aria-label={name} aria-current={destination===key ? "page" : undefined}
-+              onClick={() => setDestination(key)}><Icon/>{!compact && name}</Button>
-+          </div>)}
++      <div className="fs-controls">
++        <Button variant="ghost" size="icon-sm" title={label} aria-label={label} onClick={()=>collapse(!compact)}><PanelLeft/></Button>
++        {!compact && arrows}
        </div>
 -      <div className={styles.body}>
 -        {railCollapsed
@@ -4012,14 +4020,19 @@
 -        <main className={styles.main}>
 -          <DestinationView destination={destination} />
 -        </main>
--      </div>
++      <div className="fs-items">
++        {items.map(([group, key, name, Icon]) =>
++          <div key={key}>
++            {group && (compact ? <Separator className="my-3"/> : <div className="fs-group">{group}</div>)}
++            <Button variant="ghost" size="sm" className="justify-start w-full gap-2.5"
++              title={name} aria-label={name} aria-current={destination===key ? "page" : undefined}
++              onClick={() => setDestination(key)}><Icon/>{!compact && name}</Button>
++          </div>)}
+       </div>
 +    </nav>
 +    <div className="fs-work">
 +      <header className="fs-bar">
-+        <Button variant="ghost" size="icon-sm" title={label} aria-label={label} onClick={()=>collapse(!compact)}><PanelLeft/></Button>
-+        <Separator orientation="vertical" className="mx-2 h-4!"/>
-+        <Button variant="ghost" size="icon-sm" aria-label="后退" disabled={!canGoBack} onClick={goBackDestination}><ArrowLeft/></Button>
-+        <Button variant="ghost" size="icon-sm" aria-label="前进" disabled={!canGoForward} onClick={goForwardDestination}><ArrowRight/></Button>
++        {compact && arrows}
 +        <div className="fs-branch"><BranchBar/></div>
 +      </header>
 +      <main className="fs-main"><DestinationView destination={destination}/></main>
@@ -4088,7 +4101,7 @@
  }
 
  function DestinationView({ destination }: { destination: Destination }) {
-@@ -531,10 +118,3 @@
+@@ -531,10 +128,3 @@
        return <HealthPanel />;
    }
  }
