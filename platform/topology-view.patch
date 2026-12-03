@@ -1,0 +1,105 @@
+--- a/notebooks/src/components/output/TopologyGraphView.tsx
++++ b/notebooks/src/components/output/TopologyGraphView.tsx
+@@ -43,12 +43,16 @@
+ import {
+   Dismiss20Regular,
+   FullScreenMaximize20Regular,
++  ZoomFit20Regular,
+ } from "@fluentui/react-icons";
+ import {
+   Background,
+   Controls,
++  ControlButton,
++  useReactFlow,
+   type Edge,
+   type Node,
++  Position,
+   ReactFlow,
+ } from "@xyflow/react";
+ import "@xyflow/react/dist/style.css";
+@@ -281,28 +285,58 @@
+ }
+ 
+ function Graph({ nodes, edges }: GraphProps) {
++  // The kernel walks from the selected layer down its ancestry. A large,
++  // sparse layout can have no nodes at the centre of its bounding box.
++  const fitOptions = useMemo(() => {
++    const root = nodes[0];
++    const large = root && nodes.some(({ position }) =>
++      Math.abs(position.x - root.position.x) > 2400 ||
++      Math.abs(position.y - root.position.y) > 1600
++    );
++    const neighborhood = large ? nodes.filter(({ position }) =>
++      Math.abs(position.x - root.position.x) <= 300 &&
++      Math.abs(position.y - root.position.y) <= 120
++    ) : undefined;
++    return { nodes: neighborhood, padding: 0.18, maxZoom: 1.2 };
++  }, [nodes]);
++
+   return (
+     <ReactFlow
++      key={JSON.stringify([nodes[0]?.id, nodes.length, edges.length])}
+       nodes={nodes}
+       edges={edges}
++      onlyRenderVisibleElements
+       fitView
+-      // Pad enough to keep edge labels inside the viewport, allow
+-      // zooming far enough out to see big graphs (a domain ontology's
+-      // class hierarchy fans out wide), and let the user pinch-zoom
+-      // close in for inspection.
+-      fitViewOptions={{ padding: 0.2, includeHiddenNodes: false }}
+-      minZoom={0.05}
++      fitViewOptions={fitOptions}
++      ariaLabelConfig={{
++        "controls.fitView.ariaLabel": fitOptions.nodes ? "回到起点" : "适应画布",
++        "controls.zoomIn.ariaLabel": "放大",
++        "controls.zoomOut.ariaLabel": "缩小",
++      }}
++      minZoom={0.001}
+       maxZoom={4}
+       nodesDraggable={true}
+       elementsSelectable={true}
+       proOptions={{ hideAttribution: true }}
+     >
+       <Background gap={16} size={1} />
+-      <Controls position="bottom-right" showInteractive={false} />
++      <Controls position="bottom-right" showInteractive={false} fitViewOptions={fitOptions}>
++        {fitOptions.nodes && <OverviewButton />}
++      </Controls>
+     </ReactFlow>
+   );
+ }
+ 
++function OverviewButton() {
++  const { fitView } = useReactFlow();
++  return (
++    <ControlButton title="查看全图" aria-label="查看全图"
++      onClick={() => void fitView({ minZoom: 0.001, padding: 0.1 })}>
++      <ZoomFit20Regular />
++    </ControlButton>
++  );
++}
++
+ interface BuiltGraph {
+   nodes: Node[];
+   edges: Edge[];
+@@ -361,6 +395,10 @@
+   const style = NODE_STYLE[node.kind] ?? NODE_STYLE[NodeKind.UNSPECIFIED];
+   return {
+     id: node.id,
++    width: 180,
++    height: 48,
++    sourcePosition: Position.Right,
++    targetPosition: Position.Left,
+     position: { x: 0, y: 0 },
+     data: {
+       label: (
+@@ -383,7 +421,7 @@
+           >
+             {style.label}
+           </div>
+-          <div style={{ fontWeight: 600, color: style.fg }}>
++          <div title={node.label || node.id} style={{ fontWeight: 600, color: style.fg, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+             {node.label || shortenIri(node.id)}
+           </div>
+         </div>
