@@ -26,6 +26,25 @@ function Answer({text}) {
     return part
   })
 }
+const isExample = item => item.id==="ni-al-1200k"
+const recordName = item => isExample(item) ? "内置示例" : "实验 "+item.id.slice(1,7)
+function Status({item,running=false}) {
+  const [tone,label] = running ? ["active","进行中"] : ({
+    verified:["ok","证据复查通过"], complete:["neutral","计算完成"], saved:["neutral","待复查"],
+    rejected:["error","复查未通过"], incomplete:["warn","证据不完整"], stopped:["warn","实验中断"],
+    pending:["active","准备中"]
+  }[item.status] || ["neutral","讨论"])
+  return <span className={"status "+tone}>{label}</span>
+}
+function RecordLink({item,id,busy,close}) {
+  const study=item.kind==="study"
+  return <a className="record" href={"#"+item.id} aria-current={id===item.id?"page":undefined} onClick={close}>
+    {study?<FlaskConical/>:<MessageSquare/>}
+    <span><span className="subject">{item.title}</span>
+      <small>{study?recordName(item)+" · ":""}{busy===item.id?"进行中":item.updated?new Date(item.updated*1000).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"查看记录"}</small>
+    </span>
+  </a>
+}
 function Study({doc,run,verify,busy}) {
   const r = doc.result, base="/files/"+doc.id+"/"
   const files = {"完整报告":"report.md","实验笔记":"notebook.json","研究记录":"ledger.jsonl","基准数据":"baseline/result.json","扫描数据":"curve.csv"}
@@ -34,13 +53,19 @@ function Study({doc,run,verify,busy}) {
     <div className="line"><h1>{doc.title}</h1><Button variant="outline" size="sm" disabled={busy} onClick={run}><RotateCw/>重新实验</Button></div>
     {!r ? <><p>{doc.question}</p>{["incomplete","rejected"].includes(doc.status) && <Button disabled={busy} onClick={verify}>重新复查</Button>}</> :
     <>
-      <p className="dim">1200 K　·　101325 Pa　·　alni_dupin</p>
+      <div className="context"><Status item={doc} running={doc.action==="verify"}/></div>
       <Card className="result">
+        <div className="label">模型预测 · 1200 K · 101325 Pa · alni_dupin</div>
         <h2>铝占 {pct(r.al,4)}，其余为镍</h2>
-        <p>按原子数计算，γ′ 占 {pct(r.primary)}。另一套求解器独立复算为 {pct(r.independent)}。</p>
+        <p>目标是让 γ′ 占 40%–60%，尽量接近一半。</p>
+        <dl className="metrics">
+          <div><dt>基准配比 · 铝占 22%</dt><dd>γ′ 占 {pct(r.baseline,2)}</dd></div>
+          <div><dt>调整后 · DiscOpt</dt><dd>γ′ 占 {pct(r.primary)}</dd></div>
+          <div><dt>独立复算 · pycalphad</dt><dd>γ′ 占 {pct(r.independent)}</dd></div>
+        </dl>
         <a href={base+"curve.png"} target="_blank" rel="noopener"><img src={base+"curve.png"} alt="查看大图"/></a>
         <Button id="verify" variant="outline" size="sm" disabled={busy} onClick={verify}><CheckCircle2/>复查证据</Button>
-        {doc.checks && <small className={doc.status==="verified"?"ok":"error"}>{doc.status==="verified" ? "证据复查通过 · "+new Date(doc.checkedAt*1000).toLocaleString("zh-CN") : "证据复查未通过。"+JSON.stringify(doc.checks.errors)}</small>}
+        {doc.checks && <small className={doc.status==="verified"?"ok":"error"}>{doc.status==="verified" ? "上次复查 "+new Date(doc.checkedAt*1000).toLocaleString("zh-CN") : "证据复查未通过。"+JSON.stringify(doc.checks.errors)}</small>}
       </Card>
       <details><summary>Agent 为什么调整配比？</summary><p>{doc.question}</p><p>{r.revision}</p></details>
       <details><summary>证明和证书能说明什么？</summary><p>Prolog 检查了杠杆定律和本轮数值约束。八个候选相都参与了模型计算。按一摩尔原子计，模型内的吉布斯能与全局最优值相差至多 {Number(r.gap).toFixed(6)} J。该界限只约束能量，相分数仍有数值误差。两种 BCC 相的证书要求占位率至少为 0.5。实际材料还需实测。</p></details>
@@ -113,40 +138,45 @@ function Assistant() {
   }
   function run(){toggle(false);document.getElementById("task").value=data.topic;dialog.current.showModal()}
   const result=latest?.result
+  const groups=[["研究讨论",projects.filter(p=>p.kind==="ask")],["实验记录",projects.filter(p=>p.kind==="study"&&!isExample(p))],["示例",projects.filter(isExample)]]
+  const recent=projects.filter(p=>!isExample(p) && p.id!==latest?.id).slice(0,3)
   return <>
-    {drawer && <button className="veil" aria-label="收起课题列表" onClick={()=>toggle(false)}/>}
+    {drawer && <button className="veil" aria-label="收起讨论与实验记录" onClick={()=>toggle(false)}/>}
     <aside className={drawer?"visible":""}>
       {!panel && <div className="brand">F-Scientist</div>}
-      <Button asChild variant="outline"><a href="#new" onClick={()=>toggle(false)}><Plus/>新建课题</a></Button>
+      <Button asChild variant="outline"><a href="#new" onClick={()=>toggle(false)}><Plus/>新建讨论</a></Button>
       <Button variant="ghost" onClick={run} disabled={busy}><FlaskConical/>运行镍铝实验</Button>
       <Separator/>
-      <small>最近的课题</small>
-      <nav>{projects.map(p=><a key={p.id} href={"#"+p.id} aria-current={id===p.id?"page":undefined} onClick={()=>toggle(false)}>
-        {p.kind==="study"?<FlaskConical/>:<MessageSquare/>}<span>{p.title}<small>{p.id===data.busy?"进行中":p.updated?new Date(p.updated*1000).toLocaleString("zh-CN"):"内置案例"}</small></span>
-      </a>)}</nav>
+      <nav>{groups.map(([name,items])=>items.length>0 &&
+        <section key={name}><small>{name}</small>{items.map(item=>
+          <RecordLink key={item.id} item={item} id={id} busy={data.busy} close={()=>toggle(false)}/>)}</section>)}</nav>
       {!panel && <Button variant="outline" asChild><a href="http://127.0.0.1:18189/notebooks/" target="_blank" rel="noopener">打开笔记本<ArrowUpRight/></a></Button>}
     </aside>
     <main>
-      <header><Button id="menu" variant="ghost" size="icon-sm" aria-label="课题列表" onClick={()=>toggle(true)}><PanelLeft/></Button>
+      <header><Button id="menu" variant="ghost" size="icon-sm" aria-label="讨论与实验记录" onClick={()=>toggle(true)}><PanelLeft/></Button>
         <a href="#home">科研 Agent</a>
-        {data.busy && data.busy!==id ? <a href={"#"+data.busy}>查看进行中的任务 →</a> : <Button asChild variant="ghost" size="icon-sm"><a href="#new" title="新建课题" aria-label="新建课题"><Plus/></a></Button>}
+        {doc && <span className="current" title={doc.kind==="study"?doc.id:doc.title}>{doc.kind==="study"?recordName(doc):doc.title}</span>}
+        {data.busy && data.busy!==id ? <a href={"#"+data.busy}>查看进行中的任务 →</a> : <Button asChild variant="ghost" size="icon-sm"><a href="#new" title="新建讨论" aria-label="新建讨论"><Plus/></a></Button>}
       </header>
       <div id="scroll" ref={scroll}><div className="wrap">
         {doc ? doc.kind==="study" && <Study doc={doc} run={run} verify={()=>submit("verify")} busy={busy}/> :
           <>
-            <h1>想研究什么？</h1>
+            <h1>{id==="new"?"新建研究讨论":"想研究什么？"}</h1>
             <div className="chips">
               <Button variant="outline" size="sm" onClick={()=>compose(draft+"请解释这段内容，哪些是前提，哪些是结论？")}><Quote/>{panel?"解释选文":"解释一段文字"}</Button>
               <Button variant="outline" size="sm" onClick={()=>compose(draft+"有哪些可能的解释？下一次观测怎样区分它们？")}><Sparkles/>设计验证方案</Button>
             </div>
-            <Card className="result panel">
-              <div className="label"><FlaskConical size={16}/>材料实验</div>
+            {id!=="new" && <Card className="result panel">
+              <div className="line"><span className="label"><FlaskConical size={16}/>{result ? (isExample(latest)?"内置示例":"实验记录 · "+latest.id.slice(1,7)) : "可运行的实验"}</span>{result && <Status item={latest} running={latest.action==="verify"}/>}</div>
               <h2>镍铝合金的平衡配比</h2>
-              <p>{result?"上次计算中，铝占 "+pct(result.al,4)+"，γ′ 占 "+pct(result.primary)+"。":"在 1200 K 下寻找让两相各占一半的配比。"}</p>
+              <p>{result?"在 1200 K 下，模型预测铝占 "+pct(result.al,4)+" 时，γ′ 占 "+pct(result.primary)+"。":"在 1200 K 下寻找让两相各占一半的配比。"}</p>
               {!panel && result && <img src={"/files/"+latest.id+"/curve.png"} alt="镍铝合金相分数曲线"/>}
-              <div className="line"><Button size="sm" onClick={run} disabled={busy}><FlaskConical/>运行实验</Button>
-                {result && <Button asChild variant="ghost" size="sm"><a href={"#"+latest.id}>查看结果<ArrowRight/></a></Button>}</div>
-            </Card>
+              <div className="line"><Button size="sm" variant={result?"outline":"default"} onClick={run} disabled={busy}><FlaskConical/>{result?"重新实验":"运行实验"}</Button>
+                {result && <Button asChild size="sm"><a href={"#"+latest.id}>查看结果<ArrowRight/></a></Button>}</div>
+            </Card>}
+            {id!=="new" && recent.length>0 && <section className="recent"><small>继续研究</small>
+              {recent.map(item=><RecordLink key={item.id} item={item} id={id} busy={data.busy}/>)}
+            </section>}
           </>}
         <section aria-live="polite">{doc?.messages.map((m,i)=>m.role==="user"?<div className="user" key={i}>{m.text}</div>:
           <div key={i} className="reply"><div className="label"><Atom size={16}/>科研 Agent</div><Answer text={m.text}/></div>)}</section>
@@ -155,7 +185,7 @@ function Assistant() {
       </div></div>
       <footer>
         <form id="chat" onSubmit={e=>{e.preventDefault();submit("ask",draft.trim())}}>
-          <Textarea id="question" aria-label="给科研 Agent 的问题" placeholder={doc?"继续追问…":panel?"提问，或按 ⌘K 引用选文…":"描述你观察到的现象…"} value={draft} onChange={e=>write(e.target.value)} maxLength={5000} required onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();if(draft.trim()) e.target.form.requestSubmit()}}}/>
+          <Textarea id="question" aria-label="给科研 Agent 的问题" placeholder={doc?.kind==="study"?"追问这次实验…":doc?"继续讨论…":panel?"提问，或按 ⌘K 引用选文…":"描述你观察到的现象…"} value={draft} onChange={e=>write(e.target.value)} maxLength={5000} required onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();if(draft.trim()) e.target.form.requestSubmit()}}}/>
           <div className="line"><span className="label"><Atom size={16}/>Codex</span><Button size="icon-sm" disabled={busy || !draft.trim() || draft.length>5000} aria-label="发送" title="发送"><ArrowUp/></Button></div>
         </form>
         <small>问题和相关上下文将发送给 Codex</small>

@@ -81,3 +81,7 @@
 .fs-cell .markdown-cell a{color:#245fc2;text-decoration:none}
 .fs-cell .markdown-cell a:hover{text-decoration:underline}
 @media(max-width:720px){.fs-actions button{font-size:12px;gap:4px}.fs-actions button[data-variant=ghost] svg{display:none}.fs-title [data-slot=badge]{display:none}}
+.fs-items button[aria-current]{background:#e9f0fc;color:#204d92}
+.fs-items button[aria-current] svg{color:#275fc2}
+.fs-actions [data-variant=default]{--color-primary:#275fc2}
+.fs-title input:focus{border-color:#94b7eb;box-shadow:0 0 0 3px #eff5ff}
