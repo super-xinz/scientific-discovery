@@ -11,7 +11,9 @@ git -C "$src" archive 7e308c322bfd34d0a9129bbc2750c08c71f9d2f0 \
   orchestration clients notebooks | tar xf - -C "$tmp"
 (cd "$tmp" && GIT_CEILING_DIRECTORIES="$CACHE" git apply "$ROOT/platform/eigenius.patch"
  GIT_CEILING_DIRECTORIES="$CACHE" git apply "$ROOT/platform/notebooks-zh.patch"
- GIT_CEILING_DIRECTORIES="$CACHE" git apply "$ROOT/platform/topology-view.patch")
+ GIT_CEILING_DIRECTORIES="$CACHE" git apply "$ROOT/platform/topology-view.patch"
+ GIT_CEILING_DIRECTORIES="$CACHE" git apply "$ROOT/platform/shadcn.patch")
+cp -R platform/shadcn "$tmp/notebooks/src/shadcn"
 rm -rf "$tmp"/crates/eigenius-lean{,-worker,-runtime} "$tmp/ontologies/lean"
 rm -f "$tmp"/notebooks/examples/lean-verification*
 mkdir -p "$tmp/ontologies/prolog"

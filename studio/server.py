@@ -226,7 +226,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if route in ("/", "/style.css", "/app.js"):
                 name = route[1:] or "index.html"
-                return self.reply(200, (HERE / name).read_bytes(), mimetypes.guess_type(name)[0]+"; charset=utf-8")
+                base = HERE if route == "/" else ROOT / ".runtime/studio-ui"
+                return self.reply(200, (base / name).read_bytes(), mimetypes.guess_type(name)[0]+"; charset=utf-8")
             if route == "/api":
                 items = [load(p.stem) for p in STATE.glob("r*.json")]
                 items.sort(key=lambda item: item["updated"], reverse=True)

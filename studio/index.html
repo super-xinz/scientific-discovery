@@ -3,40 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F-Scientist · 科研工作台</title>
-<link href="/style.css" rel="stylesheet"><script src="/app.js" defer></script>
+<link href="/style.css" rel="stylesheet"><script type="module" src="/app.js"></script>
 </head>
-<body>
-<aside>
-  <a class="brand" href="#home"><i class="mark">✳</i>F-Scientist</a>
-  <a href="#new" class="new"><span>＋</span> 新建课题</a>
-  <button class="run" data-run>运行镍铝实验 <span>↗</span></button>
-  <h3>最近的课题</h3><nav id="projects"></nav>
-  <a class="book" href="http://127.0.0.1:18189/notebooks/" target="_blank" rel="noopener">高级笔记本 <span>↗</span></a>
-</aside>
-<main>
-  <header><button id="menu" aria-label="课题列表">☰</button><a href="#home">工作台</a><span id="crumb"></span><button id="job" hidden></button></header>
-  <div id="scroll">
-    <div class="wrap">
-      <section id="content"></section>
-      <section id="conversation" aria-live="polite"></section>
-      <section id="feedback" aria-live="polite"></section>
-    </div>
-  </div>
-  <div id="entry">
-    <form id="chat">
-      <textarea id="question" maxlength="5000" rows="2" placeholder="描述你观察到的现象，或提出研究问题…" aria-label="给科研 Agent 的问题" required></textarea>
-      <div class="row"><span class="agent">✳　Codex 科研 Agent</span><button class="primary" id="send">发送 ↑</button></div>
-    </form>
-    <div id="tip">讨论用于提出假设和研究方案。只有运行实验才会生成计算证据。</div>
-  </div>
-</main>
-<dialog id="experiment">
-  <form id="study">
-    <div class="row"><strong>运行镍铝实验</strong><button type="button" id="close" aria-label="关闭">×</button></div>
-    <p>Agent 将从铝含量 22% 的样本出发，分析偏差并选择下一次配比，再由两套求解器计算、Prolog 检查推导。</p>
-    <label for="task">研究问题</label><textarea id="task" rows="5" maxlength="5000" required></textarea>
-    <p class="note">当前实验固定为 1200 K、101325 Pa，目标为 γ′ 占 40% 至 60%，尽量接近 50%。可补充研究侧重点。</p>
-    <div class="row"><span>使用本机 Codex 和 Docker</span><button class="primary">开始计算</button></div>
-  </form>
-</dialog>
-</body></html>
+<body><div id="root"></div></body>
+</html>

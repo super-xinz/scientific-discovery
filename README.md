@@ -16,6 +16,13 @@ macOS 在仓库根目录执行一次 `bash scripts/install_studio.sh`（需要 X
 
 工作台仅在本机监听。讨论和实验提案需要联网登录 Codex，会把相关问题、对话和实验数据发给模型。请勿输入未经授权的敏感资料。课题和日志保存在 `.runtime/studio/`，新实验保存在 `runs/`。同时只运行一个任务，关掉网页后任务仍会继续。高级笔记本使用 Docker 服务。
 
+## 前端构建
+
+笔记本和 Agent 面板共用 `platform/shadcn/ui/` 中的六个 [shadcn/ui 官方组件](https://github.com/shadcn-ui/ui/tree/c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7/apps/v4/registry/new-york-v4/ui)。组件源码、MIT 许可证、样式和 npm 锁文件变更随仓库发布。首次启动需联网安装前端构建依赖。
+
+- `bash scripts/build_studio.sh` 在临时源码目录中构建 Agent 面板，产物写入 `.runtime/studio-ui/`。启动脚本会在缺少产物或源文件更新时自动执行。
+- `bash scripts/build.sh && docker compose up -d` 重建并使用带新版笔记本的镜像。已有旧版镜像时需执行一次。升级前请保存正在编辑的笔记并等待计算结束。
+
 ## 命令行运行
 
 需要 Docker Compose、Git、Python 3.12、Node.js 22.23 或兼容版本，以及已登录的 Codex CLI。

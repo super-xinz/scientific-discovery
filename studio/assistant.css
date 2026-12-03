@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#18181b;background:white}
+#root{display:flex;height:100dvh;overflow:hidden}
+a{color:inherit;text-decoration:none}
+aside{width:250px;display:flex;flex-direction:column;flex-shrink:0;gap:12px;padding:16px 12px;background:#fafafa;border-right:1px solid #e4e4e7}
+.brand,.label,.line,header,nav a,.chips{display:flex;align-items:center;gap:8px}
+.brand{font-size:16px;font-weight:650;letter-spacing:-.4px;margin:0 9px 10px}
+.label,small,.dim{color:#71717a;font-size:12px}
+.label{font-weight:500;gap:6px}
+aside>small{padding:8px 10px 0}
+nav{flex:1;overflow:auto}
+nav a{padding:10px;border-radius:7px;overflow-wrap:anywhere;align-items:flex-start}
+nav svg{width:16px;height:16px;margin-top:3px;flex:none}
+nav small{display:block}
+nav a:hover,nav a[aria-current]{background:#ebebed}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{height:53px;flex:none;border-bottom:1px solid #e4e4e7;padding:0 14px;font-weight:600}
+header a:last-child{margin-left:auto}
+#menu,.veil{display:none}
+#scroll{overflow:auto;flex:1}
+.wrap,footer{width:100%;max-width:780px;margin:0 auto;padding:28px 24px}
+h1,h2,p{margin:0}
+h1{font-size:23px;letter-spacing:-.5px;line-height:1.45;font-weight:620}
+h2{font-size:17px;letter-spacing:-.3px;line-height:1.5;font-weight:600}
+.chips{flex-wrap:wrap;margin:16px 0 26px}
+.line{justify-content:space-between;flex-wrap:wrap}
+.result{padding:18px;gap:10px;margin:18px 0;box-shadow:0 1px 3px #00000008}
+.result p,dialog p,details p{color:#52525b}
+.result .line{margin-top:8px}
+.result img{width:100%;display:block;max-height:235px;object-fit:contain}
+.result>button{align-self:flex-start}
+details{border-bottom:1px solid #e4e4e7;padding:13px 0}
+summary{cursor:pointer;font-weight:500}
+details p,dialog p{margin:12px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 0}
+.reply a,.links a{text-decoration:underline;text-underline-offset:3px}
+.reply,.user,details p,p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.user{width:fit-content;max-width:90%;background:#f4f4f5;padding:9px 13px;border-radius:12px;margin:24px 0 18px auto}
+.reply .label{color:#27272a;font-weight:600;margin-bottom:6px}
+.ok{color:#047857}
+.error{color:#be123c}
+footer{padding-top:8px;padding-bottom:12px}
+footer small{display:block;text-align:center;margin-top:8px}
+#chat{border:1px solid #d4d4d8;padding:12px;background:white;border-radius:14px;box-shadow:0 2px 7px #00000008}
+#chat:focus-within{border-color:#a1a1aa;box-shadow:0 0 0 3px #e4e4e780}
+#question{border:0;box-shadow:none;resize:none;max-height:25vh;font-size:14px;padding:0;line-height:1.65}
+#chat .line{margin-top:6px}
+#chat button{border-radius:50%}
+dialog{width:min(480px,94vw);padding:20px;border:1px solid #e4e4e7;border-radius:14px;color:inherit;box-shadow:0 12px 40px #0002}
+dialog::backdrop{background:#09090b55}
+#task{font-size:14px;line-height:1.65;min-height:130px;max-height:32vh;margin:8px 0}
+@media(max-width:850px){
+ aside{display:none;position:fixed;inset:0 auto 0 0;z-index:3}
+ aside.visible{display:flex}
+ .veil{display:block;position:fixed;inset:0;border:0;background:#09090b40;z-index:2}
+ #menu{display:inline-flex}
+ .wrap,footer{padding-inline:17px}
+ .wrap{padding-top:22px}
+ h1{font-size:19px}
+ .result{padding:15px}
+ .chips button,.line button,.line a{font-size:13px}
+}

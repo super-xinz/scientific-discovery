@@ -1,0 +1,76 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./ui";
+@source "../components/workspace/WorkspaceShell.tsx";
+@source "../components/Notebook.tsx";
+@source "../components/Cell.tsx";
+@source "./Assistant.jsx";
+@theme {
+  --color-background:#fff;
+  --color-foreground:#18181b;
+  --color-card:#fff;
+  --color-card-foreground:#18181b;
+  --color-muted:#f4f4f5;
+  --color-muted-foreground:#71717a;
+  --color-primary:#18181b;
+  --color-primary-foreground:#fafafa;
+  --color-secondary:#f4f4f5;
+  --color-secondary-foreground:#27272a;
+  --color-accent:#f1f1f3;
+  --color-accent-foreground:#18181b;
+  --color-input:#e4e4e7;
+  --color-border:#e4e4e7;
+  --color-ring:#a1a1aa;
+  --color-destructive:#be123c;
+}
+@layer base {
+  [data-slot], .fs-nav, .fs-bar {box-sizing:border-box;border:0 solid var(--color-border);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  button[data-slot], input[data-slot],textarea[data-slot]{margin:0;background:transparent;color:inherit;font:inherit;padding:0}
+  button[data-slot]{cursor:pointer}
+  button[data-slot]:disabled{cursor:default}
+  [data-slot] svg{vertical-align:middle}
+}
+.fs-shell{display:flex;height:100dvh;overflow:hidden;color:#18181b;background:white;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.fs-nav{width:204px;flex:none;background:#fafafa;border-right-width:1px;display:flex;flex-direction:column}
+.fs-brand,.fs-bar{display:flex;align-items:center;height:53px;flex:none}
+.fs-brand{gap:10px;padding:0 19px;font-size:16px;font-weight:650;letter-spacing:-.45px}
+.fs-brand span{background:#18181b;border-radius:8px;color:white;display:grid;place-items:center;width:28px;height:28px}
+.fs-items{padding:12px;overflow:auto}
+.fs-items button{height:36px;font-size:14px;font-weight:450;color:#45454d;margin:1px 0}
+.fs-items button[aria-current]{color:#09090b;background:#eaeaec;font-weight:600}
+.fs-items svg,.fs-actions svg{stroke-width:1.65}
+.fs-group{font-size:12px;color:#77777f;padding:23px 11px 6px}
+.fs-nav[data-compact=true]{width:61px}
+.fs-nav[data-compact=true] .fs-brand{padding:0 16px}
+.fs-nav[data-compact=true] button{padding:0;justify-content:center}
+.fs-work,.fs-main{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;overflow:hidden}
+.fs-bar{border-bottom-width:1px;padding:0 18px;color:#52525b;overflow:auto}
+.fs-branch{min-width:0;flex:1;margin-left:12px}
+.fs-branch>div{border:none;background:transparent}
+.fs-doc{background:white;border-bottom:1px solid #e4e4e7;flex:none}
+.fs-doc-inner{max-width:960px;padding:18px 24px 11px;box-sizing:border-box;margin:auto}
+.fs-title,.fs-actions{display:flex;align-items:center;gap:6px}
+.fs-title input{font-weight:620;font-size:20px;height:36px;min-width:0;letter-spacing:-.45px;padding:0 5px;margin-left:-5px;box-shadow:none;border-color:transparent;text-overflow:ellipsis}
+.fs-title input:hover,.fs-title input:focus{border-color:#e4e4e7}
+.fs-description{font-size:13px;color:#71717a;line-height:1.6;margin:4px 0}
+.fs-actions{margin-top:12px;gap:3px;flex-wrap:wrap}
+.fs-actions button{font-size:13px;gap:6px;padding-inline:9px}
+.fs-actions [data-variant=ghost]{color:#52525b}
+.fs-actions [data-variant=default]{margin-left:5px;padding-inline:13px}
+.fs-cell{border-color:#e4e4e7;box-shadow:0 1px 2px #00000007;overflow:clip}
+.fs-cell-tools{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid #eeeef0;background:#fafafa}
+.fs-cell-tools span[aria-label^=单元格]{color:#71717a;background:transparent;font:12px ui-monospace,monospace}
+.fs-cell-tools [data-slot=badge]{background:white;font-size:11px;line-height:16px;letter-spacing:.1px;color:#52525b}
+.fs-cell .markdown-cell{padding:3px 13px 6px;color:#303037;font-size:15px}
+.fs-cell .markdown-cell :is(h1,h2,h3){color:#18181b;font-weight:620;line-height:1.45;letter-spacing:-.4px;margin:10px 0 12px}
+.fs-cell .markdown-cell h1{font-size:22px}
+.fs-cell .markdown-cell h2{font-size:18px}
+.fs-cell .markdown-cell :is(p,li){line-height:1.85}
+.fs-cell .markdown-cell p{margin:10px 0}
+.fs-cell .markdown-cell ul{padding-inline-start:24px}
+.fs-cell .markdown-cell li+li{margin-top:7px}
+.fs-cell .markdown-cell code{background:#f4f4f5;border-radius:4px;padding:2px 4px}
+.fs-shell .fui-Button{border-radius:6px}
+.fs-shell .fui-Button:not(:disabled){font-weight:500}
+@media(max-width:790px){.fs-doc-inner{padding:10px 14px}.fs-actions{gap:1px}.fs-actions button{padding-inline:6px}.fs-description{display:none}.fs-bar{padding:0 10px}.fs-title input{font-size:17px}}

@@ -8,6 +8,11 @@ ready() {
 if [[ "${1:-}" == --serve ]]; then
   exec "$PY" "$ROOT/studio/server.py"
 fi
+bundle="$ROOT/.runtime/studio-ui/app.js"
+if [[ ! -s "$bundle" || ! -s "$ROOT/.runtime/studio-ui/style.css" ]] ||
+   [[ -n "$(find studio platform/shadcn platform/shadcn.patch -type f -newer "$bundle" -print -quit)" ]]; then
+  bash scripts/build_studio.sh
+fi
 if ! ready; then
   if [[ ! -x "$PY" ]]; then bash scripts/setup.sh; fi
   mkdir -p "$ROOT/.runtime/studio"
