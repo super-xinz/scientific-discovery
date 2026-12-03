@@ -1,14 +1,14 @@
-name: scientific-discovery-prolog
+name: f-scientist
 services:
   kernel:
-    image: discovery-kernel:prolog
+    image: f-scientist-kernel:prolog
     command: ["serve","--port","50051","--orchestrator","http://orchestrator:8080","--db","/var/lib/eigenius/db"]
     environment:
       EIGENIUS_ORCHESTRATOR_ENDPOINT: http://orchestrator:8080
     ports: ["127.0.0.1:${SCI_KERNEL_PORT:-51159}:50051"]
     volumes: ["research_db:/var/lib/eigenius/db"]
   orchestrator:
-    image: discovery-orchestrator:prolog
+    image: f-scientist-orchestrator:prolog
     environment:
       EIGENIUS_KERNEL_ENDPOINT: http://kernel:50051
       EIGENIUS_ORCHESTRATOR_PORT: "8080"

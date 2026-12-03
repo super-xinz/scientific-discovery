@@ -48,7 +48,7 @@ if __name__ == "__main__":
     parser.add_argument("--tag",default="prolog")
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    rows=[audit("discovery-"+name+":"+args.tag,tree,args.out)
+    rows=[audit("f-scientist-"+name+":"+args.tag,tree,args.out)
           for name,tree in [("kernel","/opt/dependency-tree"),("orchestrator","/opt/substrate-dependencies.txt")]]
     rows[0]["interpreter"]=capture("docker","run","--rm","--entrypoint","swipl",rows[0]["image"],"--version").strip()
     (args.out/"images.json").write_text(json.dumps(rows,indent=2)+"\n")

@@ -1,4 +1,4 @@
-# Scientific Discovery
+# F-Scientist
 
 本地科研平台使用 Eigenius 记录带类型的命题、实验和证据依赖。科研 Agent 提议下一次实验，discopt-calphad 计算平衡并出具证书，pycalphad 独立复算。内核在图谱提交时调用 SWI-Prolog 检查证明，成功后生成验证轨迹。
 

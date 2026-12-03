@@ -2,7 +2,7 @@
 # Restore a disposable snapshot and change just the identity of the deployed rule source.
 source "$(dirname "$0")/common.sh"
 tmp=$(mktemp -d)
-export COMPOSE_PROJECT_NAME="discovery-rule-replay-$$"
+export COMPOSE_PROJECT_NAME="f-scientist-rule-replay-$$"
 export SCI_KERNEL_PORT="${SCI_RULE_KERNEL_PORT:-51261}" SCI_NOTEBOOK_PORT="${SCI_RULE_NOTEBOOK_PORT:-18291}"
 export EIGENIUS_URL="http://127.0.0.1:$SCI_NOTEBOOK_PORT"
 export COMPOSE_FILE="${COMPOSE_FILE:-$ROOT/compose.yaml}"

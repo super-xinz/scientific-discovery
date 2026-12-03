@@ -142,7 +142,7 @@ def present(run):
     dump(
         run / "notebook.json",
         dict(
-            format_version=1, meta={"title": f"Scientific Discovery · Ni–Al · {run.name}"}, cells=cells
+            format_version=1, meta={"title": f"F-Scientist · Ni–Al · {run.name}"}, cells=cells
         ),
     )
     from .chart import attach

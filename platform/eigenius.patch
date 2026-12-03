@@ -84,7 +84,7 @@ index 0592d87..b52597f 100644
  # identical binary for e2e). Pass `--build-arg CARGO_PROFILE=ci` from the
  # workflow when building for the notebook E2E job.
  ARG CARGO_PROFILE=release
-+ARG SCI_BUILD_ID=discovery-prolog
++ARG SCI_BUILD_ID=f-scientist-prolog
  # D71 — the untrusted proposers (sense ranker, reading ranker, anaphora,
  # discourse kind, abbreviation, POS) only exist under `use-llm`. Without them a
  # formalization run against a doc branch that carries no recorded draws fails
@@ -2240,3 +2240,58 @@ index a64090d..60ed932 100644
    /** Register the R language runtime under language_id="r" (D55 / D56).
     * `driverPath` points at `EigeniusRWorker.R` and `cdylibPath` at
     * `libeigenius_r_worker.so` — both baked into the R worker image; they
+diff --git a/notebooks/index.html b/notebooks/index.html
+--- a/notebooks/index.html
++++ b/notebooks/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Eigenius Notebook</title>
++    <title>F-Scientist</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/notebooks/src/components/workspace/WorkspaceShell.tsx b/notebooks/src/components/workspace/WorkspaceShell.tsx
+--- a/notebooks/src/components/workspace/WorkspaceShell.tsx
++++ b/notebooks/src/components/workspace/WorkspaceShell.tsx
+@@ -88,7 +88,6 @@
+   Tag20Filled,
+   Tag20Regular,
+ } from "@fluentui/react-icons";
+-import eigeniusLogoUrl from "../../assets/eigenius_logo_bw_24px.png";
+ import { BranchBar } from "../BranchBar";
+ import { Notebook } from "../Notebook";
+ import { BranchesPanel } from "./BranchesPanel";
+@@ -136,21 +135,6 @@
+   CheckmarkCircle20Filled,
+   CheckmarkCircle20Regular,
+ );
+-
+-/** Eigenius brand mark in the rail's `AppItem` slot. Pre-sized to 24px
+- *  to match Fluent's nav-header iconography; rendered as a plain
+- *  `<img>` so we don't pull in an extra SVG-icon dependency. */
+-function EigeniusLogo() {
+-  return (
+-    <img
+-      src={eigeniusLogoUrl}
+-      alt="Eigenius"
+-      width={24}
+-      height={24}
+-      style={{ display: "block" }}
+-    />
+-  );
+-}
+ 
+ const useStyles = makeStyles({
+   root: {
+@@ -352,8 +336,7 @@
+             rail-toggle control. */
+         }
+         <div className={styles.headerBrand}>
+-          <EigeniusLogo />
+-          <Body1 className={styles.headerBrandText}>Eigenius</Body1>
++          <Body1 className={styles.headerBrandText}>F-Scientist</Body1>
+         </div>
+         <Tooltip
+           relationship="label"

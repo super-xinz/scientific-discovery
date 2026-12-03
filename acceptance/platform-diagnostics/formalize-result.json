@@ -1,0 +1,7 @@
+{
+  "found": true,
+  "error": "no sense-rank recording, and this binary has no live ranker (built without --features use-llm) \u2014 a cap-only run is a DIFFERENT experiment",
+  "encoded": 0,
+  "cut": 0,
+  "drawsCommitted": 0
+}

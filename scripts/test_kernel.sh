@@ -13,4 +13,4 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
       --test the_institution_result_contract --test axiom_statements_mention_axioms
 DOCKER
 docker build --progress=plain --build-arg CARGO_PROFILE=ci \
-  --build-arg SCI_BUILD_ID="${SCI_BUILD_ID:-discovery-prolog}" -f "$recipe" "$src"
+  --build-arg SCI_BUILD_ID="${SCI_BUILD_ID:-f-scientist-prolog}" -f "$recipe" "$src"
